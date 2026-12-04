@@ -1,0 +1,40 @@
+POSTECH 교육 자료: NVE 수치 오차와 해석의 한계
+자료 ID: nve-limits-v2
+작성 범위: 이 저장소의 교육용 수치 검토
+
+생산 계산은 thermostat 없이 NVE 적분을 수행한다. fix nve라는 명령만으로 모든 종류의 설정에서 에너지 보존이 보장되는 것은 아니다. 힘이나 속도를 바꾸는 다른 조작이 없는지, 경계와 상호작용이 의도와 같은지 함께 확인한다.
+
+이 실습의 오차 지표는 전체 계의 총에너지 E에 대해 (E(t) - E(0)) / (N * epsilon)이다. N은 원자 수이고 epsilon은 1이다. E(0)로 나누지 않으므로 초기 총에너지가 0에 가까운 경우의 불안정한 정규화를 피한다. LAMMPS 출력이 이미 원자당 에너지라면 같은 식을 그대로 적용해서는 안 된다. 이 실습은 thermo_modify norm no로 총에너지를 출력하고 별도 표식을 검증한다.
+
+정규화 오차의 최대 절댓값과 물리시간에 대한 최소제곱 직선 기울기를 함께 확인한다. 진동성 오차에서는 기울기가 작아도 큰 순간 편차가 있을 수 있다. timestep이 작을수록 더 작은 오차를 기대할 수 있지만 실제 결과와 검증 기준으로 판단하며, 그래프를 보기 전에 결론을 확정하지 않는다.
+
+운동에너지와 퍼텐셜 에너지는 서로 교환될 수 있고 순간 온도도 변할 수 있다. NVE에서 순간 온도가 일정하지 않다는 사실만으로 실패라고 판단하지 않는다. 반대로 NaN, 누락된 마지막 step, 다른 초기 상태, 잘못된 물리 시간, 원시 로그 누락은 근거의 유효성을 훼손한다.
+
+짧은 단일 실행은 장기 안정성, 수렴 차수, 통계적 유의성이나 실제 소재의 성질을 증명하지 못한다. 여러 독립 초기 상태, 긴 생산 구간, 불확실성 분석은 후속 연구 주제다. 이 실습의 비교에는 초기 상태가 하나이므로 독립 반복 실험이 있는 것처럼 표준오차나 유의확률을 생성하지 않는다.
+
+계산시간은 로그에서 측정한 LAMMPS 실행시간과 클라우드 대기·노드 시작·데이터 전송 시간을 구분한다. 단 한 번의 짧은 wall-clock 측정만으로 인프라나 알고리즘의 일반적인 성능 우열을 주장하지 않는다.
+
+외부 참조: https://docs.lammps.org/fix_nve.html
+외부 참조: https://docs.lammps.org/units.html
+이 글은 저장소용 원본 설명문이며 위 외부 문서의 전문을 복제하지 않았다.
+
+English companion: energy error and limits of an NVE comparison
+Document ID: nve-limits-v2
+This companion explains the same interpretation rules as the Korean text. It is not a second source of experimental evidence.
+
+The production calculation uses NVE integration without a thermostat. The fix nve command does not guarantee total energy conservation for every possible simulation input. The reviewer must check whether other operations change forces or velocities and whether the periodic boundaries and interaction match the intended control variables.
+
+The normalized energy error is (E(t) - E(0)) / (N * epsilon), where E is the total energy of the entire system, N is the atom count, and epsilon is one. The total energy E(0) belongs to the common initial state. Dividing by N * epsilon instead of E(0) avoids an unstable normalization when the initial total energy is close to zero. This formula must not be applied unchanged to per-atom energy output. The simulation input uses thermo_modify norm no, and the validation checks the explicit total-energy marker in the raw logs.
+
+The energy error assessment reports both the maximum absolute normalized change and the least-squares slope against physical time. A small slope can coexist with large instantaneous deviations when the energy error oscillates. A smaller timestep is expected to reduce integration error, but the actual raw logs and the declared validation criteria determine the conclusion. The expected trend is a hypothesis, not a result to write before the calculation.
+
+Kinetic energy and potential energy can exchange during the production calculation, so instantaneous temperature can fluctuate. Temperature fluctuations alone do not establish an NVE failure. NaN values, a missing final step, a changed initial state, an incorrect physical duration, or missing raw logs invalidate the required execution evidence.
+
+The control variables include the initial state, physical duration, atom count, periodic boundaries, interaction, and energy output convention. The restart hash and simulation input must agree across the conditions before their energy error can support a timestep comparison. Different initial states would mix the timestep effect with a change in the starting configuration.
+
+A short comparison from one initial state does not establish long-term stability, an order of convergence, statistical significance, or a real material property. Multiple independent initial states, longer production calculations, and uncertainty analysis belong to follow-up research. Do not invent standard errors or significance tests as though the workshop contained independent repeated experiments.
+
+Execution time is separate from energy error. Distinguish the LAMMPS loop time from process startup, cloud queueing, node startup, and data transfer. The execution evidence must identify which timing measurement is being reported. One short wall-clock measurement cannot establish a general infrastructure or algorithmic performance advantage.
+
+External references: https://docs.lammps.org/fix_nve.html and https://docs.lammps.org/units.html
+This is original workshop explanatory text, not a reproduction of those manuals.

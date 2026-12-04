@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "seed": 20261204,
+  "time_budget_seconds": 200,
+  "claims": {"dt_ratio_max": 2.0, "greedy_ratio_max": 2.0},
+  "families": [
+    {"name": "pushed", "sizes": [8, 16, 24, 32, 48, 64, 80], "trials": 3, "radius": 1000000000, "push": 0.0001},
+    {"name": "climb", "sizes": [12, 16, 20], "trials": 2, "iterations": 300, "radius": 1000000, "step": 0.0001}
+  ]
+}

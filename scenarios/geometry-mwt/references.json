@@ -1,0 +1,29 @@
+{
+  "note": "2026-12-04 웹 검색으로 DOI 존재를 확인한 목록입니다. 원문을 직접 읽고 인용 범위를 확인하는 것은 학생의 책임입니다.",
+  "references": [
+    {
+      "id": "klincsek1980",
+      "citation": "G. T. Klincsek, Minimal triangulations of polygonal domains, Annals of Discrete Mathematics 9 (1980)",
+      "doi": "10.1016/S0167-5060(08)70044-X",
+      "use": "단순다각형 MWT의 O(n^3) 동적계획법. 이 실습의 mwt()가 같은 구조를 쓴다."
+    },
+    {
+      "id": "kirkpatrick1980",
+      "citation": "D. G. Kirkpatrick, A note on Delaunay and optimal triangulations, Information Processing Letters 10(3) (1980)",
+      "doi": "10.1016/0020-0190(80)90062-9",
+      "use": "일반 점집합에서 W(DT)/W(MWT)가 점 개수에 비례해 커질 수 있다. 볼록다각형으로 좁힌 이 실습 질문과 구분할 것."
+    },
+    {
+      "id": "levcopoulos1987",
+      "citation": "C. Levcopoulos, A. Lingas, On approximation behavior of the greedy triangulation for convex polygons, Algorithmica 2 (1987)",
+      "doi": "10.1007/BF01840358",
+      "use": "볼록다각형에서 greedy 삼각분할은 MWT의 상수배 이내. 추측 C2의 근거이며 상수 값 자체는 원문에서 확인할 것."
+    },
+    {
+      "id": "mulzer2008",
+      "citation": "W. Mulzer, G. Rote, Minimum-weight triangulation is NP-hard, Journal of the ACM 55(2), Article 11 (2008)",
+      "doi": "10.1145/1346330.1346336",
+      "use": "일반 점집합 MWT는 NP-hard. 이 실습이 볼록다각형(다항시간)으로 범위를 제한하는 이유."
+    }
+  ]
+}

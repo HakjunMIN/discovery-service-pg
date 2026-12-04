@@ -1,0 +1,46 @@
+# Copy into .local/. Use actual ARM GET evidence, not the example identifiers.
+tenant_id = "00000000-0000-0000-0000-000000000000"
+prefix = "postech-md"
+location = "swedencentral"
+teams = ["team1", "team2", "team3"]
+image_uri = "example.azurecr.io/lammps@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+# Explicitly review the organization's existing network/encryption policy.
+public_network_access = "Disabled"
+customer_managed_keys = "Disabled"
+
+# Required before apply; UTC or an explicit timezone offset.
+# starts_at = "2026-12-02T09:00:00+00:00"
+# cleanup_at = "2026-12-10T09:00:00+00:00"
+# budget_usd = "REPLACE_WITH_APPROVED_ADDITIONAL_AZURE_BUDGET"
+# groups_file = "groups.json"
+
+[references]
+workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/workspaces/ws-example"
+storage_account_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Storage/storageAccounts/stexample"
+nodepool_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/supercomputers/sc-example/nodePools/cpu"
+chat_model_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/workspaces/ws-example/chatModelDeployments/model-example"
+private_endpoint_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/private-endpoints"
+search_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/postech-search"
+identity_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.ManagedIdentity/userAssignedIdentities/mi-example"
+indexing_nodepool_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/supercomputers/sc-example/nodePools/postech-index"
+
+# Optional, explicitly reviewed NEW child resources; never update the existing VNet/pool.
+# [[prerequisites]]
+# resource_id = "<the exact search_subnet_id or indexing_nodepool_id above>"
+# body_file = "approved-new-child-resource.json"
+
+# Add rows for ALL categories, with current evidence and explicit assumptions:
+# bookshelf-search, bookshelf-sql, bookshelf-container-apps, indexing-compute,
+# indexing-models, runtime-compute, storage-network-logs, existing-workspace-models.
+# No zero-cost default. quantities must include replicas/HA/profile counts.
+# [[costs]]
+# category = "bookshelf-search"
+# sku = "S1"
+# rate_usd = "<verified price>"
+# quantity = "2"
+# billing_unit = "1 Hour"
+# hours = "retention"
+# source = "<pricing URL>"
+# observed_at = "<timezone-aware evidence timestamp>"
+# assumptions = "<inclusions, exclusions, quantities and reservation/discount assumptions>"

@@ -1,0 +1,398 @@
+{
+  "format_version": 1,
+  "repository": "https://github.com/microsoft/discovery",
+  "commit": "08cb6df3a04448a59b9527b48ce8244e21a42319",
+  "license": "MIT",
+  "files": [
+    {
+      "source": "LICENSE",
+      "path": ".github/skills/build-research-paper/LICENSE",
+      "sha256": "8f85fcf6bd5690052661d5f7f7425d830089e39e77b88b7108b85cff1ab0eaf2",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/LICENSE"
+    },
+    {
+      "source": "skills/build-research-paper/SKILL.md",
+      "path": ".github/skills/build-research-paper/SKILL.md",
+      "sha256": "3cc8baf409d46f2d50cfb3310b9547efb6fe6e4639f7e1364c5b77520fca7e66",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/SKILL.md"
+    },
+    {
+      "source": "skills/build-research-paper/references/arxiv-submission.md",
+      "path": ".github/skills/build-research-paper/references/arxiv-submission.md",
+      "sha256": "57af42f5f159d77e072e202e415ae97cdd7b1fcdc634f9438e95cfad588608ae",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/references/arxiv-submission.md"
+    },
+    {
+      "source": "skills/build-research-paper/references/patterns.md",
+      "path": ".github/skills/build-research-paper/references/patterns.md",
+      "sha256": "3739d041110d5e7d3e79f62f5a9c9f28aebc8d706c2e421b1c678e9286fedffc",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/references/patterns.md"
+    },
+    {
+      "source": "skills/build-research-paper/references/review-cycle.md",
+      "path": ".github/skills/build-research-paper/references/review-cycle.md",
+      "sha256": "30610bd2f261d425ba7ee9953e93f0f5ae0712c8b1e81c8947bd3facfd373a05",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/references/review-cycle.md"
+    },
+    {
+      "source": "skills/build-research-paper/requirements.txt",
+      "path": ".github/skills/build-research-paper/requirements.txt",
+      "sha256": "477639189e7c124aee8b1e6a193e9544f4762e5fbf3e716ef075360dfabea10a",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/requirements.txt"
+    },
+    {
+      "source": "skills/build-research-paper/scripts/build-md.sh",
+      "path": ".github/skills/build-research-paper/scripts/build-md.sh",
+      "sha256": "84bca71d7d2dce5e2ff3fc1741613672c8f6a0ccce32ed089d0cc5ed7af26730",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/scripts/build-md.sh"
+    },
+    {
+      "source": "skills/build-research-paper/scripts/build.sh",
+      "path": ".github/skills/build-research-paper/scripts/build.sh",
+      "sha256": "47d33ef80a6237d5a103e23f95563c8bf29576ef337b0ea253bfafee1f7d042c",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/scripts/build.sh"
+    },
+    {
+      "source": "skills/build-research-paper/scripts/check-deps.sh",
+      "path": ".github/skills/build-research-paper/scripts/check-deps.sh",
+      "sha256": "9953aab8db987d4b28e2f75ed47ad6c063dd0df521d907539740cf26524be0ef",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/scripts/check-deps.sh"
+    },
+    {
+      "source": "skills/build-research-paper/scripts/check.sh",
+      "path": ".github/skills/build-research-paper/scripts/check.sh",
+      "sha256": "58e0598762741401f71c259645ab8a4c056bd7b596b3925bf27bbd75adf81892",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/scripts/check.sh"
+    },
+    {
+      "source": "skills/build-research-paper/scripts/new-paper.sh",
+      "path": ".github/skills/build-research-paper/scripts/new-paper.sh",
+      "sha256": "429d6c4f9b80d8bf0c04c727aa2ae7fd6e6e09b1d74bd7b8d1f9c15a184126c5",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/scripts/new-paper.sh"
+    },
+    {
+      "source": "skills/build-research-paper/templates/generate_figures.py",
+      "path": ".github/skills/build-research-paper/templates/generate_figures.py",
+      "sha256": "3c809a3f9305cd7a78b109b28c5bca6322e0ab8b12830094d0a95f0b4ad9ba2f",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/templates/generate_figures.py"
+    },
+    {
+      "source": "skills/build-research-paper/templates/header.tex",
+      "path": ".github/skills/build-research-paper/templates/header.tex",
+      "sha256": "a211b9d633ce95f2201fd4e1bcb00317769c0cf66f6323f38bd0e23d9f749e9f",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/templates/header.tex"
+    },
+    {
+      "source": "skills/build-research-paper/templates/main.tex",
+      "path": ".github/skills/build-research-paper/templates/main.tex",
+      "sha256": "fd0d68c691eff6abd9b02d0aa402a5587b3be046d449a68836fa53d2a3439a11",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/templates/main.tex"
+    },
+    {
+      "source": "skills/build-research-paper/templates/references.bib",
+      "path": ".github/skills/build-research-paper/templates/references.bib",
+      "sha256": "3690f16693d0e5f52f867eaf650b710cbed2982e57c87c2dca45fe44332bd9b8",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/build-research-paper/templates/references.bib"
+    },
+    {
+      "source": "LICENSE",
+      "path": ".github/skills/evidence-comparison-dashboard/LICENSE",
+      "sha256": "8f85fcf6bd5690052661d5f7f7425d830089e39e77b88b7108b85cff1ab0eaf2",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/LICENSE"
+    },
+    {
+      "source": "skills/evidence-comparison-dashboard/README.md",
+      "path": ".github/skills/evidence-comparison-dashboard/README.md",
+      "sha256": "1ba72733e937f71fa807d357d1e54228e64c59adfa3a0952441dfb9626eaf3c1",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/evidence-comparison-dashboard/README.md"
+    },
+    {
+      "source": "skills/evidence-comparison-dashboard/SKILL.md",
+      "path": ".github/skills/evidence-comparison-dashboard/SKILL.md",
+      "sha256": "ff94066600b03666bac5774e9b5148a26babb8016b2f27e33ad3c3fe3b2f8673",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/evidence-comparison-dashboard/SKILL.md"
+    },
+    {
+      "source": "skills/evidence-comparison-dashboard/TEST_RESULTS.md",
+      "path": ".github/skills/evidence-comparison-dashboard/TEST_RESULTS.md",
+      "sha256": "33b4bafdaffa5975d1606fcfc6055e98cc878e422eb7712e677d0f808a027c55",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/evidence-comparison-dashboard/TEST_RESULTS.md"
+    },
+    {
+      "source": "skills/evidence-comparison-dashboard/assets/sample-catalysis.json",
+      "path": ".github/skills/evidence-comparison-dashboard/assets/sample-catalysis.json",
+      "sha256": "f36a6268a4e34393eec3bcfa6db944b9ed627919331523d0ea1308b6bfde7f42",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/evidence-comparison-dashboard/assets/sample-catalysis.json"
+    },
+    {
+      "source": "skills/evidence-comparison-dashboard/assets/sample-evidence.json",
+      "path": ".github/skills/evidence-comparison-dashboard/assets/sample-evidence.json",
+      "sha256": "db7c6d697a3d0a18af4583428d674b210bef37e971f247c5dc88ba11548de8eb",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/evidence-comparison-dashboard/assets/sample-evidence.json"
+    },
+    {
+      "source": "skills/evidence-comparison-dashboard/references/input-format.md",
+      "path": ".github/skills/evidence-comparison-dashboard/references/input-format.md",
+      "sha256": "67fae3c6e3c0901ce9a6805c6ca516c1c35005e97a89c4f50f795df8177a055b",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/evidence-comparison-dashboard/references/input-format.md"
+    },
+    {
+      "source": "skills/evidence-comparison-dashboard/references/openalex-mapping.md",
+      "path": ".github/skills/evidence-comparison-dashboard/references/openalex-mapping.md",
+      "sha256": "0ea51db26afb33a100d06c78e7610919819a84597fd7ddeea65988dd4657d8e2",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/evidence-comparison-dashboard/references/openalex-mapping.md"
+    },
+    {
+      "source": "skills/evidence-comparison-dashboard/scripts/build_dashboard.py",
+      "path": ".github/skills/evidence-comparison-dashboard/scripts/build_dashboard.py",
+      "sha256": "8db5ef00bfa82ef611ad391bd45a396bd2eb3b444cddabc12e2a474dee006fa6",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/evidence-comparison-dashboard/scripts/build_dashboard.py"
+    },
+    {
+      "source": "skills/evidence-comparison-dashboard/tests/test_build_dashboard.py",
+      "path": ".github/skills/evidence-comparison-dashboard/tests/test_build_dashboard.py",
+      "sha256": "bc1b17598357d36b665505b02e6efbc8a3c701082386d4ffedebd767bdedaebe",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/evidence-comparison-dashboard/tests/test_build_dashboard.py"
+    },
+    {
+      "source": ".github/skills/discovery-design-tasks/SKILL.md",
+      "path": "vendor/discovery/.github/skills/discovery-design-tasks/SKILL.md",
+      "sha256": "049df94ad96202cc88652e6b92c29040a2294949c70f8a45eb5f4758bd3d1f09",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/.github/skills/discovery-design-tasks/SKILL.md"
+    },
+    {
+      "source": ".github/skills/discovery-services-agent-deployer/SKILL.md",
+      "path": "vendor/discovery/.github/skills/discovery-services-agent-deployer/SKILL.md",
+      "sha256": "28dfedb55085a3d79850491567dc5daf7a1c3dc7b2902d2728257a6d961f56e6",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/.github/skills/discovery-services-agent-deployer/SKILL.md"
+    },
+    {
+      "source": ".github/skills/discovery-services-starter-kit-deployer/SKILL.md",
+      "path": "vendor/discovery/.github/skills/discovery-services-starter-kit-deployer/SKILL.md",
+      "sha256": "b84f153011926588485d450cf0ca95adebe15373e5797ab88f920dfad201388e",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/.github/skills/discovery-services-starter-kit-deployer/SKILL.md"
+    },
+    {
+      "source": "LICENSE",
+      "path": "vendor/discovery/LICENSE",
+      "sha256": "8f85fcf6bd5690052661d5f7f7425d830089e39e77b88b7108b85cff1ab0eaf2",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/LICENSE"
+    },
+    {
+      "source": "README.md",
+      "path": "vendor/discovery/README.md",
+      "sha256": "8114fca3f115915a343ff71e4e5977a4062adfee78da130236baa8b3301a7752",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/README.md"
+    },
+    {
+      "source": "agents/bookshelf-researcher/README.md",
+      "path": "vendor/discovery/agents/bookshelf-researcher/README.md",
+      "sha256": "f90723b606d25cdd434b00248ad3573508a1b8e0d765ee7a356bca5a996a48ab",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/bookshelf-researcher/README.md"
+    },
+    {
+      "source": "agents/bookshelf-researcher/agent.yaml",
+      "path": "vendor/discovery/agents/bookshelf-researcher/agent.yaml",
+      "sha256": "d6d6e56537c09a4d8bf57d739a59a3298e865d90f8d3873d1a6f6a8e248cacfe",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/bookshelf-researcher/agent.yaml"
+    },
+    {
+      "source": "agents/bookshelf-researcher/metadata.yaml",
+      "path": "vendor/discovery/agents/bookshelf-researcher/metadata.yaml",
+      "sha256": "934c3a57ca094e16fb8d447f82f72c7f0179584b72c799f700c8a0bed4b73828",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/bookshelf-researcher/metadata.yaml"
+    },
+    {
+      "source": "agents/lammps/README.md",
+      "path": "vendor/discovery/agents/lammps/README.md",
+      "sha256": "938f9084cc3c0d3e430c61fd5a1162c56d4de2a8424ea443c2ddc075680c6ae7",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/README.md"
+    },
+    {
+      "source": "agents/lammps/agent.yaml",
+      "path": "vendor/discovery/agents/lammps/agent.yaml",
+      "sha256": "8d36d54a61f8ca65553d12fcee86aba882a58cd4187075332e8da181578d5cef",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/agent.yaml"
+    },
+    {
+      "source": "agents/lammps/metadata.yaml",
+      "path": "vendor/discovery/agents/lammps/metadata.yaml",
+      "sha256": "ce59197b2552fe07d6ede16b99f8fa8f464acd46187b5d4050595e9ac898b817",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/metadata.yaml"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/Dockerfile",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/Dockerfile",
+      "sha256": "e2e4a9c6dcacb33d088092c3c5056c4b7d9fd1e88ace9ded4154c562fa4fecc4",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/Dockerfile"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/README.md",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/README.md",
+      "sha256": "0600d06842b6f82915276877c33b86e320d40d01ccbf427072f98a64978eb0a6",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/README.md"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/data.lj",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/data.lj",
+      "sha256": "f5c6e3cd706b297b50c2bc57b19e98719c977e067b613cbdeb0c4b1919663572",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/data.lj"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/data.spce",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/data.spce",
+      "sha256": "4d337d8cc8a31fb59a18d92a979257ec3d23994431489aa780e1078a7bcd140c",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/data.spce"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/in.lj.ehex",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/in.lj.ehex",
+      "sha256": "a600962879679656e7c18b7b14c80c9bdce53245212984de8a04848ac5acba95",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/in.lj.ehex"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/in.lj.gk",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/in.lj.gk",
+      "sha256": "8c6c9f5cee8e3f51845af1de30ba1d4e0fa248c75cf9a228efb7f6f2b05d0168",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/in.lj.gk"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/in.lj.hex",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/in.lj.hex",
+      "sha256": "5db3c9acda69a6dc92a9870ad3cbbf20e8343eec50ee5857849307a176f58494",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/in.lj.hex"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/in.spce.ehex",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/in.spce.ehex",
+      "sha256": "034631064a6b090a9ebd131837432cb0de34fde92451e4993de6ca27b2384df3",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/in.spce.ehex"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/in.spce.hex",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/in.spce.hex",
+      "sha256": "7dc82cbd6c70507977060fe60c4aa4a3e9814ee5d3c804daeaf12d796497e746",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/in.spce.hex"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/quick-test/data.lj",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/data.lj",
+      "sha256": "f5c6e3cd706b297b50c2bc57b19e98719c977e067b613cbdeb0c4b1919663572",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/data.lj"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/quick-test/data.spce",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/data.spce",
+      "sha256": "4d337d8cc8a31fb59a18d92a979257ec3d23994431489aa780e1078a7bcd140c",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/data.spce"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.lj.ehex",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.lj.ehex",
+      "sha256": "15a92e940d21d95d1b6eb77d692ff6b73190178b169add6a14bb1b45ca643826",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.lj.ehex"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.lj.gk",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.lj.gk",
+      "sha256": "a5c699feb35403d98af4a82cdf416fdc90b6ed1c2e3853495d511df8b1f36c33",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.lj.gk"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.lj.hex",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.lj.hex",
+      "sha256": "09793bdbe0802dfd35bcc1a6d44f1921d292c9d07febd1b656010da88a8efaae",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.lj.hex"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.spce.ehex",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.spce.ehex",
+      "sha256": "2e2429d3645725178241883596f52157aa63ca887f818bc4854a7f1f5e26b7d6",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.spce.ehex"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.spce.hex",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.spce.hex",
+      "sha256": "29b3e036c290efd60a39ce8a66fd14cd54ac176fdbb51541d9c9368c9dffe982",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/example-input-files/quick-test/in.spce.hex"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/lammps_utils.py",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/lammps_utils.py",
+      "sha256": "e2883b787aafb16bedf2a6826060b6beaad1d28ce87fe5442d14cd622e20c5e9",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/lammps_utils.py"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/sample-questions.md",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/sample-questions.md",
+      "sha256": "c29b05dcf72aa55d67c2aac5ddfd3513d967dda420c8d8e5e1fa29987da17e85",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/sample-questions.md"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/test_lammps_utils.py",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/test_lammps_utils.py",
+      "sha256": "aa20421b857c8512f5ad98d3a893c6c768dde036088843b104366d18387c3703",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/test_lammps_utils.py"
+    },
+    {
+      "source": "agents/lammps/tools/lammps-cpu/tool.yaml",
+      "path": "vendor/discovery/agents/lammps/tools/lammps-cpu/tool.yaml",
+      "sha256": "23f7c353559114b6f06ca831d498ba1a3e109e19619884bba17a4ded13ba6586",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/lammps/tools/lammps-cpu/tool.yaml"
+    },
+    {
+      "source": "agents/stat-agent/README.md",
+      "path": "vendor/discovery/agents/stat-agent/README.md",
+      "sha256": "35a3f4b7fa357090ea097aea44d3b71aaca391d97538acb102aa4e00c30ea113",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/stat-agent/README.md"
+    },
+    {
+      "source": "agents/stat-agent/agent.yaml",
+      "path": "vendor/discovery/agents/stat-agent/agent.yaml",
+      "sha256": "f3a956c260e96ac04f2a382e6d682a467a6c5f8fc8bd8d2fee7abb68fff2f5f9",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/stat-agent/agent.yaml"
+    },
+    {
+      "source": "agents/stat-agent/metadata.yaml",
+      "path": "vendor/discovery/agents/stat-agent/metadata.yaml",
+      "sha256": "068a91394b12aaf9da3fb27f3fe98ed15aefa7eeedec21b1e48700cb944aaf07",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/agents/stat-agent/metadata.yaml"
+    },
+    {
+      "source": "docs/schemas/starter-kit-schema.json",
+      "path": "vendor/discovery/docs/schemas/starter-kit-schema.json",
+      "sha256": "45fc97f682943a62311cd15e029ff6ed06dac3edd6cf4167475979ade77acbd9",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/docs/schemas/starter-kit-schema.json"
+    },
+    {
+      "source": "skills/validated-scenario-runner/SKILL.md",
+      "path": "vendor/discovery/skills/validated-scenario-runner/SKILL.md",
+      "sha256": "a2ba5db3ff9ca30810695c3a48cf46eeafd470c37e81e87f7229bcb63ea91527",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/skills/validated-scenario-runner/SKILL.md"
+    },
+    {
+      "source": "starter-kits/chemistry-and-materials/kit.json",
+      "path": "vendor/discovery/starter-kits/chemistry-and-materials/kit.json",
+      "sha256": "aa0039b46de1b57a95fba3deb5ec5541c08c501cfadbd9e02488fbc170a47ed9",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/starter-kits/chemistry-and-materials/kit.json"
+    },
+    {
+      "source": "validated-scenarios/README.md",
+      "path": "vendor/discovery/validated-scenarios/README.md",
+      "sha256": "4d3e1cf36a6b2f5492489bfbc73d225edc02a035273d3fe016f67889eb9ea72e",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/validated-scenarios/README.md"
+    },
+    {
+      "source": "validated-scenarios/cms/moisturizer-formulation/README.md",
+      "path": "vendor/discovery/validated-scenarios/cms/moisturizer-formulation/README.md",
+      "sha256": "8c01609728a6413ee470ff3ac9e81d1112385b1e99512e715c181d4786f2500c",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/validated-scenarios/cms/moisturizer-formulation/README.md"
+    },
+    {
+      "source": "validated-scenarios/templates/Validated-Scenario-Template.md",
+      "path": "vendor/discovery/validated-scenarios/templates/Validated-Scenario-Template.md",
+      "sha256": "73babf396290144ecc87b0a5d7106dc9801723fb0ad5f9c1454eb44412803f0e",
+      "url": "https://github.com/microsoft/discovery/blob/08cb6df3a04448a59b9527b48ce8244e21a42319/validated-scenarios/templates/Validated-Scenario-Template.md"
+    }
+  ]
+}

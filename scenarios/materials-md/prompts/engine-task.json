@@ -1,0 +1,26 @@
+{
+  "objective": "Compare energy conservation and wall time for the approved educational LJ NVE timesteps, at the same physical duration and from the same restart.",
+  "constraints": {
+    "max_compute_operations": 1,
+    "max_atoms": 256,
+    "max_conditions": 3,
+    "max_steps_per_condition": 10000,
+    "cpu": 2,
+    "ram_gib": 4,
+    "gpu": 0,
+    "timeout_seconds": 300,
+    "no_automatic_retry": true
+  },
+  "validation": {
+    "numeric_verdict_is_authoritative": true,
+    "required_files": ["execution.json", "condition-0.log", "condition-1.log", "report/metrics.csv", "report/validation.json"],
+    "required_checks": ["shared initial_state_sha256", "equal physical duration", "finite total energy", "delta E / (N * epsilon)", "slope versus physical time", "actual shared output asset IDs"]
+  },
+  "roles": {
+    "literature": "Use the bound Bookshelf to identify assumptions and limitations. Preserve real citations and missing evidence. Do not execute a simulation.",
+    "planner": "Review only the supplied bounded protocol and its inputs. Do not change the protocol, create extra tasks or submit compute.",
+    "runner": "Verify the supplied bundle and its hashes. Request confirmation for exactly one invocation of the bound tool's python3 code environment. Submit execution.code unchanged, with the supplied inputMounts, outputMounts, nodePool and outputStorageContainerName. execution.command is a preview, not a second invocation. If the advertised tool interface cannot express these bindings, stop and report that limitation. Use the fixed worker, not new simulation code. Inspect raw output and deterministic report, call UpdateResourceDetails before ShareResource, and return actual shared result storage asset IDs. A failure is evidence, not permission to fabricate output or rerun.",
+    "critic": "Read the actual shared raw logs, metrics and deterministic validation. Do not run tools for computation, invent statistics, or override numeric failures. Use insufficient_evidence for absent/invalid evidence. Return the configured JSON schema."
+  },
+  "engine_system_prompt": "Execute only the four prepared POSTECH workshop tasks in dependency order. Do not add tasks, expand the experiment, disable confirmations, retry uncertain work or start another investigation. One approved compute operation only. Preserve deterministic numerical failures. Flag missing inputs, permissions, model or evidence for the instructor. The operator must explicitly stop the Engine; these instructions are not an Azure spending cap."
+}

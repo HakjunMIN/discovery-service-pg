@@ -1,0 +1,18 @@
+{
+  "catalogRole": "critic",
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "scientific_verdict": {
+        "type": "string",
+        "enum": ["supported", "not_supported", "invalid", "insufficient_evidence"]
+      },
+      "numeric_valid": {"type": "boolean"},
+      "issues": {"type": "array", "items": {"type": "string"}},
+      "evidence_assets": {"type": "array", "items": {"type": "string"}},
+      "limitations": {"type": "array", "items": {"type": "string"}}
+    },
+    "required": ["scientific_verdict", "numeric_valid", "issues", "evidence_assets", "limitations"],
+    "additionalProperties": false
+  }
+}

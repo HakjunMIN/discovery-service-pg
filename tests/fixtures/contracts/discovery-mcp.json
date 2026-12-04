@@ -1,0 +1,1522 @@
+{
+  "observedAt": "2026-12-02",
+  "source": "https://mcp.discovery.azure.com/mcp",
+  "tools": [
+    {
+      "name": "UpsertAgent",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "agentName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "agentName": {
+            "type": "string"
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "humanInTheLoop": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "discoveryExtensions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "toolIds": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "knowledgeBaseIds": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "temperature": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "topP": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "reasoningEffort": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "foundryTools": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "ListResponses",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "conversationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "conversationName": {
+            "type": "string"
+          },
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "order": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "before": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "ListInvestigations",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "CreateOrUpdateInvestigation",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "CreateDiscoveryTool",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "toolName",
+          "location",
+          "version",
+          "definitionContent"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "toolName": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "definitionContent": {
+            "type": "string"
+          },
+          "environmentVariablesJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "ListConversations",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "createdSince": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "GetTask",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName",
+          "taskName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "taskName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "GetConversation",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "conversationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "conversationName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "GetResponse",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "conversationName",
+          "discoveryResponseId"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "conversationName": {
+            "type": "string"
+          },
+          "discoveryResponseId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "AddTaskComment",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName",
+          "taskName",
+          "text",
+          "createdBy",
+          "createdByType"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "taskName": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "createdByType": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "ListToolRuns",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "live": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "reverse": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "skip": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "top": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "GetResponseInputs",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "conversationName",
+          "discoveryResponseId"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "conversationName": {
+            "type": "string"
+          },
+          "discoveryResponseId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "CancelResponse",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "conversationName",
+          "discoveryResponseId"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "conversationName": {
+            "type": "string"
+          },
+          "discoveryResponseId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "GetWorkspace",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "StopDiscoveryEngine",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "GetIndexingOperationStatus",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "bookshelfName",
+          "knowledgeBaseName",
+          "operationId"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "bookshelfName": {
+            "type": "string"
+          },
+          "knowledgeBaseName": {
+            "type": "string"
+          },
+          "operationId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "GetDiscoveryEngineMemory",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "skip": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "top": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "maxPageSize": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "CancelToolRun",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "operationId"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "operationId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "ListTasks",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "filter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "GetKnowledgeBase",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "bookshelfName",
+          "knowledgeBaseName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "bookshelfName": {
+            "type": "string"
+          },
+          "knowledgeBaseName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "GetAgent",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "agentName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "agentName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "UpdateTask",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName",
+          "taskName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "taskName": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priority": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignedToType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignedToId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dependsOnJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "relatedToJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validationRequirementsJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "storageAssetIdsJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resultText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resultStorageAssetIdsJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "ListAgents",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "CreateTask",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName",
+          "title",
+          "description"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "priority": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignedToType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignedToId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dependsOnJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "relatedToJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validationRequirementsJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "storageAssetIdsJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "SubmitToolRun",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "toolId",
+          "nodePoolIds"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "toolId": {
+            "type": "string"
+          },
+          "nodePoolIds": {
+            "type": "string"
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "storageId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "inputDataJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outputDataJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "inlineFilesJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "infraOverridesJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environmentVariablesJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "CreateResponse",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "conversationName",
+          "messageText",
+          "agentName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "conversationName": {
+            "type": "string"
+          },
+          "messageText": {
+            "type": "string"
+          },
+          "agentName": {
+            "type": "string"
+          },
+          "storageAssets": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "structuredInputs": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "UpdateDiscoveryEngine",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "systemPrompt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "configurationJson": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "GetToolRunStatus",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "operationId"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "operationId": {
+            "type": "string"
+          },
+          "logCount": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "GetDiscoveryEngine",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "StartDiscoveryEngine",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "CreateConversation",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "SubmitResponseUserInput",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "conversationName",
+          "discoveryResponseId",
+          "confirmationName",
+          "status"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "conversationName": {
+            "type": "string"
+          },
+          "discoveryResponseId": {
+            "type": "string"
+          },
+          "confirmationName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "SearchKnowledgeBase",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "bookshelfName",
+          "knowledgeBaseName",
+          "query"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "bookshelfName": {
+            "type": "string"
+          },
+          "knowledgeBaseName": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "GetInvestigation",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "GetProject",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "GetComputeUsage",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "StartTask",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "subscriptionId",
+          "resourceGroupName",
+          "workspaceName",
+          "projectName",
+          "investigationName",
+          "taskName"
+        ],
+        "properties": {
+          "subscriptionId": {
+            "type": "string"
+          },
+          "resourceGroupName": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "investigationName": {
+            "type": "string"
+          },
+          "taskName": {
+            "type": "string"
+          },
+          "assigneeType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assigneeId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

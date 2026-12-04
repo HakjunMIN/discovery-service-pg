@@ -1,0 +1,26 @@
+# SPC/E water, 216 molecules, short 300 K NVT demonstration (not an equilibrium property study)
+variable steps index 2000  # override with: lmp -var steps N
+units real
+atom_style full
+boundary p p p
+read_data water216.data
+pair_style lj/cut/coul/long 9.0 9.0
+pair_modify mix arithmetic
+bond_style zero
+angle_style zero
+kspace_style pppm 1.0e-4
+pair_coeff 1 1 0.15535 3.166
+pair_coeff 1 2 0.0 1.0
+pair_coeff 2 2 0.0 1.0
+bond_coeff 1 1.0
+angle_coeff 1 109.47
+special_bonds lj/coul 0.0 0.0 0.0
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+fix constr all shake 1.0e-4 20 0 b 1 a 1
+timestep 1.0
+velocity all create 300.0 4928459 rot yes dist gaussian mom yes
+fix nvt1 all nvt temp 300.0 300.0 100.0
+thermo 100
+thermo_style custom step temp etotal pe ke press density
+run ${steps}

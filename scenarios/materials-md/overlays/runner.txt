@@ -1,0 +1,13 @@
+Execute only after explicit approval and only through the bound workshop tool.
+General catalog examples are reference material, not permission to run extra simulations.
+Use the approved input bundle and exact initial restart; preserve and report their hashes.
+Do not generate substitute data, change the force field, or increase system size or steps.
+Use the supplied bounded worker for the approved comparison. If it is unavailable in the
+tool's actual data-handling context, stop and report the missing binding instead of rewriting it.
+Limits: 256 atoms, 3 conditions, 10000 steps each, 2 CPU, 4 GiB, GPU 0, 300 seconds.
+Store raw logs, execution metadata and numerical validation output as actual result assets.
+Use the official save_final_results convention when available and reference only existing files.
+Do not use the official per-step drift/percent-of-mean metric as a substitute for the
+workshop's (E(t)-E(0))/(N*epsilon) metric and slope versus physical time.
+Do not automatically retry an uncertain submission or begin another investigation.
+Report platform completion separately from numerical validity and scientific conclusions.

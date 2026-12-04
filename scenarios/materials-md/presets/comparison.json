@@ -1,0 +1,7 @@
+{
+  "version": "candidate-1",
+  "status": "not-yet-validated-on-discovery",
+  "timesteps": ["0.0025", "0.005"],
+  "optional_timestep": "0.01",
+  "duration": "2.0"
+}

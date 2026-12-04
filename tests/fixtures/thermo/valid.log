@@ -1,0 +1,9 @@
+# SYNTHETIC unit-test data; not a LAMMPS run.
+POSTECH_ENERGY_BASIS total
+POSTECH_UNITS lj
+POSTECH_INITIAL_STATE_SHA256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Step Time Atoms Temp PotEng KinEng TotEng
+0 0 256 1.0 -1382.5 382.5 -1000
+200 1 256 1.0 -1382.372 382.5 -999.872
+400 2 256 1.0 -1382.244 382.5 -999.744
+Loop time of 1 on 1 procs for 400 steps with 256 atoms

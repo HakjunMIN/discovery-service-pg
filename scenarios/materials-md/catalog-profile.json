@@ -1,0 +1,32 @@
+{
+  "name": "postech-materials-md",
+  "kind": "workshop-subset-profile-not-published-catalog-kit",
+  "upstream_kit": "starter-kits/chemistry-and-materials/kit.json",
+  "source_lock": "config/discovery-catalog.lock.json",
+  "roles": {
+    "literature": {"source": "agents/bookshelf-researcher/agent.yaml", "mode": "knowledge-bound"},
+    "planner": {"source": "agents/lammps/agent.yaml", "mode": "planning-only"},
+    "runner": {"source": "agents/lammps/agent.yaml", "mode": "approved-bounded-tool"},
+    "critic": {"source": "agents/stat-agent/agent.yaml", "mode": "core-principles-only"}
+  },
+  "research_skills": {
+    "evidence-comparison-dashboard": "required-for-source-comparison",
+    "discovery-design-tasks": "reference-for-service-task-design",
+    "build-research-paper": "optional-after-real-results",
+    "validated-scenario-runner": "reference-only-not-a-validation-claim"
+  },
+  "baseline": {
+    "source_example": "agents/lammps/agent.yaml#EXAMPLE-Parameter-Sweep",
+    "adaptation": "256-atom equal-physical-time NVE timestep comparison",
+    "live_validated": false
+  },
+  "optional_extension": {
+    "source": "agents/lammps/tools/lammps-cpu/example-input-files/quick-test",
+    "topic": "LJ HEX versus eHEX energy conservation",
+    "enabled": false,
+    "requires_separate_scope_and_compute_approval": true
+  },
+  "blanket_catalog_deployment": false,
+  "human_in_the_loop": "Enabled",
+  "tool_confirmation": "Enabled"
+}

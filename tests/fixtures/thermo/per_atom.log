@@ -1,0 +1,8 @@
+# SYNTHETIC per-atom input; must never be treated as total energy.
+POSTECH_ENERGY_BASIS per_atom
+POSTECH_UNITS lj
+POSTECH_INITIAL_STATE_SHA256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Step Time Atoms Temp PotEng KinEng TotEng
+0 0 256 1.0 -5.400390625 1.494140625 -3.90625
+400 2 256 1.0 -5.399390625 1.494140625 -3.90525
+Loop time of 1 on 1 procs for 400 steps with 256 atoms

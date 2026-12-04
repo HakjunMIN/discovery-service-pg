@@ -1,0 +1,7 @@
+# 실제 값은 진행자가 .local/workshop.toml로 제공합니다. 이 파일에는 비밀 값을 넣지 않습니다.
+tenant_id = "00000000-0000-0000-0000-000000000000"
+subscription_id = "00000000-0000-0000-0000-000000000000"
+workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/workspaces/ws-example"
+workspace_endpoint = "https://ws-example.workspace.discovery.azure.com"
+project = "postech-md-team1"
+allow_writes = false

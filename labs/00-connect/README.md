@@ -1,0 +1,65 @@
+# 00. 개인 계정으로 Discovery 연결하기
+
+**목표:** 모델의 답변이 아니라 실제 서비스 응답으로 팀 프로젝트 연결을 확인한다. 약 15분.
+
+`waterdemo` 참가자는 대신 [기존 LammpsWaterAgent 실습](../waterdemo/README.md)을 사용한다.
+아래 순서는 팀별 소재 실습 프로젝트를 배정받은 경우에 해당한다.
+
+## 먼저 구분할 것
+
+| 구분 | 계정·실행 위치 | 비용·역할 |
+|---|---|---|
+| Copilot 대화·코드 작성 | 개인 GitHub 계정, VS Code | 3일 $100 Copilot 크레딧 |
+| Bookshelf·연구 에이전트·Engine | 개인 Entra 계정으로 접근하는 진행자의 Discovery | 별도 Azure 비용, 진행자 배포 모델 |
+| LAMMPS | Discovery 수퍼컴퓨터 VM | 별도 Azure 계산 비용 |
+| 수치 판정·그림 | 학생 PC의 uv 관리 환경 | 모델 판정이 아닌 결정론적 코드 |
+
+Copilot에서 선택한 모델과 Discovery 에이전트의 모델은 별개다. Copilot은 계정·조직 정책에
+표시되는 모델을 사용하며, 모델 선택이 Azure 모델 배포를 바꾸지는 않는다.
+
+## 준비와 연결
+
+[저장소 설치 안내](../../README.md#연결-준비)에 따라 uv 환경·패키지 설치와 개인 Azure 로그인을 준비한다.
+이하 명령은 저장소 루트에서 uv로 실행한다. macOS와 Windows 모두 같은 명령을 사용하며
+가상환경 활성화나 Python 경로 지정은 필요하지 않다.
+공백·한글이 있는 경로는 큰따옴표로 감싼다.
+
+진행자가 제공할 파일은 `.local/workshop.toml`이다. `config/workshop.example.toml`은
+연결 필드 예시일 뿐, 완성된 팀 실습 설정이 아니다. 기존 다른 프로젝트 설정을 복사하지 않는다.
+
+```bash
+uv run --no-sync python -m postech_lab setup --config .local/workshop.toml
+uv run --no-sync python -m postech_lab doctor --config .local/workshop.toml --json
+```
+
+`setup`은 로컬 `.mcp.json`을 생성한다. `doctor`는 읽기 전용으로
+`GetProject`, `ListAgents`, `GetComputeUsage`를 호출한다. 리소스 생성·계산은 하지 않는다.
+도구 하나가 실패해도 다른 읽기 결과는 보존하며, 일부만 성공하면 종료 코드는 2다.
+VS Code의 MCP 서버 목록에서 `postechDiscovery` 신뢰 요청을 확인하고 Copilot에 요청한다.
+
+> 내 팀 프로젝트와 계산 사용량을 실제 Discovery 도구로 조회해줘.
+> 프로젝트 이름과 호출한 도구를 보여줘. 생성·검색·계산은 실행하지 마.
+
+**완료 근거:** 지정 프로젝트 응답, agent 목록 응답, 사용량 응답이 모두 성공하고,
+Copilot 도구 실행 내역에 실제 호출이 있다. 빈 agent 목록은 조회 성공일 수 있지만
+실습 에이전트 배포 완료를 뜻하지 않는다.
+프로젝트 조회가 HTTP 200이어도 `properties.provisioningState=Failed`이면 배포 완료가 아니다.
+진행자에게 상태를 전달하고 새 프로젝트·에이전트를 임의로 만들지 않는다.
+
+## 막혔을 때
+
+| 현상 | 대응 |
+|---|---|
+| uv를 찾을 수 없음 | 공식 안내로 uv 설치 후 터미널과 VS Code 재시작 |
+| MCP에서 모듈을 찾을 수 없음 | 저장소 설치 안내의 두 `uv pip` 명령을 실행한 뒤 MCP 서버 재시작 |
+| 기존 postechDiscovery 설정 충돌 | `.mcp.json`의 해당 항목만 직접 확인·제거한 뒤 `setup` 재실행. 다른 서버는 보존 |
+| 인증 오류 | 진행자가 안내한 tenant로 개인 `az login`을 다시 수행 |
+| HTTP 403 | 진행자에게 프로젝트·도구·Blob 데이터 권한 확인 요청 |
+| HTTP 500 | 서비스 장애로 기록하고 중단. 다른 모델의 답변으로 대체하지 않음 |
+| 채팅 답변만 있고 도구 호출 없음 | 연결 확인 실패. MCP 서버·조직 정책 점검 |
+
+토큰·비밀번호·Storage key를 채팅이나 Git에 넣지 않는다. 오류 해결을 위해
+전체 도구 자동 승인이나 공용 저장소 접근 권한을 켜지 않는다.
+
+**제출:** 프로젝트 이름, 성공/실패, 오류가 있다면 상태 코드. 토큰은 제출하지 않는다.
+다음: 진행자가 KB 인덱싱 완료를 확인한 후 [01. 근거 검색](../01-evidence/README.md).

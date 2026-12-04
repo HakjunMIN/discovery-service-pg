@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "scope": "Original educational corpus; not a literature review or live-validation record",
+  "sources": [
+    {
+      "document_id": "md-basics-v2",
+      "file": "inputs/md-basics.txt",
+      "sha256": "3e6d239fb3067ca0587994193618028d3fddd97836d296a1c1bfbd2585489372",
+      "languages": ["ko", "en"],
+      "public_url": null,
+      "rights_basis": "Original text authored for this repository and workshop indexing; no third-party full text reproduced.",
+      "reference_urls": [
+        "https://docs.lammps.org/units.html",
+        "https://docs.lammps.org/pair_lj_smooth_linear.html"
+      ]
+    },
+    {
+      "document_id": "nve-limits-v2",
+      "file": "inputs/nve-limits.txt",
+      "sha256": "5aa60e0263025e689ba64dcb2e64e1476f6484a8d13d0694c58aa1b4681959e3",
+      "languages": ["ko", "en"],
+      "public_url": null,
+      "rights_basis": "Original text authored for this repository and workshop indexing; no third-party full text reproduced.",
+      "reference_urls": [
+        "https://docs.lammps.org/fix_nve.html",
+        "https://docs.lammps.org/units.html"
+      ]
+    },
+    {
+      "document_id": "workflow-evidence-v2",
+      "file": "inputs/workflow-evidence.txt",
+      "sha256": "e2f79646c994dce64f6343a62276740feb0c62714271d85500cb3aa68810d357",
+      "languages": ["ko", "en"],
+      "public_url": null,
+      "rights_basis": "Original text describing this repository's workshop contracts; no third-party full text reproduced.",
+      "reference_urls": []
+    }
+  ]
+}

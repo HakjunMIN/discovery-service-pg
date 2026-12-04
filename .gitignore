@@ -1,6 +1,7 @@
 .worktrees/
 .superpowers/
 .local/
+.mcp.json
 .venv/
 __pycache__/
 *.py[cod]

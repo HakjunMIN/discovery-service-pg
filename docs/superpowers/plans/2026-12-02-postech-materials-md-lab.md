@@ -30,6 +30,8 @@
 - 공개 데이터만 사용한다. 토큰·명단·실제 설정·개인 결과는 Git에서 제외한다.
 - Git 초기화는 구현 시작 시 수행하되 기존 저장소가 생겼다면 변경 상태를 먼저 확인한다. 원격 저장소 생성·push는 별도 요청 없이 수행하지 않는다.
 - 아래 commit 단계는 실행 세션에 적용되는 필수 Co-authored-by/Copilot-Session trailers를 포함한다.
+- 후속 사용자 요청에 따라 `microsoft/discovery` 공식 에이전트·연구 스킬·유사 스타터킷을 우선 재사용한다. 원본 commit/hash/license를 고정하고 교육용 변경은 별도 overlay로 남긴다.
+- `chemistry-and-materials` 전체 배포 대신 LAMMPS 중심 subset을 사용한다. 공식 deployer의 일괄 `Disabled` 확인 설정은 계승하지 않는다.
 
 ## Review Focus
 
@@ -69,14 +71,14 @@ tests/fixtures/                    # 합성·비민감 API 및 수치 fixtures
 
 공통 타입은 `contracts.py`에 정의한다. 잘못된 값은 각 경계에서 명시적 예외와 CLI 비정상 종료로 처리한다.
 
-- `WorkshopConfig`: `tenant_id`, `subscription_id`, `workspace_id`, `project`, `tool_id`, `nodepool_id`, `input_asset_id`, `output_container_id`, `blob_container`, `workspace_endpoint`, `bookshelf_endpoint`, `knowledge_base_id`, `api_version`.
+- `WorkshopConfig`: `tenant_id`, `subscription_id`, `workspace_id`, `project`, `tool_id`, `nodepool_id`, `input_asset_id`, `output_container_id`, `output_asset_id`, `blob_container`, `image_uri`, `workspace_endpoint`, `bookshelf_name`, `knowledge_base_name`, `api_version`.
 - `RunPolicy`: `cpu=2`, `ram_gib=4`, `gpu=0`, `execution_timeout_seconds=300`, `queue_timeout_seconds=900`, `max_conditions=3`, `max_atoms=256`, `max_steps_per_condition=10000`.
 - `InitialState`: `path`, `sha256`, `seed`, `atoms`, `units`, `potential`, `cutoff`, `lammps_version`, `image_digest`.
 - `ExperimentSpec`: `initial_state: InitialState`, `timesteps: tuple[Decimal, ...]`, `duration: Decimal`. 후보값은 Task 2에서 정하고 리허설 후 버전 고정한다.
 - `ThermoSample`: `step: int`, `time: float`, `temperature: float`, `total_energy: float`.
 - `RunExpectation`: `steps`, `duration`, `atoms`, `epsilon`, `initial_state_hash`, `energy_basis="total"`.
 - `ValidationIssue`: `code`, `message`, `evidence_path`. `AnalysisResult`: `metrics`, `issues`, `scientific_verdict`. 플랫폼 실행 상태는 포함하지 않는다.
-- `RunReceipt`: `operation_id`, `project`, `request_digest`, `manifest_path`. `RunStatus`: `state`, `timestamps`, `error`, `output_references`.
+- `RunReceipt`: `operation_id`, `request_id`, `request_digest`, `workspace_id`, `project`, `output_uri`, `submitted_at`; run 디렉터리에 request/receipt를 보관한다. `RunStatus`: `operation_id`, `state`, `details`(원본 응답).
 - `KnowledgeAnswer`: `text`, `citations`, `request_id`. 각 citation에는 `source_id`, `title`, 검증된 `url` 또는 실제 source asset reference를 포함한다.
 - `ResourceChange`: `key`, `scope`, `operation`, `desired`, `ownership`. `DeploymentPlan`: `changes`, `cost_evidence`, `retention_window`, `sha256`.
 - `DeploymentManifest`: 이 실행에서 생성·변경한 ID와 역할 할당, 이전 값, 버전, 결과. 비밀 값과 참가자 명단은 포함하지 않는다.
@@ -227,7 +229,7 @@ assert index_request_count == 0
 ```
 
 - [ ] **Step 3: Run** `python -m pytest tests/test_knowledge.py tests/test_agents.py -q`; expect missing implementation failures.
-- [ ] **Step 4: Implement definitions and adapters against Task 1 contracts.** Use actual discovered Discovery MCP/REST operations for knowledge indexing/query, agents/investigations/tasks/cognition. Do not equate local Copilot tasks with service Tasks. Create team-scoped agents using existing model deployments; preserve tool approval/confirmation controls rather than inheriting a deployer's blanket Disabled settings.
+- [ ] **Step 4: Implement definitions and adapters against Task 1 contracts.** Reuse pinned official `bookshelf-researcher` and `lammps` source definitions, plus applicable official task-design/review guidance; apply explicit workshop overlays rather than recreating domain agents. Use actual discovered Discovery MCP/REST operations for knowledge indexing/query, agents/investigations/tasks/cognition. Do not equate local Copilot tasks with service Tasks. Create team-scoped agents using existing model deployments; preserve tool approval/confirmation controls rather than inheriting a deployer's blanket Disabled settings.
 - [ ] **Step 5: Implement a bounded guided Engine example.** It must include one approved compute operation, numerical validation and critique with shared result assets. Starting Engine is explicit and billable, not an automatic side effect of provisioning.
 - [ ] **Step 6: Verify** contract tests for agent/task payloads and idempotency; commit the service-agent deliverable.
 
@@ -251,7 +253,7 @@ assert "실행하지 않음" in capsys.readouterr().out
 ```
 - [ ] **Step 2: Run** `python -m pytest tests/test_cli.py -q`; expect missing CLI failures.
 - [ ] **Step 3: Implement commands by composing existing functions.** Do not duplicate experiment or API logic in skills. Report queue/running/failed/unknown states honestly. Validate config before all requests.
-- [ ] **Step 4: Write four skills** mapping connect, experiment, review and Engine tasks to these commands and verified Discovery MCP tools. Tell Copilot to show intended project, tool, conditions and cost-bearing action before execution. Never use blanket auto-approve permissions.
+- [ ] **Step 4: Write four thin workshop skills** mapping connect, experiment, review and Engine tasks to these commands and verified Discovery MCP tools. Reuse the official evidence-comparison dashboard unchanged; reference official task-design and optional paper-building workflows instead of recreating them. Tell Copilot to show intended project, tool, conditions and cost-bearing action before execution. Never use blanket auto-approve permissions.
 - [ ] **Step 5: Write the Korean lab and knowledge material.** Explain three execution locations/models, personal GitHub vs Azure sign-in, LJ units/NVE, evidence versus claim, expected outputs and recovery. Produce Bookshelf-compatible `.txt`/HTML originals with source manifest; do not upload Markdown as though the indexer necessarily supports it. Do not bundle third-party full texts without verified rights.
 - [ ] **Step 6: Verify** CLI tests and all documented commands in offline mode on Windows/macOS-compatible paths. Commit the student experience.
 

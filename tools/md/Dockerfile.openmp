@@ -1,0 +1,9 @@
+# check=skip=InvalidDefaultArgInFrom
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+# Require an explicitly approved base; repair its missing GNU OpenMP SONAME link.
+RUN test -f /opt/conda/lib/libgomp.so.1.0.0 \
+    && test ! -e /opt/conda/lib/libgomp.so.1 \
+    && ln -s libgomp.so.1.0.0 /opt/conda/lib/libgomp.so.1 \
+    && lmp -h

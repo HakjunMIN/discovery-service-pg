@@ -1,0 +1,40 @@
+POSTECH 교육 자료: 동일 초기 상태의 분자동역학 비교
+자료 ID: md-basics-v2
+작성 범위: 이 저장소의 교육용 Lennard-Jones 실습
+
+연구 질문은 동일 초기 상태와 동일 물리 시간에서 timestep 변화가 에너지 보존 오차와 실행시간에 미치는 영향이다. 특정 실제 소재의 물성을 계산하는 과제가 아니다.
+
+계는 FCC 4 x 4 x 4 배열의 256원자이며 초기 밀도는 0.8442이다. 주기 경계를 사용한다. LJ 환산 단위에서 질량, epsilon, sigma는 각각 1이다. 물리계에 대한 별도 대응 관계 없이 LJ 시간이나 온도를 초 또는 켈빈으로 표기해서는 안 된다.
+
+상호작용은 cutoff 3.0의 lj/smooth/linear이다. 이 방식은 cutoff에서 에너지와 힘이 연속적으로 0이 되도록 보정한 Lennard-Jones 상호작용이다. 이는 절단 자체가 초래하는 불연속 효과를 줄이기 위한 선택이지 timestep 오차가 사라진다는 뜻은 아니다.
+
+진행자는 seed 20261210, timestep 0.0025, 목표 온도 1.0, damping 0.25로 NVT 2000 step을 수행한다. NVT fix를 제거하고 공통 restart를 저장한다. 이 절차는 교육용 초기화 규약이다. 2000 step만으로 모든 관측량의 평형화가 엄밀히 증명되는 것은 아니다.
+
+각 생산 조건은 그 공통 restart를 읽고 시간 원점을 0으로 맞춘 뒤 NVE 적분을 수행한다. 기본 timestep은 0.0025와 0.005이며 생산 물리 시간은 둘 다 2이다. 따라서 step 수는 각각 800과 400이다. 선택 조건 0.01의 step 수는 200이다. 동일한 step 수를 쓰면 물리 시간이 달라지므로 이 질문에 맞는 비교가 아니다.
+
+초기 상태의 동일성은 seed만으로 확인하지 않는다. 실제 restart 파일의 SHA-256, LAMMPS 버전, 컨테이너 image digest와 실험 입력을 보존한다. 조건별 원자 수, 경계, 상호작용, 생산 시간과 에너지 출력 기준도 같아야 한다.
+
+외부 참조: https://docs.lammps.org/units.html
+외부 참조: https://docs.lammps.org/pair_lj_smooth_linear.html
+이 글은 저장소용 원본 설명문이며 위 외부 문서의 전문을 복제하지 않았다.
+
+English companion: controlled molecular dynamics comparison
+Document ID: md-basics-v2
+This companion describes the same educational protocol as the Korean text, not an additional experiment or an independent source.
+
+The research question is how the integration timestep affects total energy conservation and execution time when the initial state and physical duration are held fixed. This molecular dynamics comparison uses an educational Lennard-Jones system. It does not predict the properties of a particular real material.
+
+The initial system contains 256 atoms in a 4 by 4 by 4 FCC lattice at density 0.8442 with periodic boundaries. Atomic mass, epsilon, and sigma are all one in reduced Lennard-Jones units. The physical duration and instantaneous temperature must not be reported in seconds or kelvin without an explicit mapping to a physical material.
+
+The interaction uses lj/smooth/linear with cutoff 3.0. This interaction shifts the potential so that both potential energy and force approach zero continuously at the cutoff. The smooth cutoff reduces discontinuities from truncation; it does not eliminate the integration error in total energy.
+
+The instructor prepares the common initial state with random seed 20261210, timestep 0.0025, target temperature 1.0, and thermostat damping 0.25 for 2000 NVT steps. The instructor then removes the thermostat and saves the common restart file. This initialization protocol is a teaching convention. The short equilibration run does not prove that every observable is equilibrated.
+
+Every production calculation reads the same restart file, resets the time origin, and uses NVE integration without a thermostat. The physical duration is two reduced time units for both conditions. A timestep of 0.0025 requires 800 steps, while a timestep of 0.005 requires 400 steps. The optional timestep of 0.01 requires 200 steps. Equal step counts would give different physical durations and would not answer the stated research question.
+
+The control variables are the initial state, atom count, periodic boundaries, interaction, physical duration, and energy output convention. The restart hash, LAMMPS version, container image digest, and simulation input provide execution evidence that these control variables were preserved. A common random seed alone does not establish an identical initial state.
+
+The raw logs must retain the total energy at the initial state and throughout each production calculation. The energy error must be compared over the same physical duration. The execution evidence links the restart file and simulation input to the raw logs; a successful service status alone is not evidence that the control variables match.
+
+External references: https://docs.lammps.org/units.html and https://docs.lammps.org/pair_lj_smooth_linear.html
+This is original workshop explanatory text, not a reproduction of those manuals.

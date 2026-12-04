@@ -1,0 +1,37 @@
+POSTECH 교육 자료: 연구 주장과 실행 근거
+자료 ID: workflow-evidence-v2
+작성 범위: GitHub Copilot과 Azure Discovery를 연결한 교육용 연구 절차
+
+학생의 Copilot은 질문과 코드 작성을 지원한다. Bookshelf는 검색 근거를 제공하고, Discovery 에이전트와 Engine은 서버 Task를 수행하며, 수퍼컴퓨터 VM은 LAMMPS를 실행한다. 학생 PC의 검증 코드는 원시 로그에서 수치를 다시 계산한다. Copilot 모델과 Discovery의 배포 모델은 별개이며 Copilot 크레딧은 Azure 사용료를 지불하지 않는다.
+
+Literature는 자료와 한계를 정리하고, Planner는 통제 변수와 실행 조건을 명시하며, Runner는 승인된 코드 환경에서 계산하고 실제 결과 asset을 공유한다. Critic은 근거와 주장을 대조한다. 여러 역할이 채팅으로 동의했다는 사실은 계산 또는 실험 검증이 아니다.
+
+연결 근거는 실제 도구 호출과 서비스 응답이다. 계산 근거는 접수 receipt, operation 상태, 입력 파일, 초기 상태 hash와 원시 로그다. 공유 근거는 서버 Task의 실제 storageAssetIds와 접근 가능한 파일이다. 모델이 출력한 임의의 경로나 "완료했다"는 문장은 이 근거를 대체하지 못한다.
+
+Bookshelf 검색 인용은 API가 제공한 fileName, passage index와 citation offset을 그대로 보존한다. API가 제공하지 않은 URL, 페이지 번호, 원문 직접 인용은 추측하지 않는다. 검색된 내용도 원본 자료와 대조한다. 이 교육 corpus에 공개 웹 URL은 없으며 외부 참고문서 링크와 corpus 자체의 출처를 구분한다.
+
+플랫폼 Succeeded는 시스템 실행 상태다. 과학적 가설의 supported 또는 not_supported는 수치 근거의 해석이다. 검증에 필요한 원시 자료가 없거나 일관성이 깨지면 insufficient_evidence로 구분한다. 긍정적인 모델 평가가 수치 검증 실패를 덮어쓰게 하지 않는다.
+
+응답 유실이나 대기 시간 초과는 서버 작업 취소가 아니다. 기존 request, receipt, journal을 보존하고 실제 operation과 대조한다. Engine 중지 상태와 이미 실행 중인 계산의 종료 상태도 각각 확인한다. "한 번만 실행" 프롬프트, 클라이언트 승인 플래그와 예산 알림은 서버의 강제 지출 상한이 아니다.
+
+이 글은 이 저장소의 실행 계약을 설명하기 위해 작성한 원본 교육 자료다. 실제 배포 또는 리허설이 성공했다는 증거가 아니다.
+
+English companion: research claims and execution evidence
+Document ID: workflow-evidence-v2
+This companion describes the same workflow contract as the Korean text. The two language sections are one educational source, not independent corroboration.
+
+GitHub Copilot helps the student formulate questions and write code. Bookshelf provides retrieved source evidence. Discovery agents and the Engine perform server tasks, and a supercomputer virtual machine runs LAMMPS. The student's local validation code recalculates numerical results from the raw logs. Copilot models are separate from deployed Discovery models, and Copilot credits do not pay Azure service charges.
+
+The Literature role organizes sources and interpretation limits. The Planner role states the control variables and execution conditions. The Runner role executes the approved code in its assigned environment and shares the actual result asset. The Critic role compares research claims with execution evidence. Agreement among these roles in a conversation is not a substitute for a calculation or for experimental validation.
+
+The execution evidence begins with actual tool calls and service responses. Calculation evidence includes the accepted receipt, operation status, simulation input, initial state hash, and raw logs. The common initial state and simulation input establish whether the control variables were held fixed. The raw logs establish the energy error over the required physical duration. Neither a generated file path nor a model's statement that a task is complete replaces those records.
+
+Sharing evidence consists of the real storageAssetIds on the server task and files that the intended participant can access. The Runner must share actual output assets, not merely mention a path in a chat response. The Critic must preserve the distinction between accessible raw logs, computed numerical results, and unsupported narrative claims.
+
+Bookshelf citations preserve the actual fileName, passage index, and citation offsets returned by the search API. Do not infer a URL, page number, or direct quotation that the API did not provide. Compare the retrieved claims with the original educational text. The workshop corpus has no public web URL; external reference links are not the location of the indexed source itself. The Korean text and its English companion must not be counted as independent evidence.
+
+A platform status of Succeeded describes system execution. A scientific verdict of supported or not_supported interprets the numerical evidence for a hypothesis. Missing raw logs or inconsistent control variables require an insufficient_evidence verdict. A positive model assessment cannot override a failed numerical validation of the initial state, physical duration, or energy error.
+
+A lost response or a local timeout does not cancel the remote operation. Preserve the request, receipt, and journal and reconcile the same server operation. Verify the Engine's stopped state separately from the terminal state of an already submitted calculation. A prompt asking for one execution, a client approval flag, and a budget alert are not server-enforced spending caps.
+
+This original educational text describes workshop contracts. It is not evidence that a deployment, indexing run, or rehearsal has succeeded.

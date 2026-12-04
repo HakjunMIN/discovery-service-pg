@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "seed": 20261204,
+  "time_budget_seconds": 200,
+  "claims": {"dt_ratio_max": 2.0, "greedy_ratio_max": 2.0},
+  "families": [
+    {"name": "uniform", "sizes": [4, 5, 6, 8, 10, 12, 14, 16, 20], "trials": 1500, "box": 1000},
+    {"name": "near_circle", "sizes": [8, 12, 16, 20], "trials": 500, "radius": 1000000, "jitter": 0.001}
+  ]
+}
