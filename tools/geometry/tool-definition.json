@@ -1,0 +1,40 @@
+{
+  "location": "swedencentral",
+  "tags": {"workshop": "postech-advanced-geometry"},
+  "properties": {
+    "version": "1.0.1",
+    "environmentVariables": {},
+    "definitionContent": {
+      "name": "geometry-search-cpu",
+      "description": "Exact convex-polygon triangulation counterexample search (MWT vs Delaunay vs greedy) for the POSTECH advanced geometry lab",
+      "category": "Computational Geometry",
+      "license": "MIT",
+      "version": "1.0.1",
+      "timeout_minutes": 15,
+      "code_environments": [
+        {
+          "language": "python3",
+          "command": "python3 \"/{{scriptName}}\"",
+          "infra_node": "worker",
+          "timeout_minutes": 15,
+          "description": "Python 3 with a verified exact-geometry bundle in /opt/geometry. ALWAYS use only the bundle: the script must be exactly `import subprocess, sys; sys.exit(subprocess.call([\"python3\", \"/opt/geometry/run_geometry.py\", PRESET, \"/app/outputs\"] + EXTRA))` where PRESET is \"random\", \"extreme\" or \"custom\" and EXTRA is [] for presets or [SPEC_JSON] (the user's search spec JSON copied verbatim as one string) for custom. Do not write your own geometry code, do not edit the spec, do not install packages. Always mount /app/outputs as an output. The runner validates the spec (families uniform|near_circle|pushed|climb, sizes 4..80, time_budget_seconds <= 200), prints a one-line JSON summary and writes search.json, results.json, summary.md, worst_case.json, ratio_vs_n.png and manifest.json to /app/outputs; it exits 2 on invalid input and 1 if its own exact re-verification fails. extreme takes about 10 s and random about 20 s (single process, 1 CPU). A search that finds no counterexample is not a proof."
+        }
+      ],
+      "infra": [
+        {
+          "name": "worker",
+          "infra_type": "container",
+          "image": {"acr": "acrdiscovery462649swc.azurecr.io/postech-materials-md:geometry-20261204"},
+          "compute": {
+            "infiniband": false,
+            "pool_type": "static",
+            "pool_size": 1,
+            "recommended_sku": ["Standard_D4s_v5"],
+            "min_resources": {"cpu": 1, "gpu": 0, "ram": "2Gi", "storage": "0Gi"},
+            "max_resources": {"cpu": 1, "gpu": 0, "ram": "2Gi", "storage": "0Gi"}
+          }
+        }
+      ]
+    }
+  }
+}

@@ -208,6 +208,72 @@ v2 corpus를 만들었다. 한국어 설명·질문과 교육적 한계는 유�
 - Shapely 2.2.0/GEOS 3.14.1 로컬 대조: extreme 비퇴화 27개 모두 Delaunay 일치. n=80에서 정확 구현 565ms, GEOS 0.9ms.
 - 증거: `.local/geometry-20261204-1708/`(`request.json`, `receipt.json`, `status.json`, `raw/`, `verification.json`, `bench-extreme.json`, `SHA256SUMS`).
 - 한계: Copilot Chat 프롬프트 응답과 학생 계정 권한, CGAL 선택 과제는 검증하지 않았다.
+- 이 절은 v1(강사 CLI 경로) 기록이다. 현재 실습은 아래 Discovery 경로를 쓴다.
+
+### 고급과정 계산기하(Discovery, 2026-12-04)
+
+[고급과정 실습](../../labs/advanced-geometry/README.md)은 waterdemo와 같은 구조로 동작한다.
+Copilot → `postechDiscovery` MCP → 프로젝트 `waterdemo`의 에이전트 3개 → 도구 `geometry-search-cpu`(Supercomputer `cpuv5`) 순서다.
+
+**리소스**
+
+| 항목 | 값 |
+|---|---|
+| 도구 | `rg-discovery/providers/Microsoft.Discovery/tools/geometry-search-cpu`, v1.0.1, 1 CPU·2 GiB·GPU 0, 이미지 `postech-materials-md:geometry-20261204` |
+| 에이전트 | `GeometryLibrarianAgent`(KB), `GeometryRunnerAgent`(도구), `GeometryCriticAgent`(KB). 정의는 `agents/geometry/*.json` |
+| 지식베이스 | `geometry-notes`(Bookshelf `pmd4626r`, storage asset `pmd4626r-common/geometry-corpus`), v2 corpus 3/3, 100% |
+| 수업용 investigation | `geo-workshop`. 학생(팀)마다 대화 1개를 직접 만든다 |
+| 출력 위치 | `stdiscovery462649swc/discoveryoutputs/waterdemo/<investigation>/<conversation>/toolOutputs/<id>/` |
+
+**진행자 준비(수업 1일 전)**
+
+```bash
+tools/geometry/build.sh geometry-20261204          # 이미지 빌드·자체 시험
+az acr login -n acrdiscovery462649swc
+docker push acrdiscovery462649swc.azurecr.io/postech-materials-md:geometry-20261204
+az rest --method put --body @tools/geometry/tool-definition.json \
+  --url "https://management.azure.com/subscriptions/<sub>/resourceGroups/rg-discovery/providers/Microsoft.Discovery/tools/geometry-search-cpu?api-version=2026-02-01-preview"
+az storage blob upload-batch --auth-mode login --account-name stdiscovery462649swc \
+  -d pmd4626r-common --destination-path geometry-corpus -s scenarios/geometry-mwt/knowledge/inputs --overwrite
+S="uv run --no-sync python scripts/instructor/geometry_discovery.py --config .local/geometry-instructor.toml"
+$S status
+$S kb-create && $S kb-index   # 각각 약 10분, kb-index는 완료까지 기다린다. 3/3·100% 전 수업 시작 금지
+# 로컬 시간 초과로 끊기면 재제출하지 말고: $S --operation <runId> kb-wait
+$S agents                                    # 세 에이전트 Upsert → Succeeded
+$S --investigation geo-workshop investigation
+```
+
+- 도구 PUT은 Accepted → Succeeded까지 약 80초 걸린다. 에이전트는 도구를 ID로만 참조하므로 도구를 바꾼 뒤 `agents --only runner`를 다시 실행한다.
+- KB 재색인은 같은 runId를 재사용한다. corpus를 바꾸면 Blob 해시를 `sources.json`과 대조한다.
+- 학생 설정은 `config/geometry.example.toml`을 복사해 `setup` → `doctor --agent GeometryRunnerAgent`로 확인한다.
+
+**리허설 결과(진행자 계정, 2026-12-04)**
+
+| 단계 | 경로 | ID | 결과 |
+|---|---|---|---|
+| random 프리셋 | 강사 스크립트 | 도구 실행 `28998f172d32418b8d0223610e99aef2` | Succeeded, 로컬 docker 결과와 바이트 단위 동일 |
+| extreme 프리셋 | 강사 스크립트 | 응답 `resp_febe7d7d…`, 도구 실행 `7756922259024815955cada3f6b905c9` | Succeeded, n=80·3.1134014853027026, `geometry verify` verified |
+| 0-2 에이전트 표 | Copilot CLI 1.0.120 | 대화 없음(읽기 전용) | PASS, 71초 |
+| 0-3 대화 생성 | Copilot CLI | `5c9d29ff-b4e8-4dda-b88b-2f7bee854e2d`(`geo-ghcptest`) | PASS |
+| 1-2 Librarian | Copilot CLI | `resp_145df9342ebe4d20ae2a04c8734fc066` | 수치 누설 없음. 명세 필드를 지어냄 → 지시문 수정 |
+| 1-2 Librarian 재시험 | 강사 스크립트 | `f0baba19-3ca6-4991-8757-1f703134280d`, `resp_3edc1a9a723c4ff8b3a0c2320fc90efb` | PASS, KB에서 명세 형식을 검색하고 지어내지 않음 |
+| 3-2 custom 명세 | Copilot CLI | 응답 `resp_afcb4bdd6e0e4570a825a31c74896751`, 도구 실행 `a517f16316654e59a2adc12a5716c86e` | Succeeded(1 CPU, 계산 1.5초, 제출~완료 약 4분). n=38~41 비율이 로컬 기준선과 같음, C1 처음 깨지는 n=40 |
+| 4-1 Critic | Copilot CLI | 대화 `9f98c019-5104-4b61-852d-26f202cf1de2`, `resp_14dc0ed3795d4b08904501d044eabda0` | PASS. `GetResourceContext`·`PreviewResource`로 extreme 결과를 읽고 n=80·3.1134014853027026·`dt_is_fan` 인용 |
+
+- Copilot CLI 비용: 단계당 7~37 AI Credits. 대부분 `GetResponse` 반복 조회 비용이라 조회 간격을 늘렸다(Runner 3분 뒤 2분 간격).
+
+- Copilot이 waterdemo용 `postech-engine` 스킬을 잘못 고른 사례가 있어 `postech-geometry-discovery` 스킬을 추가했다.
+- 도구를 2 CPU → 1 CPU로 낮췄다(계산이 단일 프로세스). 노드 1대(할당 가능 3 CPU)에서 동시 3건이 돈다.
+  노드풀 최대 수는 올리지 않는다. 수업은 대화당 3~4명 팀으로 운영하고 재제출을 막는다.
+- 첫 제출은 노드 기동으로 약 10분 걸릴 수 있다. 수업 시작 10분 전에 random 프리셋을 한 번 제출해 노드를 깨운다.
+- 증거: `.local/geometry-discovery-20261204/`(`provision*/`, `ghcp/`, `remote-*/`, `run-custom-a517.json`, `tool-put-v101.json`).
+
+**한계**
+
+- 참가자(비관리자) 계정 경로는 검증하지 않았다.
+- `SubmitResponseUserInput`이 400을 반환해 에이전트 HITL을 끄고, 승인은 Copilot 쪽에서 받는다.
+- 에이전트는 도구 실행 ID를 모른다. "Tool execution started at" 시각으로 `ListToolRuns(reverse)`와 대조한다.
+- LLM 답변은 실행마다 다르다. 문서의 통과 기준으로 판정하고 문장 일치를 요구하지 않는다.
 
 ## 진행 중
 

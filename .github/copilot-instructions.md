@@ -7,6 +7,7 @@
 개인 Entra 인증을 구분하며 토큰·키를 요청하거나 저장하지 않는다.
 
 참조 진입점은 `postech-connect`, `postech-md-experiment`, `postech-review-results`, `postech-engine`이다.
+고급과정 계산기하(MWT·Delaunay, `Geometry*Agent`)는 `postech-geometry-discovery`와 `labs/advanced-geometry/`만 따른다.
 실제 Discovery 동작은 기존 CLI와 `postechDiscovery` MCP를 사용하고 대체 mock 서비스를 만들지 않는다.
 공식 evidence-comparison-dashboard와 build-research-paper는 원본을 유지한다.
 공식 스킬의 로컬 Python 예시도 `uv run --no-sync python ...`으로 실행하되 원본문서는 수정하지 않는다.

@@ -1,40 +1,58 @@
-# 고급과정: 계산기하 연구 — Delaunay는 최소 가중 삼각분할에 얼마나 가까운가
+# 고급과정: 계산기하 연구를 Discovery에서 — Delaunay는 최소 가중 삼각분할에 얼마나 가까운가
 
-**대상:** 00~03 실습을 마친 대학원생. 계산기하 배경지식은 필요 없다. 약 2시간.
-**목표:** 슬라이드 Use case ②의 4단계(추측 정리 → 반례 탐색 → 구현·벤치마크 → 증명 검토)를
-한 연구 질문으로 끝까지 수행하고, “반례 없음 ≠ 증명”을 직접 확인한다.
+**대상:** 00~03 또는 waterdemo 실습을 마친 대학원생. 계산기하 배경지식은 필요 없다. 약 2시간 30분.
+**목표:** 슬라이드 Use case ②의 4단계(추측 정리 → 반례 탐색 → 구현·검증 → 증명 검토)를 한 연구 질문으로
+끝까지 수행한다. 문헌 검색·시뮬레이션·검토는 **Discovery 에이전트**가, 코드 작성·독립 검증은
+**VS Code의 GitHub Copilot**이 맡는다. 학생은 Copilot 한 화면에서 둘 다 지시한다.
 
 연구 질문과 추측은 [문제 카드](../../scenarios/geometry-mwt/problem.md)에 있다.
 
-## 역할 대응
+## 구성
 
-| 슬라이드 역할 | 이 실습에서 하는 일 | 도구 |
+```text
+VS Code + GitHub Copilot (Agent 모드, 모델은 각자 선택)
+  │  postechDiscovery MCP — 쓰기·비용 요청마다 학생 승인(confirmWorkshopExecution)
+  ▼
+Discovery 프로젝트 waterdemo (진행자가 미리 구성)
+  ├─ GeometryLibrarianAgent ─ 지식베이스 geometry-notes (Bookshelf, 교육용 원본 자료 3개)
+  ├─ GeometryRunnerAgent ──── 도구 geometry-search-cpu → Supercomputer 노드풀 cpuv5 (실행당 1 CPU)
+  └─ GeometryCriticAgent ──── geometry-notes + Runner가 공유한 실행 결과
+        │
+        ▼
+  공유 결과(manifest.json, summary.md, worst_case.json, ratio_vs_n.png) → Workbench에서 열람
+```
+
+| 슬라이드 역할 | Discovery 구성 요소 | 학생이 Copilot으로 하는 일 |
 |---|---|---|
-| @LitScout / @Librarian | 추측의 출처·선행 결과 정리 | Copilot Chat + [검증된 참고문헌](../../scenarios/geometry-mwt/references.json) |
-| @Runner | 대량 무작위·극단 인스턴스 탐색 | Discovery CPU 노드풀(기존 실습 도구, 2 CPU·4 GiB·GPU 0) |
-| Code 환경 | 정확 구현과 Shapely(GEOS) 대조·속도 비교 | VS Code + 로컬 Python |
-| @Critic + 사람 | 증명 스케치의 빈틈 지적, 결론 범위 결정 | Copilot Chat + 학생 판단 |
+| @Librarian | `GeometryLibrarianAgent` + 지식베이스 `geometry-notes` | 질문 보내기, 인용 자료 ID 대조 |
+| @Runner | `GeometryRunnerAgent` + 도구 `geometry-search-cpu` | 탐색 요청, 실행 ID·상태 확인, 결과 회수 |
+| Code 환경 | (로컬) VS Code + uv | 반례 독립 재검증 코드, custom 명세, Shapely 비교 |
+| @Critic + 사람 | `GeometryCriticAgent` | 증명 스케치 검토 요청, 최종 판정은 사람이 |
+
+Discovery 에이전트의 모델은 진행자가 Foundry에서 지정한다(학생이 바꾸지 않는다).
+Copilot 쪽 모델은 VS Code에서 각자 고른다. 어느 모델이든 **Discovery 도구 호출 내역**이 있어야 실습 증거가 된다.
 
 ## 단계
 
 | 단계 | 산출물 | 시간 |
 |---|---|---|
-| [1. 추측 정리](01-conjecture.md) | 추측 표(C0~C2), 근거 문헌, 반증 조건 | 20분 |
-| [2. 반례 탐색](02-counterexample.md) | Discovery 실행 2건, 독립 재검증된 반례 | 40분 |
-| [3. 구현·벤치마크](03-implement-bench.md) | 정확 술어 vs GEOS 일치율·시간, 퇴화 사례 | 30분 |
-| [4. 증명 검토](04-proof-review.md) | 결함 있는 증명의 반박, 수정된 주장 | 30분 |
+| [0. 준비](00-setup.md) | `postechDiscovery` 연결, 내 대화 1개 | 20분 |
+| [1. 추측 정리](01-conjecture.md) | Librarian 답변(자료 ID 인용), 추측 표, 손 반례 | 25분 |
+| [2. 반례 탐색](02-counterexample.md) | Runner의 Supercomputer 실행 2건(실행 ID·Succeeded), 공유 결과 | 45분 |
+| [3. 구현·검증](03-implement-bench.md) | 내가 만든 재검증 코드, custom 탐색(C1이 깨지는 n), 로컬 재생, (선택) Shapely 비교 | 30분 |
+| [4. 증명 검토](04-proof-review.md) | Critic 검토, 사람의 점검표, 결론 세 문장 | 30분 |
 
-## 규칙(기존 실습과 동일)
+## 규칙
 
-- 설정은 진행자가 준 `.local/workshop.toml`을 쓴다. 미리보기 후 승인받고 `--execute`를 붙인다. **한 번만 제출한다.**
-- 원격 command는 `python3 -I /inputs/geometry.py --input /inputs --output /outputs`로 고정되어 있고, 다른 command는 CLI가 거부한다.
-- 원격 결과는 그대로 믿지 않는다. `geometry fetch`가 모든 반례 좌표를 로컬에서 다시 계산해 `verification.json`에 기록한다.
+- **대화는 학생(또는 팀)당 하나.** 세 에이전트 모두 같은 대화에서 부른다. Critic이 Runner의 결과를 찾을 수 있게 하기 위해서다.
+- **승인 후 한 번만 제출.** Copilot이 `CreateResponse`를 부르기 전에 대상 에이전트·대화·메시지를 보여 주고 승인을 받는지 확인한다.
+  응답이 늦어도 다시 보내지 않는다. `GetResponse`로 상태만 다시 확인한다.
+- **Runner 응답은 5~10분 걸린다.** 실제 계산은 10~25초지만 노드 배정·컨테이너 기동·결과 정리가 대부분이다. 기다리는 동안 3단계 코드를 먼저 쓴다.
+- **Runner 동시 실행은 3건이다.** 노드풀 `cpuv5`는 노드 1대(할당 가능 3 CPU)이고 실행당 1 CPU를 쓴다. 인원이 많으면 팀(3~4명)당 대화 하나로 진행하고, 대기열이 길어도 재제출하지 않는다.
+- **에이전트 답변 문장은 실행마다 다르다.** 리허설 답변과 표현이 달라도 되고, 통과 기준(도구 호출·자료 ID·수치)만 확인한다.
+- **조회 간격을 줄이지 않는다.** `GetResponse`를 한 번 볼 때마다 Copilot 요청이 쌓인다. 리허설(Copilot CLI)에서 Runner 1분 간격 조회 한 단계에 약 37 AI Credits가 들었다. 문서 프롬프트의 간격(Runner 3분 뒤 2분 간격, 나머지 1분 간격)을 그대로 쓴다.
+- **에이전트의 숫자를 그대로 믿지 않는다.** 실행 ID는 `ListToolRuns`/`GetToolRunStatus`로, 반례는 정수 좌표로 로컬에서 다시 계산한다.
+- **반례 없음은 증명이 아니다.** `completed=false` 실행은 근거로 쓰지 않는다.
 - 퇴화(네 점 공원) 인스턴스는 Delaunay가 유일하지 않으므로 반례로 세지 않는다.
 
-## 빠른 확인(네트워크 없음)
-
-```bash
-uv run --no-sync python -m postech_lab geometry plan --config .local/workshop.toml --spec scenarios/geometry-mwt/presets/extreme.json --output .local/geometry-plan
-```
-
-`.local/geometry-plan/`에 원격으로 올라갈 파일 두 개(`geometry.py`, `search.json`)가 만들어진다. 이 두 파일이 전부다.
+진행자 리허설 결과와 준비 절차는 [진행자 기록](../../docs/instructor/runbook.md)의 "고급과정 계산기하(Discovery)" 절에 있다.

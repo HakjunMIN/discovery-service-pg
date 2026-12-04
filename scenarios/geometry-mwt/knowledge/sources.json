@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "scope": "Original educational corpus for the advanced computational-geometry lab; not a literature review and contains no measured results",
+  "sources": [
+    {
+      "document_id": "geo-mwt-basics-v1",
+      "file": "inputs/mwt-basics.txt",
+      "sha256": "8510494e5ec2e75de2bbb5f42966ce8f9f446412e24dd8309f01034527fbd49d",
+      "languages": ["ko", "en"],
+      "public_url": null,
+      "rights_basis": "Original text authored for this repository and workshop indexing; no third-party full text reproduced.",
+      "reference_urls": [
+        "https://doi.org/10.1016/S0167-5060(08)70044-X",
+        "https://doi.org/10.1145/1346330.1346336"
+      ]
+    },
+    {
+      "document_id": "geo-delaunay-v1",
+      "file": "inputs/delaunay-vs-mwt.txt",
+      "sha256": "17f92eb5453893465f66d1a14f148471741fd2c9edff7344276685a6db4c48eb",
+      "languages": ["ko", "en"],
+      "public_url": null,
+      "rights_basis": "Original text authored for this repository and workshop indexing; no third-party full text reproduced.",
+      "reference_urls": ["https://doi.org/10.1016/0020-0190(80)90062-9"]
+    },
+    {
+      "document_id": "geo-greedy-protocol-v1",
+      "file": "inputs/greedy-and-protocol.txt",
+      "sha256": "2dd3f815f4341a8d2ad7cee4d012c9a06695c5f06e3ad2cbb54824269e9c1782",
+      "languages": ["ko", "en"],
+      "public_url": null,
+      "rights_basis": "Original text describing this repository's search protocol and spec format; no third-party full text reproduced.",
+      "reference_urls": ["https://doi.org/10.1007/BF01840358"]
+    }
+  ]
+}

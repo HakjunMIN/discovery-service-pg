@@ -1,0 +1,30 @@
+POSTECH 교육 자료: greedy 삼각분할과 반례 탐색 프로토콜
+자료 ID: geo-greedy-protocol-v1
+작성 범위: 이 저장소의 고급과정 계산기하 실습
+
+Greedy 삼각분할(GT)은 모든 후보 대각선을 길이 순으로 정렬한 뒤, 이미 선택한 대각선과 교차하지 않는 가장 짧은 대각선부터 추가한다. 볼록다각형에서는 Levcopoulos와 Lingas(1987)가 greedy 삼각분할의 가중치가 MWT의 상수배 이내임을 보였다. 그 상수의 정확한 값과 증명 조건은 원문에서 직접 확인해야 한다. 이 실습의 추측 C2 "볼록다각형에서 W(GT) <= 2 W(MWT)"는 그 문헌 결과에서 상수를 2로 둔 실습용 가설이며, 탐색만으로는 증명할 수 없다.
+
+반례 탐색 프로토콜은 다음과 같다. 탐색 명세(search spec)는 seed, 시간 예산(초), 추측 임계값(claims), 점집합 family 목록을 담는다. family는 uniform(정수 격자 균일 난수), near_circle(원 위 근사 배치), pushed(밀어낸 정n각형), climb(DT 비율을 높이는 국소 탐색)이다. 크기 n은 4 이상 80 이하이다. 각 사례는 seed, family, n, trial 번호로 결정되는 난수로 생성되므로 같은 명세는 같은 결과를 재현한다.
+
+탐색 명세의 정확한 JSON 형식(필드 이름은 이것만 허용된다): {"format_version": 1, "seed": 정수, "time_budget_seconds": 200 이하의 양수, "claims": {"dt_ratio_max": 2.0, "greedy_ratio_max": 2.0}, "families": [family 객체, ...]}. family 객체는 {"name": 이름, "sizes": [4~80 정수 목록], "trials": 1~5000 정수}와 family별 선택 매개변수로 이루어진다. uniform은 box(정수, 기본 1000), near_circle은 radius(정수, 기본 1000000)와 jitter(실수, 기본 0.001), pushed는 radius(정수, 기본 1000000000)와 push(실수, 기본 0.0001), climb은 radius(정수, 기본 1000000), iterations(정수, 기본 300), step(실수, 기본 0.0001)을 받는다. 예: {"format_version": 1, "seed": 7, "time_budget_seconds": 120, "claims": {"dt_ratio_max": 2.0, "greedy_ratio_max": 2.0}, "families": [{"name": "pushed", "sizes": [36, 40, 44], "trials": 2, "radius": 1000000000, "push": 0.0001}]}. 형식이 틀리면 도구가 종료 코드 2로 거부한다. 큰 n과 많은 trials는 시간 예산을 넘길 수 있으며, 그 경우 completed=false가 된다.
+
+결과의 spec_sha256은 탐색 명세의 SHA-256이다. 임계값이나 family를 바꾸면 해시가 바뀐다. 결과에 보고된 모든 증인(witness) 다각형은 정수 좌표로 다시 계산하여 비율, DT=MWT 여부, fan 여부가 일치하는지 확인한다. 시간 예산 안에 끝나지 않으면 completed=false로 표시되며, 그 실행은 "반례 없음"의 근거로 쓰지 않는다.
+
+Discovery 실행 규칙: 계산은 Discovery 도구 geometry-search-cpu가 Supercomputer 노드에서 이미지에 포함된 검증된 실행기 /opt/geometry/run_geometry.py로만 수행한다. 에이전트가 기하 코드를 새로 작성하거나 명세를 수정하지 않는다. 실행 ID, 출력 파일, manifest의 해시를 근거로 보고한다.
+
+참고: Levcopoulos and Lingas, Algorithmica 2 (1987), DOI 10.1007/BF01840358
+이 글은 저장소용 원본 설명문이며 위 논문의 전문을 복제하지 않았다.
+
+English companion: greedy triangulation and the counterexample search protocol
+Document ID: geo-greedy-protocol-v1
+This companion describes the same educational content as the Korean text, not an additional source.
+
+The greedy triangulation (GT) sorts all candidate diagonals by length and adds the shortest diagonal that does not cross any diagonal already chosen. For convex polygons, Levcopoulos and Lingas (1987) showed that the weight of the greedy triangulation is within a constant factor of the minimum weight triangulation. The exact constant and the conditions of the proof must be checked in the original paper. Conjecture C2, "W(GT) <= 2 W(MWT) for convex polygons", is a workshop hypothesis that fixes the constant at 2; a search alone cannot prove it.
+
+The counterexample search protocol is as follows. A search spec contains a seed, a time budget in seconds, the conjecture thresholds (claims) and a list of point-set families. The families are uniform (uniform random integer points), near_circle (points near a circle), pushed (a regular polygon with one vertex pushed outward) and climb (local search that increases the Delaunay ratio). The size n is between 4 and 80. Every instance is generated from a random stream determined by seed, family, n and trial number, so the same spec reproduces the same result.
+
+Exact JSON format of a search spec (only these field names are accepted): {"format_version": 1, "seed": integer, "time_budget_seconds": positive number up to 200, "claims": {"dt_ratio_max": 2.0, "greedy_ratio_max": 2.0}, "families": [family objects]}. A family object is {"name": name, "sizes": [integers 4..80], "trials": integer 1..5000} plus optional family parameters: uniform takes box (integer, default 1000); near_circle takes radius (integer, default 1000000) and jitter (float, default 0.001); pushed takes radius (integer, default 1000000000) and push (float, default 0.0001); climb takes radius (integer, default 1000000), iterations (integer, default 300) and step (float, default 0.0001). Example: {"format_version": 1, "seed": 7, "time_budget_seconds": 120, "claims": {"dt_ratio_max": 2.0, "greedy_ratio_max": 2.0}, "families": [{"name": "pushed", "sizes": [36, 40, 44], "trials": 2, "radius": 1000000000, "push": 0.0001}]}. A malformed spec is rejected with exit code 2. Large n and many trials can exceed the time budget, in which case completed=false.
+
+The spec_sha256 field of a result is the SHA-256 digest of the search spec; changing a threshold or a family changes the digest. Every witness polygon reported in a result is recomputed from its integer coordinates to confirm the ratio, the DT=MWT flag and the fan flag. If a run does not finish within its time budget it is marked completed=false and must not be used as evidence of "no counterexample".
+
+Discovery execution rule: the computation runs only through the Discovery tool geometry-search-cpu on a Supercomputer node, using the verified runner /opt/geometry/run_geometry.py baked into the image. The agent does not write new geometry code and does not edit the spec. Reports cite the run ID, the output files and the hashes in manifest.json.

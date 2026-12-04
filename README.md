@@ -19,7 +19,7 @@ Azure Discovery에서 실행합니다. 로컬에 Discovery 대체 서비스를 �
 | [04 에이전트 협업](labs/04-engine/README.md) | 서버 Task·실제 공유 asset·독립 검증 | 40분 |
 | 결과 공유 | 한계와 다음 연구 질문 | 10분 |
 
-별도 **고급과정**: [계산기하 연구(추측 → 반례 → 구현 → 증명 검토)](labs/advanced-geometry/README.md), 약 2시간.
+별도 **고급과정**: [계산기하 연구를 Discovery에서](labs/advanced-geometry/README.md)(Librarian 추측 정리 → Runner의 Supercomputer 반례 탐색 → Copilot 독립 재검증 → Critic 증명 검토), 약 2시간 30분.
 
 학생은 진행자가 제공한 팀 설정, 실제 공통 restart와 `initial-state.json`,
 실제 업로드 URI와 hash를 포함한 `engine-inputs.json`을 사용합니다.

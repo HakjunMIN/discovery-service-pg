@@ -1,0 +1,31 @@
+POSTECH 교육 자료: 볼록다각형 최소가중치 삼각분할(MWT)의 정의와 계산
+자료 ID: geo-mwt-basics-v1
+작성 범위: 이 저장소의 고급과정 계산기하 실습
+
+볼록 n각형 P의 꼭짓점은 정수 좌표이며 일반 위치를 가정한다. 일반 위치란 세 점이 한 직선 위에 있지 않고 네 점이 한 원 위에 있지 않다는 뜻이다. 볼록 n각형의 삼각분할은 서로 교차하지 않는 대각선 n-3개로 다각형을 삼각형 n-2개로 나눈다.
+
+삼각분할 T의 가중치 W(T)는 경계 변 n개와 대각선 n-3개의 유클리드 길이 합이다. 이 실습은 경계 변을 항상 포함한다. 경계를 빼고 대각선만 비교하면 같은 삼각분할 쌍의 비율이 과장된다.
+
+최소가중치 삼각분할(minimum weight triangulation, MWT)은 W가 가장 작은 삼각분할이다. 단순다각형과 볼록다각형에서는 Klincsek(1980)의 동적계획법으로 O(n^3) 시간에 정확히 계산할 수 있다. 부분 다각형 i..j의 최적값을 꼭짓점 k로 나누어 재귀적으로 합친다.
+
+일반 점집합의 MWT는 NP-hard이다(Mulzer와 Rote, 2008). 이 실습은 그래서 볼록 위치의 점집합으로 범위를 제한한다. 볼록 위치에서는 MWT를 다항시간에 정확히 계산할 수 있으므로 비율 W(X)/W(MWT)를 정확한 분모로 계산할 수 있다.
+
+이 실습 구현은 방향 판정(orientation)과 외접원 판정(incircle)을 정수 연산으로 수행하므로 조합 판단이 정확하다. 길이 합만 부동소수점이며 비율 비교에는 상대 허용오차 1e-9를 쓴다. 네 점이 한 원 위에 있는 퇴화 사례는 Delaunay 삼각분할이 유일하지 않으므로 비율 통계에서 제외하고 개수만 기록한다.
+
+참고: Klincsek, Annals of Discrete Mathematics 9 (1980), DOI 10.1016/S0167-5060(08)70044-X
+참고: Mulzer and Rote, Journal of the ACM 55(2) (2008), DOI 10.1145/1346330.1346336
+이 글은 저장소용 원본 설명문이며 위 논문의 전문을 복제하지 않았다.
+
+English companion: minimum weight triangulation of convex polygons
+Document ID: geo-mwt-basics-v1
+This companion describes the same educational definitions as the Korean text, not an additional source.
+
+The vertices of a convex polygon P have integer coordinates and are in general position: no three points are collinear and no four points are cocircular. A triangulation of a convex polygon with n vertices uses n-3 non-crossing diagonals and produces n-2 triangles.
+
+The weight W(T) of a triangulation T is the total Euclidean length of the n boundary edges plus the n-3 diagonals. This workshop always includes the boundary edges. Comparing diagonals only would inflate the ratio between two triangulations.
+
+The minimum weight triangulation (MWT) is the triangulation with the smallest weight. For simple polygons and convex polygons the MWT can be computed exactly in O(n^3) time with the dynamic programming method of Klincsek (1980). The optimal value of a sub-polygon i..j is obtained by splitting at a vertex k and combining the optimal sub-problems.
+
+For general point sets, the minimum weight triangulation problem is NP-hard (Mulzer and Rote, 2008). This workshop therefore restricts the research question to points in convex position, where the exact MWT gives an exact denominator for the ratio W(X)/W(MWT).
+
+The workshop implementation evaluates orientation and incircle predicates with integer arithmetic, so all combinatorial decisions are exact. Only edge-length sums use floating point, and ratio comparisons use a relative tolerance of 1e-9. Degenerate cocircular instances have no unique Delaunay triangulation; they are excluded from ratio statistics and only counted.

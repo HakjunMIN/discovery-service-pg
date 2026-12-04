@@ -59,3 +59,30 @@ Shapely는 3단계(구현·벤치마크)에서 학생 PC의 선택 extra(`geomet
 ## 빌더에게 남긴 것
 
 생성기 세부 파라미터, 결과 JSON 필드명, 문서 문장. 단, 결과에는 재검증 가능한 정수 좌표와 생성 seed를 반드시 남긴다.
+
+## v2: Discovery 네이티브로 전환(2026-12-04)
+
+**계기:** v1은 학생 PC의 CLI가 원격 계산을 대신 제출하는 구조라 학생 입장에서 "로컬 실습"이었다.
+요청: Discovery 서비스 실습으로 바꾸고, GitHub Copilot과 시뮬레이션을 모두 쓴다.
+
+| 접근 | 장점 | 단점 | 결정 |
+|---|---|---|---|
+| A. waterdemo와 같은 구조: Copilot → `postechDiscovery` MCP → Discovery 에이전트 3개(Librarian·Runner·Critic) | 슬라이드 역할이 실제 에이전트로 대응, Workbench에서 대화·공유 결과 확인, 검증된 패턴 재사용 | 도구 이미지·KB·에이전트 프로비저닝 필요, Runner 응답 5~10분 | **선택** |
+| B. v1 CLI 유지 + Workbench 열람만 추가 | 변경 최소 | 에이전트 협업 경험 없음 | 제외 |
+| C. 에이전트가 기하 코드를 직접 작성·실행 | 자유도 높음 | 결과 재현·비교 불가, 검증 비용 증가 | 제외 |
+
+결정:
+- 프로젝트는 기존 `waterdemo`를 재사용한다. 새 프로젝트 생성·권한 변경 없음.
+- 도구 `geometry-search-cpu`: 검증된 베이스 이미지에 `/opt/geometry`(정확 술어 번들)를 넣은 이미지 `geometry-20261204`.
+  에이전트는 한 줄 스크립트로 `run_geometry.py {random|extreme|custom}`만 실행한다. 결과는 로컬 docker 실행과 비트 단위로 같아야 한다.
+- 자원: 실행당 **1 CPU·2 GiB**(v1.0.1). 탐색은 단일 프로세스라 2 CPU가 의미 없고, `cpuv5` 노드(할당 가능 3 CPU)에서 동시 3건을 확보한다. 노드풀 최대 수는 올리지 않는다.
+- 지식베이스 `geometry-notes`(Bookshelf `pmd4626r`): 교육용 원본 자료 3개(한·영 병기). **측정값을 넣지 않는다**(스포일러 방지). 탐색 명세의 정확한 JSON 형식을 넣는다.
+- 에이전트 3개 모두 HITL 비활성. `SubmitResponseUserInput`이 400이라 승인은 Copilot 쪽(`confirmWorkshopExecution`)에서 받는다.
+- Librarian·Critic 지침: custom 명세를 제안할 때 지식베이스에서 형식을 따로 검색하고 허용 필드만 쓴다(리허설에서 필드를 지어낸 사례가 있었음).
+- 대화는 investigation `geo-workshop`에 학생(또는 팀)당 하나. Critic이 같은 대화의 Runner 공유 결과를 읽는다.
+- 실행 ID는 에이전트가 모르므로 학생이 `ListToolRuns`(reverse) + `GetToolRunStatus`로 직접 확인한다.
+- 3단계는 Copilot으로 독립 재검증 코드(다른 알고리즘)와 custom 실험(C1이 처음 깨지는 n)을 만든다.
+- Copilot 전용 스킬 `postech-geometry-discovery`를 둔다. 없을 때 Copilot이 waterdemo용 `postech-engine`을 골랐다.
+- `GetResponse` 조회 간격은 Runner 3분 뒤 2분, 나머지 1분이다. 1분 간격에서 Copilot CLI 한 단계가 약 37 AI Credits였다.
+
+비목표: 학생이 에이전트·도구·KB를 만드는 것, 에이전트 모델 선택, 노드풀 증설.

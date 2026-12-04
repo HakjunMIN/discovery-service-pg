@@ -1,0 +1,14 @@
+# 고급과정 계산기하(Discovery) 설정 예시. 실제 값은 진행자가 .local/workshop.toml로 제공합니다.
+# 비밀 값(키·토큰·SAS)은 넣지 않습니다. 개인 Entra 로그인(az login)으로 인증합니다.
+tenant_id = "00000000-0000-0000-0000-000000000000"
+subscription_id = "00000000-0000-0000-0000-000000000000"
+workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/workspaces/ws-example"
+workspace_endpoint = "https://ws-example.workspace.discovery.azure.com"
+project = "waterdemo"
+# Copilot이 SearchKnowledgeBase를 쓰려면 Bookshelf와 지식베이스가 고정되어 있어야 합니다.
+bookshelf_name = "example-bookshelf"
+knowledge_base_name = "geometry-notes"
+bookshelf_endpoint = "https://example-bookshelf.bookshelf.discovery.azure.com"
+# 에이전트 대화(CreateResponse)는 Azure 계산 비용이 생기는 쓰기 요청입니다.
+# true여도 Copilot은 매 요청마다 사용자 승인(confirmWorkshopExecution)을 받아야 합니다.
+allow_writes = true
