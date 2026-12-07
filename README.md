@@ -4,10 +4,6 @@
 개인 Azure 계정으로 진행자의 기존 Discovery에 연결하며, 계산·자료 검색·연구 에이전트는
 Azure Discovery에서 실행합니다. 로컬에 Discovery 대체 서비스를 만들지 않습니다.
 
-> **전체 수업 준비는 아직 완료되지 않았습니다.** 2026-12-04 강사 계정으로 00의 CLI·MCP 연결과 02~03의 실제 VM 계산·다운로드·독립 수치 검토를 확인했습니다.
-> 01은 영어 설명을 병기한 자료로 복구해 전체 인덱싱 100%와 한국어 검색·실제 문서 인용 2건을 확인했습니다. API가 제공하지 않은 인용 위치는 null로 남깁니다. 04는 팀 배포 manifest 미완료와 에이전트 부재로 실행 전 중단했습니다.
-> [waterdemo 실습](labs/waterdemo/README.md)은 2026-12-07 게스트 계정으로 브라우저(Studio → Workbench)에서 대화·연구 메모 저장·물 216분자 계산(①②③)까지 통과했습니다. 단, 그 게스트는 넓은 역할을 가졌고 모든 프로젝트·세션이 보여 **게스트 격리는 미충족**입니다. 실제 결과와 차단 조건은 [진행자 리허설 기록](docs/instructor/runbook.md)을 따릅니다.
-
 ## 팀별 환경 준비 후: 3시간 소재 실습 순서
 
 | 실습 | 산출물 | 시간 |
@@ -18,6 +14,8 @@ Azure Discovery에서 실행합니다. 로컬에 Discovery 대체 서비스를 �
 | [03 계산·검토](labs/03-compute/README.md) | 실제 LAMMPS 로그·수치 판정·그림 | 65분 |
 | [04 에이전트 협업](labs/04-engine/README.md) | 서버 Task·실제 공유 asset·독립 검증 | 40분 |
 | 결과 공유 | 한계와 다음 연구 질문 | 10분 |
+
+브라우저만으로 하는 입문 실습: [waterdemo — 기존 LammpsWaterAgent로 물 216분자 계산](labs/waterdemo/README.md)(설치 불필요, 약 20분).
 
 별도 **고급과정**: [계산기하 연구를 Discovery에서](labs/advanced-geometry/README.md)(Librarian 추측 정리 → Runner의 Supercomputer 반례 탐색 → Copilot 독립 재검증 → Critic 증명 검토), 약 2시간 30분.
 
@@ -129,8 +127,6 @@ Copilot의 3일 $100 크레딧과 Azure 사용료는 별도입니다.
 클라이언트의 도구 목록·확인 입력은 편의 장치이며 권한 경계가 아닙니다.
 실제 격리는 Entra 프로젝트 역할과 Blob 데이터 권한으로 적용합니다.
 
-- [승인 설계](docs/superpowers/specs/2026-12-02-postech-materials-md-lab-design.md)
-- [구현 계획](docs/superpowers/plans/2026-12-02-postech-materials-md-lab.md)
 - [진행자 비용·배포 승인](docs/instructor/costs.md)
 - [진행자 사전 준비](docs/instructor/setup.md)
 - [운영·수동 정리 인계](docs/instructor/runbook.md)
