@@ -5,22 +5,23 @@
 기존 환경을 쓰는 참가자는 [waterdemo 3단계](../../labs/waterdemo/README.md)부터 진행한다.
 최초 점검에는 `project="waterdemo"`인 읽기 전용 설정을 전달한다(진행자의 로컬 `.local/waterdemo.toml`;
 학생은 자기 실습 폴더의 `.local/workshop.toml`로 저장). 토큰·다른 팀 설정은 전달하지 않는다.
-12월 4일 리허설에서는 Studio의 `Projects`가 `No projects created yet.`로 보였지만,
-`Workspaces`에서 배정된 워크스페이스를 선택하고 **Workbench의 Microsoft Discovery 확장에 로그인**하니
-`Projects`에 `Open project waterdemo`가 표시됐다. 이 경우 새 프로젝트를 만들거나 추가 역할을 주지 않는다.
-이 기록은 카드가 표시됐다는 증거다. 카드를 연 뒤 에이전트를 선택했는지, 답변을 받았는지는 각각 별도로 기록한다.
-재로그인 후에는 Studio에서도 `Projects`에 `waterdemo`가 표시됐다. 이 경우 행의 **More actions for waterdemo → Open in workbench**를 사용한다.
-`Opening Preview experience`가 열리면 대상이 `waterdemo`와 배정된 워크스페이스인지 대조하고 Workbench가 열릴 때까지 기다린다.
+참가자 기본 경로는 브라우저다(2026-12-07 게스트 계정으로 ①②③ 통과, [기록](#참가자-브라우저-리허설2026-12-07-게스트-계정)).
+Studio 로그인(계정 메뉴의 `Current directory`가 실습 테넌트) → `Projects`의 **More actions for waterdemo → Open in workbench**
+→ Workbench Restricted Mode **Manage → Trust** → "Discovery Microsoft (Server)" 로그인 **Allow** → 탭이 닫히면 Studio에서 다시 Open in workbench.
+12월 4일에는 Studio `Projects`가 `No projects created yet.`로 보인 적이 있다. 이때 `Workspaces`에서 배정된 워크스페이스를 선택하고
+Workbench의 Microsoft Discovery 확장에 로그인하니 `Open project waterdemo`가 표시됐다. 새 프로젝트를 만들거나 추가 역할을 주지 않는다.
 목록의 `Created By`는 프로젝트 생성자이지 현재 로그인 계정이 아니며 `Succeeded`도 계산 결과가 아니다.
-①에는 참가자별 승인된 조사·대화 이름, ②에는 작은 파일을 쓸 수 있는 서비스 도구와 출력 asset/경로,
-③에는 물 216분자 입력을 준비한다. `stc-discovery-swc`라는 Discovery 등록 이름만으로
-실제 Blob 컨테이너나 쓰기 경로를 추정하지 않는다.
+① 세션은 참가자가 첫 질문으로 직접 만들고 `waterdemo-<실행ID>`로 이름을 바꾼다(진행자 세션은 `instructor-…`로 구분).
+②는 `LammpsWaterAgent`의 `WriteResource`, ③은 이미지의 `/opt/water216` 번들과 에이전트 v2 지시문을 쓴다.
+수업 30분 전 Supercomputer AKS를 시작하고(아래 ③ 차단 요인 3), 지시문이 v2인지 `waterdemo_agent.py status`로 확인한다.
+`stc-discovery-swc`라는 Discovery 등록 이름만으로 실제 Blob 컨테이너나 쓰기 경로를 추정하지 않는다.
 복구 후 Copilot 대화 실행을 승인한다면 참가자 권한과 대화 소유권을 확인한 뒤, 진행자가 별도의
 `allow_writes=true` 설정을 배포하고 참가자는 `postechDiscovery` 서버를 재시작한다. 이 설정은
 대화 전용 권한이 아니므로 전체 자동 승인을 켜지 않는다. ①에서 `CreateResponse` 한 건에만 명시적으로
 승인하고 `GetResponse`로 읽는다. 파일 쓰기와 계산은 각각 ②·③의 승인을 따로 받는다.
 진행자가 자기 계정으로 확인한 결과를 참가자 통과로 기록하지 않는다. 세 단계의 증거는
-각각 **에이전트 응답 ID**, **서비스가 쓴 파일을 브라우저에서 읽은 내용**, **계산 ID·Succeeded·로그·결과**다.
+각각 **에이전트 응답 ID**, **서비스가 쓴 파일을 Project data에서 읽은 내용**,
+**실행 1회(Agent Logs)·온도/총에너지·그래프·출력 경로**다.
 권한이나 네트워크 오류는 [실행 주체별 진단](access.md#waterdemo-실행-전-진단)에 따라 구분한다.
 프로젝트·사용량은 보이는데 `GetAgent`가 500이면 운영자는 시간·작업 이름·요청 ID와 관리형
 `database` Cosmos/Function Storage의 403을 서비스 담당자에게 전달한다. 복구 판정은 방화벽 설정
@@ -85,7 +86,83 @@
   `lmp -in in.water216`을 직접 돌려도 되도록 입력에 기본값 `variable steps index 2000`을 넣었다.
 - **③ 통과:** 실행 `496c3789…` `Succeeded`, 2000 스텝 6.4초, 마지막 Temp 282.19 K / TotEng -2011.06(로컬 Docker와 동일).
   Blob `toolOutputs/<guid>/`에 `log.lammps`, `thermo.csv`, `temp_energy.png`, `summary.json` 확인.
-  단, ①~③ 모두 **강사 관리자 계정 + API 경로**로만 검증했다. 참가자 계정 Workbench 경로는 미검증.
+  이 절은 **강사 관리자 계정 + API 경로** 기록이다. 참가자 계정 Workbench 경로는 아래 12-07 기록을 따른다.
+
+### 참가자 브라우저 리허설(2026-12-07, 게스트 계정)
+
+- 계정: 게스트 `<강사 소유 게스트>#EXT#@mngenvmcap462649.onmicrosoft.com`, 실습 테넌트 `Contoso`. Playwright Edge, A 경로.
+- 세션 `waterdemo-r1207a`(GUID `911097ca-6cc8-4506-b62a-2e08e69e7e4c`), investigation `216-e7164e`.
+
+| 단계 | 프롬프트 | 결과 | 증거 |
+|---|---|---|---|
+| ① | 학생용 ① | 약 50초, 도구 호출 없음(에이전트 v1) | 응답 `resp_44032d15b6ab415eb3be1be4dc68e89f` |
+| ② 도구 이름형 | 아래 사전 점검 ② | 7단계 약 4분, `probe_r1207a.txt`를 Project data에서 열어 내용 일치 | Blob `…/writes/probe_r1207a.txt` |
+| ② 연구형 | 학생용 ② | 7단계 약 3분, 승인 요청 없음, `plan_r1207a.txt` 72 bytes, Project data(Refresh 후)에서 내용 일치. v2 | Foundry `resp_0e734445…f33e410` |
+| ③ 연구형 | 학생용 ③ | `GetUserInput` 실행 전 확인 → `예` → `Executepython3Code` 1회(번들 한 줄 그대로) → ShareResource·PreviewResource, 15단계 약 11분. 잡 02:35:40–02:39:59Z, 계산 6.38초, Temp 282.19143·TotEng -2011.0604(기준값과 같음). v2 | Foundry `resp_0e734445…63b5bb4b`, `toolOutputs/a0fc0436-3753-44e3-be69-faef55f36f78/` |
+
+- ③ 소요 내역: 제출 후 계산 노드 준비 4~5분(`cpuv5` 최소 0대), 계산 약 6초, Workbench가 완료를 반영하기까지 2~3분.
+- 학생 ②③ 프롬프트를 연구형 문장으로 교체했다. 도구 이름·`discovery://` URI·`subprocess` 한 줄은 연구자 질문이 아니므로
+  아래 강사 사전 점검으로 옮겼다.
+- `LammpsWaterAgent` v2를 적용했다. 기존 세션에도 다음 질문부터 v2가 쓰였다(Raw Log `agent_reference.version`).
+- Supercomputer AKS가 Stopped였다. 02:02Z 시작 → ③ 완료 후 중지.
+- **격리 미충족:** 게스트에게 워크스페이스의 모든 프로젝트(`testp1`, `pmd4626r-a`, `waterdemo`)와 강사 리허설을 포함한
+  모든 Shared sessions가 보인다. 이 게스트는 넓은 역할을 갖고 있어 최소 권한 경로는 검증하지 않았다([access.md](access.md#게스트-권한-관측2026-12-07)).
+- Workbench 오른쪽 Chat은 GitHub Copilot 채팅이다. 새 채팅의 세션 대상 기본값은 `Copilot`이고, Science Orchestrator
+  에이전트는 세션 대상을 `Local`로 바꿔야 보인다([아래 점검](#workbench-chat의-science-orchestrator-점검2026-12-07-오후-강사-workbench)).
+  리허설 중 Discovery 작업 상태 질문에 답했다. 00~04 실습의 "로컬 VS Code 필수" 전제를 바꿀지는 별도로 검토한다.
+- 증거: `.local/participant-browser-20261207/`(`lab-fixes.md` F1–F27, 스크린샷 `pb-*`, `agent-update/`, `step3/summary.json`).
+
+**강사 사전 점검 프롬프트**(플랫폼 기능을 도구 이름으로 분리 확인할 때만. 학생에게 배포하지 않는다)
+
+> ② WriteResource로 `probe_<실행ID>.txt` 파일 하나에 `waterdemo <실행ID>` 한 줄만 저장해 줘. 같은 이름이 있으면 중단해. 계산 도구는 실행하지 마. 저장 후 GetResourceContext의 정확한 discovery:// URI와 visible 여부, PreviewResource로 읽은 실제 내용을 알려 줘.
+
+> ③ `lammps-water-cpu` 도구로 검증된 물 216분자 번들을 `cpuv5` 노드풀에서 한 번만 실행해 줘. 스크립트는 다음 한 줄만 실행해야 해: `import subprocess,sys; sys.exit(subprocess.call(['python3','/opt/water216/run_water216.py','/app/outputs','2000']))`. 입력 파일을 새로 만들거나 수정하지 마. 도구 실행 승인이 필요하면 기다려. 작업 ID를 남기고, 끝나면 `summary.json`의 마지막 온도와 총에너지, 생성된 파일 목록을 알려 줘. 응답이 끊기면 재제출하지 마.
+
+**`LammpsWaterAgent` 지시문 확인·갱신**
+
+```bash
+W="uv run --no-sync python scripts/instructor/waterdemo_agent.py --config .local/geometry-instructor.toml"
+$W status   # 읽기 전용: 버전·모델·HITL·도구
+$W upsert   # agents/waterdemo/lammps_water.json으로 새 버전 생성, 재시도 없음
+```
+
+- 설정은 `project="waterdemo"`, `allow_writes=true`여야 한다. 도구 ID는 설정의 `tool_id`와 같은 루트에서 만든다.
+- 호출·응답 JSON은 `--evidence`(기본 `.local/waterdemo-agent/`)에 남는다.
+- 2026-12-07 v1 → v2: operation `f43dd440-53e7-4a60-8e40-a3b070a140a9` Succeeded, 모델·도구·HITL 동일.
+- v2는 실행 전 `GetUserInput`으로 확인을 받는다. Copilot(MCP) 경로에서는 답할 수 없으므로(`SubmitResponseUserInput` 400)
+  같은 세션을 Workbench에서 열어 답한다.
+
+### Workbench Chat의 Science Orchestrator 점검(2026-12-07 오후, 강사 Workbench)
+
+- 대상: 강사 Workbench(`f4qpfw6xwdd3e`) 오른쪽 Chat, GitHub 로그인 `HakjunMIN`, 프로젝트 `waterdemo`. 크레딧은 이 GitHub
+  계정의 Copilot 사용량이며 Azure 비용과 합산하지 않는다. 참가자 Workbench의 GitHub 로그인·Copilot 사용 가능 여부는 확인하지 않았다.
+- **에이전트 목록:** 새 채팅의 세션 대상 기본값은 `Copilot`이고 에이전트는 `Agent`·`Ask`·`Configure Custom Agents`뿐이다.
+  입력창 왼쪽 아래 세션 대상을 `Local`로 바꾸면 `Agent`·`Ask`·`Plan`·`Science Orchestrator`가 보인다.
+  VS Code 1.146은 `Local` 대상을 deprecated로 바꿨고 2027년 2월에 제거한다([GitHub Changelog 2026-11-16](https://blog.github.com/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027/)).
+  제거 전에 `Copilot` 대상에서 이 에이전트가 보이는지 다시 확인한다.
+- **정의 파일:** 플랫폼이 넣은 `/workspace/.github/agents/science-orchestrator.agent.md`(수정하지 않음). 미리보기가
+  `Failed to parse frontmatter — Implicit keys need to be on a single line at line 3, column 1`을 표시한다(4행 `tools:` 뒤 공백 없음).
+  `Copilot` 대상 목록에서 빠지는 원인으로 의심하지만 로그로 확인하지 않았다.
+- **지시문과 도구 목록 불일치:** 본문은 에이전트 호출(`CreateConversation`·`CreateResponse`·`SubmitResponseUserInput` 등)·`SubmitToolRun`·
+  기존 에이전트 재사용을 금지하고, 새 에이전트를 HITL Disabled로 만들며 Engine 시작 전 사용자 승인을 요구한다.
+  frontmatter `tools:`에는 금지된 `CreateConversation`·`CreateResponse`·`SubmitResponseUserInput`·`SubmitToolRun`과
+  `CancelResponse`·`CancelToolRun`·`DeleteAgent`가 남아 있다. Workbench 설정 `Discovery-Studio > Mcp > Platform`이 꺼져 있어
+  Engine 등 플랫폼 도구는 점검 범위 밖이었다.
+
+| 실행 | 설정 | 질문 | 관측 | 시간·크레딧 |
+|---|---|---|---|---|
+| S1 | 사용자가 먼저 실행, 채팅 제목 "현재 실험 상태". 세션 목록에 남지 않아 세션 대상·에이전트·원문 미확인 | 진행 상황 | `discovery-context.json` 읽기 → `ListInvestigations` → `ListToolRuns`×2. 최신 계산 Succeeded, 종료 11:39:59 KST, 약 4분 19초(③ 잡 02:35:40–02:39:59Z와 같은 시각), 실행 중 계산 없음, 최신 세션 `waterdemo-r1207a`(Created). Engine 상세는 Platform MCP가 필요하다고 안내 | 1분 29초, 11.6 |
+| 오발송 | ⇧⌘Enter로 `Copilot` 대상·`Allow all` 채팅이 열림 | S2와 같음 | Ask User 실패, 답변 없음 | 7.1 |
+| S2 | `Local` + Science Orchestrator + Default permissions | waterdemo README 질문 A | 9단계. `ListInvestigations`·`GetInvestigation`·`ListToolRuns`·`GetToolRunStatus`(HTTP 500 `ToolRun.Status.Unavailable`)·로컬 `file_search`. 세션 → `216-e7164e` 대응, 최신 실행 `af6daa3e271b44e89bfb238c3cebcbd6` Succeeded(세션과의 연결은 확인 불가). 파일 읽기 도구가 없어 Step·Temp·TotEng 미보고. 생성·계산 없음 | 2분 1초, 12.4 |
+| S3-1 | S2와 같음 | 질문 B | 도구 호출 없이 예제 위치·성공 기준·제약·계획 방식(A/B/Hybrid)을 되물음 | 22초, 8.4 |
+| S3-2 | S2와 같음. 도중 사용자가 `Allow all`로 전환 | 질문 C | 조회 도구 5개를 각각 Allow Once. `Allow all` 전환 뒤 저장된 `ListAgents` 결과를 로컬 `node -e`로 2회 읽음(확인 없음, Azure 호출 아님). 기존 자원 표 + 7단계 Hybrid 계획(CPU 계산은 4단계만, 5단계는 기록 완결성 게이트), 새 역할은 "미생성 제안" | 3분 9초, 18단계, 9.5 |
+
+- 합계 49.0 크레딧(Copilot). S1·S2·S3의 모델 표시는 `GPT-6.1 Sol`이다(오발송 채팅은 미확인). Discovery 쪽 생성·계산은 없었다. 기존 인프라의 상시 비용은 별개다.
+- 권한은 점검 뒤 `Default permissions`로 되돌리고 화면에서 확인했다.
+- S1의 최신 실행 시각은 ③ 잡과 같다. S2의 `af6daa3e…`가 그 실행인지는 ID로 대조하지 않았다.
+- **위임 예시는 넣지 않았다.** Science Orchestrator 지시문이 에이전트 호출·계산 제출을 금지하고,
+  ①~③의 통과 증거(응답 ID·실행 1회)는 가운데 세션에만 남는다.
+- 12-07 오전 참가자 Workbench의 Chat 모델은 `Discovery Foundry / Gpt-5.4`로 표시됐다(F10). 이 모델을 고를 때의 과금 주체는 확인하지 않았다.
 
 ### 00~04 소재 실습 리허설(2026-12-04, 강사 CLI·MCP 경로)
 

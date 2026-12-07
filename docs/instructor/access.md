@@ -39,6 +39,15 @@ Discovery 사용자 토큰(`access_as_user`) 발급도 성공했다. 이 계정�
 `GetAgent(LammpsWaterAgent)`는 HTTP 500이었다. 지정 운영자의 프로젝트 역할 누락과 작성 계정의 500은
 별개다. 학생에게 작성자의 넓은 역할을 복사하거나, 500을 근거로 역할을 늘리지 않는다.
 
+### 게스트 권한 관측(2026-12-07)
+
+- 대상: 게스트 `<강사 소유 게스트>#EXT#@mngenvmcap462649.onmicrosoft.com`(실습 테넌트 `Contoso`). 브라우저 ①②③ 통과([runbook](runbook.md#참가자-브라우저-리허설2026-12-07-게스트-계정)).
+- 보유 역할: 리소스 그룹 `Microsoft Discovery Platform Contributor`, Storage Account/Blob Data Contributor, 워크스페이스 RBAC Administrator 등.
+  위 표의 최소 권한(`Project Contributor - Preview`)보다 넓다. **이 통과는 최소 권한 경로의 증거가 아니다.** 최소 권한 게스트로 ①②③을 따로 확인한다.
+- 프로젝트 격리 미충족: Studio `Projects`에 워크스페이스의 모든 프로젝트(`testp1`, `pmd4626r-a`, `waterdemo`)가 보였다.
+- 세션 격리 미충족: Workbench `Shared sessions`에 강사 리허설·다른 실습 세션 8개가 모두 보였고, 참가자의 첫 질문도 즉시 목록 맨 위에 공개됐다.
+  학생 README에 "다른 사람 세션을 열지 않는다"를 넣었고, 진행자 세션은 `instructor-…` 이름으로 구분한다. 권한 축소 전에는 공개 전제로 운영한다.
+
 ### Blob은 어느 위치에서 점검하는가
 
 진행자는 결과 계정의 `blob` Private Endpoint NIC IP와 연결된 Private DNS A 레코드를 먼저 대조한다.

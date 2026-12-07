@@ -2,8 +2,13 @@
 
 **목표:** 모델의 답변이 아니라 실제 서비스 응답으로 팀 프로젝트 연결을 확인한다. 약 15분.
 
-`waterdemo` 참가자는 대신 [기존 LammpsWaterAgent 실습](../waterdemo/README.md)을 사용한다.
+`waterdemo` 참가자는 대신 [기존 LammpsWaterAgent 실습](../waterdemo/README.md)을 사용한다(브라우저만으로 진행, 로컬 설치 불필요).
 아래 순서는 팀별 소재 실습 프로젝트를 배정받은 경우에 해당한다.
+
+> 참고(2026-12-07 관측): Studio의 **Open in workbench**로 여는 웹 Workbench에도 `GitHub Copilot chat (Preview)`와
+> 오른쪽 Chat 창이 있어 Discovery 작업 상태를 물어볼 수 있다. 00~04는 아직 로컬 VS Code 기준으로만 검증했다.
+> 이 Chat은 Workbench에 로그인한 개인 GitHub 계정의 Copilot 크레딧을 쓴다. Science Orchestrator 에이전트는 입력창의
+> 세션 대상을 `Local`로 바꿔야 보인다([waterdemo 선택 절](../waterdemo/README.md#선택-오른쪽-chat의-science-orchestrator--생성계산-없음)).
 
 ## 먼저 구분할 것
 

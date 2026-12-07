@@ -6,7 +6,7 @@ Azure Discovery에서 실행합니다. 로컬에 Discovery 대체 서비스를 �
 
 > **전체 수업 준비는 아직 완료되지 않았습니다.** 2026-12-04 강사 계정으로 00의 CLI·MCP 연결과 02~03의 실제 VM 계산·다운로드·독립 수치 검토를 확인했습니다.
 > 01은 영어 설명을 병기한 자료로 복구해 전체 인덱싱 100%와 한국어 검색·실제 문서 인용 2건을 확인했습니다. API가 제공하지 않은 인용 위치는 null로 남깁니다. 04는 팀 배포 manifest 미완료와 에이전트 부재로 실행 전 중단했습니다.
-> [waterdemo 실습](labs/waterdemo/README.md)의 대화·파일 쓰기/읽기·물 216분자 계산은 강사 API 경로로 확인했습니다. 학생 Copilot UI·Workbench와 게스트 격리는 별도 검증이 필요합니다. 실제 결과와 차단 조건은 [진행자 리허설 기록](docs/instructor/runbook.md)을 따릅니다.
+> [waterdemo 실습](labs/waterdemo/README.md)은 2026-12-07 게스트 계정으로 브라우저(Studio → Workbench)에서 대화·연구 메모 저장·물 216분자 계산(①②③)까지 통과했습니다. 단, 그 게스트는 넓은 역할을 가졌고 모든 프로젝트·세션이 보여 **게스트 격리는 미충족**입니다. 실제 결과와 차단 조건은 [진행자 리허설 기록](docs/instructor/runbook.md)을 따릅니다.
 
 ## 팀별 환경 준비 후: 3시간 소재 실습 순서
 
@@ -76,7 +76,7 @@ CLI와 MCP는 `uv run --no-sync`로 실행하므로 시작할 때 의존성을 �
 의존성이 바뀌면 위의 두 `uv pip` 명령을 다시 실행합니다. `uv pip sync`가 실습 패키지도
 제거할 수 있으므로 `uv pip install --no-deps -e .`까지 실행합니다.
 토큰을 파일에 저장하지 않으며, 전역 Copilot 설정이나 기존 다른 MCP 서버를 변경하지 않습니다.
-현재 VS Code Copilot의 `mcpServers` 형식을 사용합니다.ㅋ
+현재 VS Code Copilot의 `mcpServers` 형식을 사용합니다.
 이전 Local harness는 [VS Code 호환 설정 안내][mcp-config]의 guided setup을 따릅니다.
 
 ## Copilot에서 연결하기
