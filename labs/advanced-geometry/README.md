@@ -1,58 +1,65 @@
 # 고급과정: 계산기하 연구를 Discovery에서 — Delaunay는 최소 가중 삼각분할에 얼마나 가까운가
 
-**대상:** 00~03 또는 waterdemo 실습을 마친 대학원생. 계산기하 배경지식은 필요 없다. 약 2시간 30분.
-**목표:** 슬라이드 Use case ②의 4단계(추측 정리 → 반례 탐색 → 구현·검증 → 증명 검토)를 한 연구 질문으로
-끝까지 수행한다. 문헌 검색·시뮬레이션·검토는 **Discovery 에이전트**가, 코드 작성·독립 검증은
-**VS Code의 GitHub Copilot**이 맡는다. 학생은 Copilot 한 화면에서 둘 다 지시한다.
+**대상:** 00~03 또는 waterdemo 실습을 마친 대학원생. 계산기하 배경지식은 필요 없다. 약 3시간 30분.
+**목표:** 한 연구 질문을 **외부 문헌 검색 → 추측·가설 수립 → 반례·대조 실험 → 독립 재검증 → 증명 검토와 판정**까지 끝까지 수행한다.
+모든 작업은 **Discovery Studio에서 연 Workbench 안에서** 한다. Discovery 에이전트(가운데 Session), Bookshelf, Supercomputer 도구,
+Workbench의 GitHub Copilot Chat과 스킬, Workbench 터미널을 단계마다 함께 쓴다.
 
 연구 질문과 추측은 [문제 카드](../../scenarios/geometry-mwt/problem.md)에 있다.
 
 ## 구성
 
 ```text
-VS Code + GitHub Copilot (Agent 모드, 모델은 각자 선택)
-  │  postechDiscovery MCP — 쓰기·비용 요청마다 학생 승인(confirmWorkshopExecution)
+Microsoft Edge → Discovery Studio → Projects → waterdemo → More actions → Open in workbench
+  │   (이 경로로 열어야 Workbench의 GitHub Copilot Chat이 연동된다)
   ▼
-Discovery 프로젝트 waterdemo (진행자가 미리 구성)
-  ├─ GeometryLibrarianAgent ─ 지식베이스 geometry-notes (Bookshelf, 교육용 원본 자료 3개)
-  ├─ GeometryRunnerAgent ──── 도구 geometry-search-cpu → Supercomputer 노드풀 cpuv5 (실행당 1 CPU)
-  └─ GeometryCriticAgent ──── geometry-notes + Runner가 공유한 실행 결과
-        │
-        ▼
-  공유 결과(manifest.json, summary.md, worst_case.json, ratio_vs_n.png) → Workbench에서 열람
+Workbench
+  ├─ 왼쪽 Discovery 패널: AI capabilities(Agents·Skills·Bookshelves·Tools), Project data, Shared sessions
+  ├─ 가운데 Session ── 에이전트를 골라 요청 ─────────────────────────────┐
+  │    GeometryScoutAgent ──── Foundry 웹 검색(외부 논문)                │
+  │    GeometryLibrarianAgent ─ Bookshelf geometry-notes(교재 3개)       │ Discovery 프로젝트 waterdemo
+  │    GeometryPlannerAgent ── geometry-notes + geometry-literature(논문 카드 7개)
+  │    GeometryRunnerAgent ─── 도구 geometry-search-cpu → Supercomputer 노드풀 cpuv5
+  │    GeometryCriticAgent ─── geometry-notes + 세션에 공유된 실행 결과   │
+  │    Agent Logs (Foundry): 응답 ID·도구 호출·Raw Log ──────────────────┘
+  ├─ 오른쪽 GitHub Copilot Chat + 스킬: 카드 정리, 사전등록, 재검증 코드, 결론 감사
+  └─ 아래 Terminal: 저장소 geo-lab, uv, 로컬 재계산·재생(비용 없음)
 ```
 
-| 슬라이드 역할 | Discovery 구성 요소 | 학생이 Copilot으로 하는 일 |
-|---|---|---|
-| @Librarian | `GeometryLibrarianAgent` + 지식베이스 `geometry-notes` | 질문 보내기, 인용 자료 ID 대조 |
-| @Runner | `GeometryRunnerAgent` + 도구 `geometry-search-cpu` | 탐색 요청, 실행 ID·상태 확인, 결과 회수 |
-| Code 환경 | (로컬) VS Code + uv | 반례 독립 재검증 코드, custom 명세, Shapely 비교 |
-| @Critic + 사람 | `GeometryCriticAgent` | 증명 스케치 검토 요청, 최종 판정은 사람이 |
+| 연구 단계 | Discovery 구성 요소 | Copilot Chat 스킬·터미널 | 사람이 하는 일 |
+|---|---|---|---|
+| 외부 문헌 검색 | `GeometryScoutAgent` + 웹 검색 | `geometry-paper-card` | 서지·범위를 Bookshelf 카드와 DOI로 대조 |
+| 추측 정리 | `GeometryLibrarianAgent` + `geometry-notes` | `sympy`(선택)로 손 반례 | 자료 ID 확인, 추측 표 |
+| 가설·대조 설계 | `GeometryPlannerAgent` + 두 Bookshelf | `geometry-preregistration`, 터미널 dry-run | 결과를 보기 전에 판정 규칙 동결 |
+| 반례·대조 실험 | `GeometryRunnerAgent` + `geometry-search-cpu` | — | 조건·비용 확인 후 한 번만 승인 |
+| 독립 재검증 | — | Copilot Chat이 코드 작성, 터미널에서 재생 | 원격 숫자와 로컬 숫자 대조 |
+| 증명 검토·판정 | `GeometryCriticAgent` | `scientific-critical-thinking` | 사전등록대로 최종 판정 |
 
-Discovery 에이전트의 모델은 진행자가 Foundry에서 지정한다(학생이 바꾸지 않는다).
-Copilot 쪽 모델은 VS Code에서 각자 고른다. 어느 모델이든 **Discovery 도구 호출 내역**이 있어야 실습 증거가 된다.
+Discovery 에이전트의 모델과 Bookshelf·도구는 진행자가 미리 구성한다(학생이 만들거나 바꾸지 않는다).
+Copilot Chat은 Discovery 요청을 보내는 경로가 아니다. Discovery 요청은 가운데 Session에서 보내고, Copilot Chat은 코드·파일·스킬 작업에 쓴다.
 
 ## 단계
 
 | 단계 | 산출물 | 시간 |
 |---|---|---|
-| [0. 준비](00-setup.md) | `postechDiscovery` 연결, 내 대화 1개 | 20분 |
-| [1. 추측 정리](01-conjecture.md) | Librarian 답변(자료 ID 인용), 추측 표, 손 반례 | 25분 |
-| [2. 반례 탐색](02-counterexample.md) | Runner의 Supercomputer 실행 2건(실행 ID·Succeeded), 공유 결과 | 45분 |
-| [3. 구현·검증](03-implement-bench.md) | 내가 만든 재검증 코드, custom 탐색(C1이 깨지는 n), 로컬 재생, (선택) Shapely 비교 | 30분 |
-| [4. 증명 검토](04-proof-review.md) | Critic 검토, 사람의 점검표, 결론 세 문장 | 30분 |
+| [0. 준비](00-setup.md) | Open in workbench, Copilot 로그인, 터미널에 저장소·스킬 준비, AI capabilities 확인, 내 세션 1개 | 30분 |
+| [1. 문헌과 추측](01-conjecture.md) | Scout 검색 원응답, 논문 카드와 Bookshelf 대조표, Librarian 추측 표, 손 반례 | 40분 |
+| [2. 반례 탐색과 가설](02-counterexample.md) | Runner extreme 실행, Planner 가설, 사전등록 카드, Runner controlled 실행 | 60분 |
+| [3. 독립 재검증](03-implement-bench.md) | witness 재계산 코드(PASS), controlled 터미널 재생과 Runner 보고 대조 | 40분 |
+| [4. 증명 검토와 판정](04-proof-review.md) | Critic 검토, 사전등록 판정표, 결론 감사, 결론 세 문장 | 40분 |
+
+Runner 실행은 2단계에서 두 번(extreme, controlled)이다. random preset과 custom 임계 n 탐색은 시간이 남을 때의 선택 과제다.
 
 ## 규칙
 
-- **대화는 학생(또는 팀)당 하나.** 세 에이전트 모두 같은 대화에서 부른다. Critic이 Runner의 결과를 찾을 수 있게 하기 위해서다.
-- **승인 후 한 번만 제출.** Copilot이 `CreateResponse`를 부르기 전에 대상 에이전트·대화·메시지를 보여 주고 승인을 받는지 확인한다.
-  응답이 늦어도 다시 보내지 않는다. `GetResponse`로 상태만 다시 확인한다.
-- **Runner 응답은 5~10분 걸린다.** 실제 계산은 10~25초지만 노드 배정·컨테이너 기동·결과 정리가 대부분이다. 기다리는 동안 3단계 코드를 먼저 쓴다.
-- **Runner 동시 실행은 3건이다.** 노드풀 `cpuv5`는 노드 1대(할당 가능 3 CPU)이고 실행당 1 CPU를 쓴다. 인원이 많으면 팀(3~4명)당 대화 하나로 진행하고, 대기열이 길어도 재제출하지 않는다.
-- **에이전트 답변 문장은 실행마다 다르다.** 리허설 답변과 표현이 달라도 되고, 통과 기준(도구 호출·자료 ID·수치)만 확인한다.
-- **조회 간격을 줄이지 않는다.** `GetResponse`를 한 번 볼 때마다 Copilot 요청이 쌓인다. 리허설(Copilot CLI)에서 Runner 1분 간격 조회 한 단계에 약 37 AI Credits가 들었다. 문서 프롬프트의 간격(Runner 3분 뒤 2분 간격, 나머지 1분 간격)을 그대로 쓴다.
-- **에이전트의 숫자를 그대로 믿지 않는다.** 실행 ID는 `ListToolRuns`/`GetToolRunStatus`로, 반례는 정수 좌표로 로컬에서 다시 계산한다.
-- **반례 없음은 증명이 아니다.** `completed=false` 실행은 근거로 쓰지 않는다.
-- 퇴화(네 점 공원) 인스턴스는 Delaunay가 유일하지 않으므로 반례로 세지 않는다.
+- **Workbench 세션은 학생(또는 팀)당 하나.** 다섯 에이전트 모두 같은 가운데 Session에서 부른다. Critic이 Runner 결과를 찾을 수 있게 하기 위해서다.
+- **대상·내용·비용을 확인한 뒤 한 번만 보낸다.** 응답이 늦어도 다시 보내지 말고 Agent Logs에서 기존 응답 상태를 확인한다. 같은 세션에는 앞 응답이 끝난 뒤에만 다음 요청을 보낸다.
+- **응답 시간:** Scout·Librarian·Planner·Critic은 약 2~5분, Runner는 약 10분이다. Runner의 탐색 계산은 수 초이고 나머지는 노드 확인·컨테이너 기동과 계산 뒤 결과 공유·보고서 저장이다. 기다리는 동안 Copilot Chat과 터미널 과제를 한다.
+- **Runner 동시 실행은 3건이다.** 노드풀 `cpuv5`는 노드 1대(할당 가능 3 CPU)이고 실행당 1 CPU를 쓴다. 인원이 많으면 팀(3~4명)당 세션 하나로 진행하고, 대기열이 길어도 재제출하지 않는다.
+- **Copilot Chat 승인:** 터미널 명령과 파일 쓰기는 내용을 읽고 **Allow once**로 하나씩 승인한다. 전체 자동 승인을 쓰지 않는다. Configure Tools에서 Discovery MCP 도구(`discovery-agents` 등)가 켜져 있으면 끈다. Copilot 크레딧과 Azure 사용료는 따로 센다.
+- **에이전트의 말을 그대로 믿지 않는다.** Scout의 서지는 Bookshelf 카드와 DOI로, Planner의 명세는 터미널 dry-run으로, Runner의 숫자는 정수 좌표 재계산과 같은 명세의 재생으로 확인한다.
+- **가설은 결과를 보기 전에 동결한다.** 사전등록 카드를 쓴 뒤 controlled 실행을 보낸다. 결과를 본 뒤의 설명은 "탐색적 관찰"로 따로 적는다.
+- **반례 없음은 증명이 아니다.** `completed=false` 실행은 근거로 쓰지 않는다. 퇴화(네 점 공원) 인스턴스는 Delaunay가 유일하지 않으므로 반례로 세지 않는다.
+- **에이전트 답변 문장은 실행마다 다르다.** 리허설과 표현이 달라도 되고, 통과 기준(도구 호출·자료 ID·수치)만 확인한다.
 
-진행자 리허설 결과와 준비 절차는 [진행자 기록](../../docs/instructor/runbook.md)의 "고급과정 계산기하(Discovery)" 절에 있다.
+진행자 준비 절차와 리허설 기대값은 [진행자 기록](../../docs/instructor/runbook.md#고급과정-계산기하discovery)에 있다.

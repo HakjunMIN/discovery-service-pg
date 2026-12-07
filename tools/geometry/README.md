@@ -2,8 +2,8 @@
 
 고급과정 계산기하 실습의 반례 탐색을 Discovery Supercomputer(`cpuv5`, 1 CPU·2 GiB·GPU 0, v1.0.1)에서 실행하는 도구다.
 계산은 단일 프로세스라 1 CPU면 충분하고, 노드 1대에서 동시 3건이 돈다.
-`GeometryRunnerAgent`만 이 도구를 쓴다. 참가자는 도구를 직접 호출하지 않고 Copilot → `postechDiscovery` →
-에이전트 경로로 요청한다.
+`GeometryRunnerAgent`만 이 도구를 쓴다. 참가자는 직접 호출하지 않고 Edge Workbench의 같은 팀 Session에서
+[반례 탐색 요청](../../labs/advanced-geometry/02-counterexample.md)을 보낸다.
 
 | 파일 | 역할 |
 |---|---|

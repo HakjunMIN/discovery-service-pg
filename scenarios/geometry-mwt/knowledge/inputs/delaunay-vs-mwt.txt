@@ -6,11 +6,11 @@ Delaunay 삼각분할(DT)은 각 삼각형의 외접원 내부에 다른 꼭짓�
 
 DT가 MWT와 같은지는 점 배치에 따라 다르다. 볼록 사각형에서도 DT의 대각선과 MWT의 대각선이 다를 수 있다. 따라서 "모든 볼록다각형에서 DT = MWT"라는 추측 C0은 작은 n에서 확인할 수 있는 워밍업 질문이다.
 
-일반 점집합에서는 Kirkpatrick(1980)이 W(DT)/W(MWT)가 점의 개수에 따라 커질 수 있음을 보였다. 이 결과는 일반 점집합에 대한 것이다. 볼록다각형으로 범위를 좁힌 이 실습의 질문 "볼록다각형에서 W(DT)/W(MWT)가 n과 무관한 상수로 묶이는가"와 구분해야 하며, 일반 점집합 결과를 볼록 경우의 증명으로 그대로 인용해서는 안 된다.
+Kirkpatrick(1980)은 W(DT)/W(MWT)가 점의 개수에 따라 커질 수 있음을 보인 것으로 알려져 있다. 이 자료는 그 노트의 원문을 확인하지 않았으며, 구성이 볼록 위치인지 일반 점집합인지도 확인하지 않았다. 출처마다 범위를 다르게 서술할 수 있으므로 논문 카드 지식베이스 geometry-literature에서 출처별 확인 수준을 대조한다. 원문에서 구성의 범위를 확인하기 전에는 이 결과를 이 실습의 질문 "볼록다각형에서 W(DT)/W(MWT)가 n과 무관한 상수로 묶이는가"의 증명으로 인용해서는 안 된다.
 
 실습에서 검토하는 추측 C1은 "볼록다각형에서 W(DT) <= 2 W(MWT)"이다. 이 지식베이스는 C1의 참·거짓을 알려 주지 않는다. 판정은 참가자가 Discovery에서 직접 실행한 탐색 결과로만 한다. 균일 난수 볼록다각형처럼 "평범한" 사례만 탐색해서 반례가 나오지 않았다면, 그것은 그 분포에서 찾지 못했다는 뜻일 뿐 증명이 아니다.
 
-극단 사례 구성: 반지름이 큰 정n각형의 꼭짓점 하나를 아주 조금 바깥으로 밀면(pushed polygon) 거의 공원(cocircular)인 배치가 되어 DT가 한 꼭짓점에서 모든 대각선이 나가는 부채꼴(fan)이 된다. 부채꼴의 대각선은 다각형을 가로지르는 긴 변이 많으므로, 이런 배치는 DT의 길이 합을 크게 만들 수 있는 후보다. 실제 비율과 그 비율이 n에 따라 어떻게 변하는지는 이 자료에 적지 않으며, 참가자가 탐색 결과로 직접 측정하고 정수 좌표로 재계산하여 검증한다.
+극단 사례 구성: 반지름이 큰 정n각형의 꼭짓점 하나를 아주 조금 안쪽으로 당기면(pushed polygon, 반지름을 (1 - push)배로 줄임) 거의 공원(cocircular)인 배치가 되어 DT가 한 꼭짓점에서 모든 대각선이 나가는 부채꼴(fan)이 된다. 부채꼴의 대각선은 다각형을 가로지르는 긴 변이 많으므로, 이런 배치는 DT의 길이 합을 크게 만들 수 있는 후보다. 실제 비율과 그 비율이 n에 따라 어떻게 변하는지는 이 자료에 적지 않으며, 참가자가 탐색 결과로 직접 측정하고 정수 좌표로 재계산하여 검증한다.
 
 참고: Kirkpatrick, Information Processing Letters 10(3) (1980), DOI 10.1016/0020-0190(80)90062-9
 이 글은 저장소용 원본 설명문이며 위 논문의 전문을 복제하지 않았다.
@@ -23,8 +23,8 @@ The Delaunay triangulation (DT) is the triangulation in which no vertex lies str
 
 Whether the Delaunay triangulation equals the minimum weight triangulation depends on the point configuration. Even for a convex quadrilateral the Delaunay diagonal and the MWT diagonal can differ. Conjecture C0, "for every convex polygon DT = MWT", is therefore a warm-up question that can be checked at small n.
 
-For general point sets, Kirkpatrick (1980) showed that the ratio W(DT)/W(MWT) can grow with the number of points. That result concerns general point sets. It must be distinguished from the workshop question for convex polygons, namely whether W(DT)/W(MWT) is bounded by a constant independent of n, and it must not be cited as a proof for the convex case.
+Kirkpatrick (1980) is known for showing that the ratio W(DT)/W(MWT) can grow with the number of points. This note did not read the original paper and did not verify whether the construction is in convex position or a general point set. Sources may describe the scope differently, so compare the verification level of each source in the paper card knowledge base geometry-literature. Until the scope of the construction is checked in the original, do not cite this result as a proof for the workshop question for convex polygons, namely whether W(DT)/W(MWT) is bounded by a constant independent of n.
 
 Conjecture C1 states that W(DT) <= 2 W(MWT) for convex polygons. This knowledge base does not say whether C1 is true or false. The verdict comes only from searches that participants run on Discovery. If a search over "ordinary" instances such as uniform random convex polygons finds no counterexample, it only means none was found in that distribution; it is not a proof.
 
-Extreme construction: take a regular n-gon with a large radius and push one vertex slightly outward (pushed polygon). The configuration is almost cocircular and the Delaunay triangulation becomes a fan in which all diagonals share one vertex. A fan uses many long diagonals across the polygon, so this configuration is a candidate for a large Delaunay weight. The actual ratios and how they change with n are deliberately not recorded here; participants measure them from their own search results and re-verify them from integer coordinates.
+Extreme construction: take a regular n-gon with a large radius and pull one vertex slightly inward (pushed polygon, its radius scaled by 1 - push). The configuration is almost cocircular and the Delaunay triangulation becomes a fan in which all diagonals share one vertex. A fan uses many long diagonals across the polygon, so this configuration is a candidate for a large Delaunay weight. The actual ratios and how they change with n are deliberately not recorded here; participants measure them from their own search results and re-verify them from integer coordinates.

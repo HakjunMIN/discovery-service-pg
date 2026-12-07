@@ -1,0 +1,43 @@
+POSTECH 논문 카드: Lingas 1986, 볼록 점집합에서 greedy 삼각분할의 근사 거동
+자료 ID: lit-lingas1986
+작성 범위: 이 저장소의 고급과정 계산기하 실습. 초록·본문을 복제하지 않은 원본 요약이다.
+
+제목: On approximation behavior and implementation of the greedy triangulation for convex planar point sets
+저자: Andrzej Lingas
+출처: Proceedings of the Second Annual Symposium on Computational Geometry (SoCG 1986), pp. 72-79
+DOI: 10.1145/10515.10523
+OpenAlex Work ID: W2013030397
+원출처 URL: https://doi.org/10.1145/10515.10523
+검색 도구 / 질의 / 조회 시각: OpenAlex API, DOI 조회 doi:10.1145/10515.10523, 2026-12-07T09:12:43Z
+확인 수준: 초록(OpenAlex 원응답의 abstract). 본문 미확인.
+
+점집합 범위: 주 결과는 볼록 위치의 평면 n점 집합이다. 보조 결과는 볼록이 아닐 수도 있는 단순다각형이다.
+비교 대상: greedy 삼각분할(GT)과 최소가중치 삼각분할(MWT). 초록에 Delaunay 삼각분할(DT)에 대한 Kirkpatrick 하한이 대비 대상으로 언급된다.
+경계 포함 여부: 초록에 명시되지 않음(미확인).
+
+확인된 주장(초록 기준, 자기 말로 요약):
+1. Manacher와 Zobrist가 제기한 추측, 즉 greedy 삼각분할이 MWT보다 준선형 배(n의 ε제곱, ε<1) 이내로 무겁다는 추측을 볼록 점집합의 경우에 증명했다고 밝힌다.
+2. 초록은 이 결과를 Kirkpatrick의 Delaunay 근사 비율 Ω(n) 하한과 대비하고, 그 하한이 볼록 평면 점집합에서도 성립한다고 서술한다. 이것은 Lingas가 Kirkpatrick(1980)을 인용한 2차 서술이다.
+3. 볼록 점집합 또는 볼록다각형에서 greedy 삼각분할을 O(n^2) 시간과 O(n) 공간으로 구현한다고 밝힌다.
+
+이 실습에 적용할 수 없는 부분: 상수 값, 증명 세부, Kirkpatrick 구성의 좌표나 점 배치. 2번은 Kirkpatrick 원문을 확인한 결과가 아니다.
+카드 이용 근거: 볼록 위치에서 DT 비율이 n과 함께 커진다는 문헌 가설(H1)과 greedy가 상대적으로 잘 동작한다는 가설(H3)의 출발점.
+미확인 항목: 본문, 2번 서술이 Kirkpatrick 원문과 일치하는지, 가중치에 경계 길이가 포함되는지.
+대조할 자료: lit-kirkpatrick1980, lit-manacher-zobrist1979, lit-levcopoulos-lingas1987, 교재 geo-delaunay-v1(Kirkpatrick 결과의 범위 서술).
+
+English companion: paper card for Lingas 1986, greedy triangulation of convex planar point sets
+Card ID: lit-lingas1986
+This companion repeats the same card in English for the indexer. It is an original summary, not a copy of the abstract or the paper.
+
+Title: On approximation behavior and implementation of the greedy triangulation for convex planar point sets. Author: Andrzej Lingas. Venue: Second Annual Symposium on Computational Geometry (SoCG 1986), pages 72-79. DOI 10.1145/10515.10523, OpenAlex work W2013030397. Retrieved through the OpenAlex API by DOI lookup on 2026-12-07T09:12:43Z.
+
+Verification level: abstract only. The full paper was not read.
+
+Scope: the main result concerns planar point sets in convex position; a secondary result concerns simple polygons that need not be convex. Compared objects: the greedy triangulation and the minimum weight triangulation. The abstract also mentions the Delaunay triangulation through Kirkpatrick's lower bound. Whether edge weights include the boundary is not stated in the abstract.
+
+Verified claims, paraphrased from the abstract: (1) the paper proves the Manacher-Zobrist conjecture, that the greedy triangulation is within a sublinear factor n to the power epsilon (epsilon below one) of the minimum weight triangulation, for convex point sets; (2) the abstract contrasts this with Kirkpatrick's linear lower bound, Omega(n), on the approximation factor of the Delaunay triangulation and says that this lower bound holds for convex planar point sets; this is a secondary citation of Kirkpatrick 1980 by Lingas; (3) the greedy triangulation of a convex point set or convex polygon can be built in quadratic time and linear space.
+
+Not applicable here: constants, proof details, and the coordinates of Kirkpatrick's construction. Claim (2) does not replace reading Kirkpatrick's note.
+Use of this card: a literature starting point for hypothesis H1 (the Delaunay ratio grows with n in convex position) and hypothesis H3 (the greedy triangulation stays close to the minimum weight triangulation).
+Open items: the full text, whether claim (2) matches Kirkpatrick's original note, and whether boundary edges are counted.
+Cross-check with: lit-kirkpatrick1980, lit-manacher-zobrist1979, lit-levcopoulos-lingas1987 and the teaching note geo-delaunay-v1, which describes the scope of Kirkpatrick's result.

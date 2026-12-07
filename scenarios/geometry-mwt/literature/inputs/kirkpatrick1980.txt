@@ -1,0 +1,40 @@
+POSTECH 논문 카드: Kirkpatrick 1980, Delaunay와 최적 삼각분할에 대한 노트
+자료 ID: lit-kirkpatrick1980
+작성 범위: 이 저장소의 고급과정 계산기하 실습. 본문을 복제하지 않은 원본 요약이다.
+
+제목: A note on Delaunay and optimal triangulations
+저자: David G. Kirkpatrick
+출처: Information Processing Letters 10(3), 1980, pp. 127-128
+DOI: 10.1016/0020-0190(80)90062-9
+OpenAlex Work ID: W2075616065
+원출처 URL: https://doi.org/10.1016/0020-0190(80)90062-9
+검색 도구 / 질의 / 조회 시각: OpenAlex API DOI 조회(2026-12-07T09:12:43Z), Crossref API DOI 조회(같은 날)
+확인 수준: 메타데이터(제목·저자·권호·쪽)만 확인. OpenAlex와 Crossref 응답에 초록이 없고, 출판사 페이지는 자동 조회가 거부되었다(HTTP 403).
+
+점집합 범위: 미확인. 두 2차 서술이 서로 다르게 읽힌다.
+- 교재 geo-delaunay-v1은 Kirkpatrick의 결과를 일반 점집합에 대한 결과로 소개한다.
+- lit-lingas1986의 초록은 Kirkpatrick의 Delaunay 하한이 볼록 평면 점집합에서도 성립한다고 서술한다.
+비교 대상: 제목 기준 Delaunay 삼각분할과 최적(최소가중치) 삼각분할.
+경계 포함 여부: 미확인.
+
+확인된 주장: 제목과 서지에서 Delaunay 삼각분할과 최적 삼각분할의 관계를 다룬 2쪽 노트라는 것만 확인된다. 흔히 이 노트의 결과로 알려진 "W(DT)/W(MWT)가 점 개수에 비례해 커질 수 있다(Ω(n))"는 이 카드에서 원문으로 확인하지 않았다. 근거는 lit-lingas1986의 2차 서술과 교재 geo-delaunay-v1이다.
+이 실습에 적용할 수 없는 부분: 원문 확인 전에는 구성의 점 배치, 상수, 볼록 위치 여부를 주장하지 않는다. 원문 확인 전에는 이 노트를 볼록다각형 질문의 증명으로 인용하지 않는다.
+카드 이용 근거: 출처 간 서술 차이를 점검하는 연구 과제. 학생은 원문(DOI)에서 구성이 볼록 위치인지 확인하고 결과를 기록한다.
+미확인 항목: 초록, 본문, 구성의 볼록 여부, 경계 포함 여부, 하한의 정확한 형태.
+대조할 자료: lit-lingas1986, lit-manacher-zobrist1979, 교재 geo-delaunay-v1.
+
+English companion: paper card for Kirkpatrick 1980, a note on Delaunay and optimal triangulations
+Card ID: lit-kirkpatrick1980
+This companion repeats the same card in English for the indexer. It is an original summary and contains no text of the paper.
+
+Title: A note on Delaunay and optimal triangulations. Author: David G. Kirkpatrick. Venue: Information Processing Letters, volume 10, issue 3, 1980, pages 127-128. DOI 10.1016/0020-0190(80)90062-9, OpenAlex work W2075616065. Retrieved by DOI lookup from the OpenAlex API on 2026-12-07T09:12:43Z and from the Crossref API on the same day.
+
+Verification level: metadata only (title, author, volume, pages). Neither OpenAlex nor Crossref returned an abstract, and the publisher page refused automated access with HTTP 403.
+
+Scope: not verified. Two secondary descriptions read differently. The teaching note geo-delaunay-v1 presents Kirkpatrick's result as a result for general point sets. The abstract summarized in lit-lingas1986 states that Kirkpatrick's Delaunay lower bound also holds for convex planar point sets. Compared objects, from the title: the Delaunay triangulation and the optimal (minimum weight) triangulation. Boundary weight: not verified.
+
+Verified claim: only that this is a two-page note about Delaunay and optimal triangulations. The commonly cited statement that the weight ratio of the Delaunay triangulation to the minimum weight triangulation can grow linearly with the number of points, Omega(n), was not verified from the original here; its sources are the secondary statement in lit-lingas1986 and the teaching note geo-delaunay-v1.
+Not applicable here: before the original is read, do not claim the point configuration, constants or convex position of the construction, and do not cite this note as a proof for the convex polygon question.
+Use of this card: a source-disagreement exercise. Students open the original through the DOI, check whether the construction is in convex position, and record what they verified.
+Open items: abstract, full text, convexity of the construction, boundary weight, exact form of the lower bound.
+Cross-check with: lit-lingas1986, lit-manacher-zobrist1979 and the teaching note geo-delaunay-v1.

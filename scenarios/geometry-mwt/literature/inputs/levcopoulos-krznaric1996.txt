@@ -1,0 +1,38 @@
+POSTECH 논문 카드: Levcopoulos–Krznaric 1996, MWT 휴리스틱의 하한
+자료 ID: lit-levcopoulos-krznaric1996
+작성 범위: 이 저장소의 고급과정 계산기하 실습. 본문을 복제하지 않은 원본 요약이다.
+
+제목: Tight lower bounds for minimum weight triangulation heuristics
+저자: Christos Levcopoulos, Drago Krznaric
+출처: Information Processing Letters 57(3), 1996, pp. 129-135
+DOI: 10.1016/0020-0190(95)00200-6
+OpenAlex Work ID: W2004807868
+원출처 URL: https://doi.org/10.1016/0020-0190(95)00200-6
+검색 도구 / 질의 / 조회 시각: OpenAlex API DOI 조회 2026-12-07T09:12:43Z, Crossref API DOI 조회(같은 날)
+확인 수준: 메타데이터(제목·저자·권호·쪽)만 확인. 초록 없음.
+
+점집합 범위: 미확인.
+비교 대상: 제목 기준 최소가중치 삼각분할 휴리스틱들. 어떤 휴리스틱(greedy, Delaunay 등)을 다루는지 미확인.
+경계 포함 여부: 미확인.
+
+확인된 주장: 제목 수준에서, MWT 휴리스틱의 근사 비율에 대해 상한과 맞는(tight) 하한을 제시하는 논문이라는 것만 확인된다. 대상 휴리스틱, 입력 범위, 하한의 형태는 확인하지 않았다.
+이 실습에 적용할 수 없는 부분: 하한의 형태와 상수, 볼록 위치 적용 여부.
+카드 이용 근거: 외부 검색으로 더 찾아야 할 후속 문헌. 가설을 세울 때 "어떤 휴리스틱의 어떤 하한인지"를 원문으로 확인해야 하는 예.
+미확인 항목: 초록, 본문, 대상 휴리스틱, 입력 범위.
+대조할 자료: lit-levcopoulos-lingas1987, lit-lingas1986, lit-kirkpatrick1980.
+
+English companion: paper card for Levcopoulos and Krznaric 1996, tight lower bounds for minimum weight triangulation heuristics
+Card ID: lit-levcopoulos-krznaric1996
+This companion repeats the same card in English for the indexer. It is an original summary and contains no text of the paper.
+
+Title: Tight lower bounds for minimum weight triangulation heuristics. Authors: Christos Levcopoulos and Drago Krznaric. Venue: Information Processing Letters, volume 57, issue 3, 1996, pages 129-135. DOI 10.1016/0020-0190(95)00200-6, OpenAlex work W2004807868. Retrieved by DOI lookup from the OpenAlex API on 2026-12-07T09:12:43Z and from Crossref on the same day.
+
+Verification level: metadata only; no abstract was returned.
+
+Scope: not verified. Compared objects, from the title: heuristics for the minimum weight triangulation; which heuristics (greedy, Delaunay or others) is not verified. Boundary weight: not verified.
+
+Verified claim, at title level only: the paper gives lower bounds on the approximation ratio of minimum weight triangulation heuristics that match known upper bounds. The heuristics, the input class and the form of the bounds were not verified.
+Not applicable here: the form and constants of the bounds and whether they apply to convex position.
+Use of this card: an example of follow-up literature that an external search should locate and read before a hypothesis relies on it.
+Open items: abstract, full text, heuristics covered, input class.
+Cross-check with: lit-levcopoulos-lingas1987, lit-lingas1986 and lit-kirkpatrick1980.

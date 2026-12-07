@@ -1,0 +1,38 @@
+POSTECH 논문 카드: Klincsek 1980, 다각형 영역의 최소 삼각분할
+자료 ID: lit-klincsek1980
+작성 범위: 이 저장소의 고급과정 계산기하 실습. 본문을 복제하지 않은 원본 요약이다.
+
+제목: Minimal Triangulations of Polygonal Domains
+저자: G. T. Klincsek
+출처: Annals of Discrete Mathematics (Combinatorics 79), 1980, pp. 121-123
+DOI: 10.1016/S0167-5060(08)70044-X
+OpenAlex Work ID: W1547668367
+원출처 URL: https://doi.org/10.1016/S0167-5060(08)70044-X
+검색 도구 / 질의 / 조회 시각: OpenAlex API DOI 조회 2026-12-07T09:12:43Z, Crossref API DOI 조회(같은 날)
+확인 수준: 메타데이터(제목·저자·쪽)만 확인. 초록 없음.
+
+점집합 범위: 제목 기준 다각형 영역.
+비교 대상: 최소(가중치) 삼각분할.
+경계 포함 여부: 미확인. 경계 변은 모든 삼각분할에 공통이므로 최소화 대상 자체는 바뀌지 않지만, 비율 W(DT)/W(MWT)는 경계 포함 여부에 따라 달라진다. 이 실습은 경계를 포함한다(교재 geo-mwt-basics-v1).
+
+확인된 주장: 제목 수준에서, 다각형 영역의 최소 삼각분할을 다룬 짧은 논문이라는 것만 확인된다. 교재 geo-mwt-basics-v1은 이 논문을 단순다각형 MWT의 O(n^3) 동적계획법의 근거로 소개한다. 이 카드에서는 알고리즘과 복잡도를 원문으로 확인하지 않았다. 이 저장소의 mwt()는 구간 동적계획법 구조를 쓰며, 그 정확성은 코드와 독립 재계산으로 확인한다.
+이 실습에 적용할 수 없는 부분: 원문 확인 전 복잡도·정리 번호 인용.
+카드 이용 근거: 볼록다각형 MWT가 다항시간으로 정확히 계산된다는 실습 전제의 문헌 맥락. lit-mulzer-rote2008(일반 점집합 NP-hard)과 범위를 구분한다.
+미확인 항목: 초록, 본문, 알고리즘, 복잡도.
+대조할 자료: lit-mulzer-rote2008, 교재 geo-mwt-basics-v1.
+
+English companion: paper card for Klincsek 1980, minimal triangulations of polygonal domains
+Card ID: lit-klincsek1980
+This companion repeats the same card in English for the indexer. It is an original summary and contains no text of the paper.
+
+Title: Minimal Triangulations of Polygonal Domains. Author: G. T. Klincsek. Venue: Annals of Discrete Mathematics (Combinatorics 79), 1980, pages 121-123. DOI 10.1016/S0167-5060(08)70044-X, OpenAlex work W1547668367. Retrieved by DOI lookup from the OpenAlex API on 2026-12-07T09:12:43Z and from Crossref on the same day.
+
+Verification level: metadata only; no abstract was returned.
+
+Scope, from the title: polygonal domains. Compared object: the minimal (minimum weight) triangulation. Boundary weight: not verified. Boundary edges are shared by every triangulation, so they do not change which triangulation is minimal, but they do change the ratio of the Delaunay weight to the minimum weight. This workshop includes the boundary (teaching note geo-mwt-basics-v1).
+
+Verified claim, at title level only: a short paper on minimal triangulations of polygonal domains. The teaching note geo-mwt-basics-v1 cites it for the cubic-time dynamic programming algorithm for the minimum weight triangulation of a simple polygon; this card did not verify the algorithm or its running time from the original. This repository's mwt() uses an interval dynamic program whose correctness is checked by code review and independent recomputation.
+Not applicable here: citing the complexity or a theorem number before reading the original.
+Use of this card: literature context for the workshop assumption that the minimum weight triangulation of a convex polygon is computed exactly in polynomial time. Keep it separate from lit-mulzer-rote2008, which concerns general point sets.
+Open items: abstract, full text, algorithm and running time.
+Cross-check with: lit-mulzer-rote2008 and the teaching note geo-mwt-basics-v1.

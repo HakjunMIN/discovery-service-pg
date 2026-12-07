@@ -23,15 +23,36 @@ from postech_lab.contracts import WorkshopConfig
 from postech_lab.mcp import McpError, McpSession
 
 ROOT = Path(__file__).resolve().parents[2]
-AGENTS = ("librarian", "runner", "critic")
-KB_DESCRIPTION = (
-    "POSTECH advanced geometry corpus: MWT definitions, Delaunay vs MWT, greedy triangulation "
-    "and the counterexample search protocol. Original bilingual teaching notes, no paper text."
-)
-KB_INSTRUCTION = (
-    "Cite the document ID of every passage. Separate literature results, workshop measurements "
-    "and conjectures. Report missing evidence; do not invent citations or constants."
-)
+AGENTS = ("librarian", "runner", "critic", "scout", "planner")
+# Knowledge base name -> storage asset under the same storage container as corpus_asset_id.
+KNOWLEDGE_BASES: dict[str, dict[str, str]] = {
+    "geometry-notes": {
+        "asset": "geometry-corpus",
+        "description": (
+            "POSTECH advanced geometry corpus: MWT definitions, Delaunay vs MWT, greedy "
+            "triangulation and the counterexample search protocol. Original bilingual teaching "
+            "notes, no paper text."
+        ),
+        "instruction": (
+            "Cite the document ID of every passage. Separate literature results, workshop "
+            "measurements and conjectures. Report missing evidence; do not invent citations or "
+            "constants."
+        ),
+    },
+    "geometry-literature": {
+        "asset": "geometry-literature",
+        "description": (
+            "POSTECH advanced geometry paper cards: bilingual cards written for this workshop "
+            "about triangulation papers, with DOI, OpenAlex ID, retrieval date and verification "
+            "level. No abstracts or full text."
+        ),
+        "instruction": (
+            "Cite the card ID and DOI. Always state the verification level (metadata, abstract or "
+            "full text) and whether a claim is secondary. Never upgrade a title or abstract to a "
+            "theorem, constant or construction."
+        ),
+    },
+}
 
 
 def body(result: dict[str, Any]) -> Any:
@@ -75,22 +96,27 @@ class Provisioner:
             "resourceGroupName": self.config.resource_group,
         }
 
+    knowledge_base = ""
+
     @property
     def kb(self) -> dict[str, str]:
         return {
             **self.scope,
             "bookshelfName": self.config.bookshelf_name,
-            "knowledgeBaseName": self.config.knowledge_base_name,
+            "knowledgeBaseName": self.knowledge_base or self.config.knowledge_base_name,
         }
 
     def kb_create(self) -> None:
+        name = self.kb["knowledgeBaseName"]
+        meta = KNOWLEDGE_BASES[name]
+        container = self.config.corpus_asset_id.rsplit("/", 1)[0]
         self.call(
             "CreateOrUpdateKnowledgeBase",
             {
                 **self.kb,
-                "description": KB_DESCRIPTION,
-                "copilotInstruction": KB_INSTRUCTION,
-                "storageAssetId": self.config.corpus_asset_id,
+                "description": meta["description"],
+                "copilotInstruction": meta["instruction"],
+                "storageAssetId": f"{container}/{meta['asset']}",
                 "userAssignedIdentityId": self.config.bookshelf_identity_id,
             },
             write=True,
@@ -149,6 +175,9 @@ class Provisioner:
             }
             if spec["tools"]:
                 arguments["toolIds"] = ",".join(f"{tool_root}/{tool}" for tool in spec["tools"])
+            if "foundryTools" in spec:
+                # Hosted Foundry tools such as [{"type": "web_search"}]; [] removes them.
+                arguments["foundryTools"] = json.dumps(spec["foundryTools"])
             if spec["knowledgeBases"]:
                 arguments["knowledgeBaseIds"] = ",".join(
                     # GA 2026-06-01 rejects a /versions/{v} suffix on agent KB references.
@@ -259,19 +288,23 @@ class Provisioner:
         tool = self.call(
             "GetDiscoveryTool", {**self.scope, "toolName": self.config.tool_id.rsplit("/", 1)[-1]}
         )
-        try:
-            kb: Any = self.call("GetKnowledgeBase", self.kb)
-        except McpError as error:
-            kb = f"missing or error: {error}"
         report: dict[str, Any] = {
             "tool": (tool.get("properties") or {}).get("provisioningState")
             if isinstance(tool, dict)
             else tool,
-            "kb": {k: kb.get(k) for k in ("provisioningState", "status")}
-            if isinstance(kb, dict)
-            else kb,
+            "kb": {},
             "agents": {},
         }
+        for name in KNOWLEDGE_BASES:
+            try:
+                kb: Any = self.call("GetKnowledgeBase", {**self.kb, "knowledgeBaseName": name})
+                report["kb"][name] = (
+                    {k: kb.get(k) for k in ("provisioningState", "status")}
+                    if isinstance(kb, dict)
+                    else kb
+                )
+            except McpError as error:
+                report["kb"][name] = f"missing or error: {error}"
         for role in AGENTS:
             name = json.loads((ROOT / "agents" / "geometry" / f"{role}.json").read_text("utf-8"))[
                 "agentName"
@@ -291,6 +324,9 @@ def main() -> int:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--evidence", type=Path, default=Path(".local/geometry-provision"))
     parser.add_argument("--index-project", default="pmd4626r-a")
+    parser.add_argument(
+        "--kb", choices=tuple(KNOWLEDGE_BASES), help="kb-*: knowledge base (default from config)"
+    )
     parser.add_argument("--only", choices=AGENTS, action="append", help="agents: subset")
     parser.add_argument("--investigation", default="geo-rehearsal-20261204")
     parser.add_argument("--conversation", help="conversation name (ask) or display name")
@@ -315,6 +351,7 @@ def main() -> int:
     config = load_config(args.config)
     with McpSession(config) as session:
         provisioner = Provisioner(config, session, args.evidence)
+        provisioner.knowledge_base = args.kb or ""
         if args.action == "kb-create":
             provisioner.kb_create()
         elif args.action == "kb-index":

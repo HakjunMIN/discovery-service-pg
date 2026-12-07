@@ -1,0 +1,38 @@
+POSTECH 논문 카드: Manacher–Zobrist 1979, greedy와 Delaunay는 최적 삼각분할을 근사하지 못한다
+자료 ID: lit-manacher-zobrist1979
+작성 범위: 이 저장소의 고급과정 계산기하 실습. 본문을 복제하지 않은 원본 요약이다.
+
+제목: Neither the greedy nor the Delaunay triangulation of a planar point set approximates the optimal triangulation
+저자: Glenn K. Manacher, A. L. Zobrist
+출처: Information Processing Letters 9(1), 1979, pp. 31-34
+DOI: 10.1016/0020-0190(79)90104-2
+OpenAlex Work ID: W1964316024
+원출처 URL: https://doi.org/10.1016/0020-0190(79)90104-2
+검색 도구 / 질의 / 조회 시각: OpenAlex API DOI 조회 2026-12-07T09:12:43Z, Crossref API DOI 조회(같은 날)
+확인 수준: 메타데이터(제목·저자·권호·쪽)만 확인. 초록 없음.
+
+점집합 범위: 제목은 평면 점집합(planar point set)이라고만 한다. 볼록 위치인지는 미확인.
+비교 대상: greedy 삼각분할, Delaunay 삼각분할, 최적(최소가중치) 삼각분할.
+경계 포함 여부: 미확인.
+
+확인된 주장: 제목 수준에서, 평면 점집합에 대해 greedy와 Delaunay 삼각분할이 모두 최적 삼각분할을 (어떤 의미에서) 근사하지 못한다는 주장을 내세운다. "근사"의 정의, 구성, 비율은 확인하지 않았다. lit-lingas1986의 초록은 이 저자들이 greedy가 준선형 배 이내라는 추측을 제기했다고 언급한다.
+이 실습에 적용할 수 없는 부분: 볼록다각형에서의 결론, 상수, 반례 좌표.
+카드 이용 근거: 일반 평면 점집합 결과와 볼록 위치 결과를 구분하는 연습. greedy에 대한 두 서술(근사 실패 vs 준선형 추측)의 범위 차이를 원문으로 확인할 항목.
+미확인 항목: 초록, 본문, 볼록 여부, 근사의 정의.
+대조할 자료: lit-lingas1986, lit-kirkpatrick1980, lit-levcopoulos-lingas1987.
+
+English companion: paper card for Manacher and Zobrist 1979, greedy and Delaunay triangulations versus the optimal triangulation
+Card ID: lit-manacher-zobrist1979
+This companion repeats the same card in English for the indexer. It is an original summary and contains no text of the paper.
+
+Title: Neither the greedy nor the Delaunay triangulation of a planar point set approximates the optimal triangulation. Authors: Glenn K. Manacher and A. L. Zobrist. Venue: Information Processing Letters, volume 9, issue 1, 1979, pages 31-34. DOI 10.1016/0020-0190(79)90104-2, OpenAlex work W1964316024. Retrieved by DOI lookup from the OpenAlex API on 2026-12-07T09:12:43Z and from Crossref on the same day.
+
+Verification level: metadata only; no abstract was returned.
+
+Scope: the title says planar point set; convex position is not verified. Compared objects: the greedy triangulation, the Delaunay triangulation and the optimal (minimum weight) triangulation. Boundary weight: not verified.
+
+Verified claim, at title level only: for planar point sets, neither the greedy triangulation nor the Delaunay triangulation approximates the optimal triangulation in the authors' sense. The definition of approximation, the construction and the ratios were not verified. The abstract summarized in lit-lingas1986 says these authors conjectured that the greedy triangulation is within a sublinear factor of the optimum.
+Not applicable here: conclusions for convex polygons, constants and counterexample coordinates.
+Use of this card: practice separating results for general planar point sets from results for convex position, and checking in the originals how the two statements about the greedy triangulation fit together.
+Open items: abstract, full text, convexity, definition of approximation.
+Cross-check with: lit-lingas1986, lit-kirkpatrick1980 and lit-levcopoulos-lingas1987.

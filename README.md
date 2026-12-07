@@ -17,7 +17,8 @@ Azure Discovery에서 실행합니다. 로컬에 Discovery 대체 서비스를 �
 
 브라우저만으로 하는 입문 실습: [waterdemo — 기존 LammpsWaterAgent로 물 216분자 계산](labs/waterdemo/README.md)(설치 불필요, 약 20분).
 
-별도 **고급과정**: [계산기하 연구를 Discovery에서](labs/advanced-geometry/README.md)(Librarian 추측 정리 → Runner의 Supercomputer 반례 탐색 → Copilot 독립 재검증 → Critic 증명 검토), 약 2시간 30분.
+별도 **고급과정**: [계산기하 연구를 Discovery에서](labs/advanced-geometry/README.md)(Scout 외부 논문 검색 → Librarian·Planner 추측과 가설 → 사전등록 → Runner의 Supercomputer 반례·대조 실험 → 독립 재검증 → Critic 증명 검토와 판정), 약 3시간 30분. 모든 작업은 Discovery Studio의 **Projects → More actions → Open in workbench**로 연 Workbench 안에서 Discovery 에이전트·Bookshelf·도구, GitHub Copilot Chat과 스킬, Workbench 터미널을 함께 써서 진행하며, CLI/MCP로 실험을 제출하지 않습니다.
+고급과정에서는 Workbench 터미널에서 이 저장소의 실습 스킬과 공개 저장소 고정 커밋의 전문 스킬(`scientific-critical-thinking`, `sympy`, `azure-microsoft-discovery`)을 Copilot Chat에 설치해 씁니다. 설치 방법은 [0단계 안내](labs/advanced-geometry/00-setup.md#0-2-터미널에-실습-저장소와-스킬-준비)를 참고하세요. 스킬은 Copilot 지침이며 Discovery 에이전트 배포나 Azure 권한을 대신하지 않습니다.
 
 학생은 진행자가 제공한 팀 설정, 실제 공통 restart와 `initial-state.json`,
 실제 업로드 URI와 hash를 포함한 `engine-inputs.json`을 사용합니다.

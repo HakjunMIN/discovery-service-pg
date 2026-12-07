@@ -287,10 +287,87 @@ v2 corpus를 만들었다. 한국어 설명·질문과 교육적 한계는 유�
 - 한계: Copilot Chat 프롬프트 응답과 학생 계정 권한, CGAL 선택 과제는 검증하지 않았다.
 - 이 절은 v1(강사 CLI 경로) 기록이다. 현재 실습은 아래 Discovery 경로를 쓴다.
 
-### 고급과정 계산기하(Discovery, 2026-12-04)
+### 고급과정 계산기하(Discovery)
 
-[고급과정 실습](../../labs/advanced-geometry/README.md)은 waterdemo와 같은 구조로 동작한다.
-Copilot → `postechDiscovery` MCP → 프로젝트 `waterdemo`의 에이전트 3개 → 도구 `geometry-search-cpu`(Supercomputer `cpuv5`) 순서다.
+[고급과정 실습](../../labs/advanced-geometry/README.md)은 **외부 문헌 → 가설 → 실험 → 독립 검증 → 판정**을 한 Workbench 세션에서 진행한다.
+학생은 **Discovery Studio → Projects → `waterdemo` → More actions → Open in workbench**로 연다. 이 경로라야 Workbench의 GitHub Copilot Chat이 연결된다.
+Discovery 에이전트 요청은 모두 가운데 Session에서 보낸다. 학생이 Discovery 실행에 CLI나 Copilot의 Discovery MCP를 쓰지 않는다(Copilot Chat Configure Tools에서 끈다).
+
+**리소스(프로젝트 `waterdemo`)**
+
+| 종류 | 이름 | 연결 | 정의 |
+|---|---|---|---|
+| 에이전트 | `GeometryScoutAgent` | 모델 web_search(외부 문헌) | `agents/geometry/scout.json` |
+| 에이전트 | `GeometryLibrarianAgent` | KB `geometry-notes` | `agents/geometry/librarian.json` |
+| 에이전트 | `GeometryPlannerAgent` | KB `geometry-notes` + `geometry-literature` | `agents/geometry/planner.json` |
+| 에이전트 | `GeometryRunnerAgent` | 도구 `geometry-search-cpu`(노드풀 `cpuv5`) | `agents/geometry/runner.json` |
+| 에이전트 | `GeometryCriticAgent` | KB `geometry-notes` + 세션 공유 파일 | `agents/geometry/critic.json` |
+| Bookshelf KB | `geometry-notes` | asset `pmd4626r-common/geometry-corpus`, 3/3 | `scenarios/geometry-mwt/knowledge/` |
+| Bookshelf KB | `geometry-literature` | asset `pmd4626r-common/geometry-literature`, 7/7 | `scenarios/geometry-mwt/literature/` |
+| 저장소 스킬 | `postech-geometry-discovery`, `geometry-paper-card`, `geometry-preregistration` | 학생이 `geo-lab/.github/skills/`에서 `/workspace/.github/skills/`로 복사 | `.github/skills/` |
+| 서드파티 스킬 | `sympy`, `scientific-critical-thinking`(K-Dense-AI, MIT), `azure-microsoft-discovery`(MicrosoftDocs) | 학생이 고정 커밋에서 설치. 저장소에 커밋하지 않는다 | [0-2](../../labs/advanced-geometry/00-setup.md#0-2-터미널에-실습-저장소와-스킬-준비) |
+
+`waterdemo`는 DAS 프로젝트가 아니라 Discovery 프로젝트 스킬 목록이 `400: Skills cannot be listed in a non-DAS project.`로 실패한다.
+그래서 스킬은 Workbench의 GitHub Copilot Chat이 읽는 `.github/skills/`로 제공한다.
+
+**진행자 준비(수업 전날, 진행자 계정)**
+
+```bash
+S="uv run --no-sync python scripts/instructor/geometry_discovery.py --config .local/geometry-instructor.toml"
+az aks start -g mrg-dscmp-sc-discovery-swc-1t9u4q -n aks-dscmp-1t9u4q   # 도구 실행과 KB 색인 모두 AKS Running 필요
+az storage blob upload-batch --auth-mode login --account-name stdiscovery462649swc \
+  -d pmd4626r-common --destination-path geometry-literature -s scenarios/geometry-mwt/literature/inputs --overwrite
+$S --kb geometry-literature kb-create && $S --kb geometry-literature kb-index   # 7/7·100% 확인 전 수업 금지
+$S agents                         # 다섯 에이전트 Upsert → Succeeded
+$S status                         # KB 2개, 에이전트 5개 상태
+uv run --no-sync python -c "import json; from postech_lab.geometry import validate_spec, spec_digest; s=json.load(open('scenarios/geometry-mwt/research/controlled.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])"
+```
+
+- storage asset `geometry-literature`는 Blob 경로 `pmd4626r-common/geometry-literature`를 가리키는 ARM 리소스로 먼저 만든다(2026-12-07 생성).
+- 에이전트 정의를 바꾸면 `$S agents --only <role>`로 해당 에이전트만 다시 배포한다. 학생 Workbench에서는 **F1 → Developer: Reload Window** 후 목록에 반영된다.
+- 학생이 저장소와 스킬을 받으려면 변경을 `main`에 push해야 한다.
+- 마지막 점검: `spec ok 7b65f545`, AKS `powerState=Running`, cpuv5 노드 1대 Ready. 첫 Runner 요청은 노드 기동으로 10분 가까이 걸릴 수 있다.
+- 수업 후 `az aks stop -g mrg-dscmp-sc-discovery-swc-1t9u4q -n aks-dscmp-1t9u4q`. 진행자 관리자 계정도 이 AKS에 kubectl 권한이 없다(Forbidden). 권한을 넓히지 않는다.
+
+**controlled 기대값(진행자만 보관, 학생에게 미리 주지 않음)**
+
+controlled.json(spec `7b65f545`, seed 20261207)의 family·n별 최대 W(DT)/W(MWT). 로컬 재생은 Mac 2.6초, Workbench 터미널 7.7초.
+
+| family | n=20 | n=40 | n=60 | n=80 | 최대 비율 witness의 `dt_is_fan` |
+|---|---|---|---|---|---|
+| pushed | 1.403419 | 2.002519 | 2.567810 | 3.113401 | True |
+| near_circle | 1.143001 | 1.107268 | 1.134149 | 1.095301 | False |
+| uniform | 1.838887 | 1.974947 | 2.560871 | 3.106031 | False(bbox 세로/가로 0.84~0.98) |
+
+- max W(GT)/W(MWT)는 1.0064~1.0206. 판정 C0·C1 refuted, C2 no_counterexample_found.
+- **핵심 관찰:** uniform witness는 부채꼴이 아닌데도 n=60·80에서 C1을 깬다. "부채꼴 DT만 2배를 넘는다"는 기제 가설은 이 자료로 기각된다. 학생이 사전등록 카드의 기각 조건으로 직접 판정해야 한다.
+- extreme 기준: n=80, 3.1134014853027026, 부채꼴 꼭짓점 76. 3-2 임계 n 예시 명세(seed 7)는 spec `a93f6849`, n=40에서 처음 2.002519.
+
+**Workbench 검증 기록(2026-12-07, 관리자 계정, 세션 "볼록다각형(convex polygon)에서 Delaunay…")**
+
+| 단계 | 응답 ID | 결과와 관찰 |
+|---|---|---|
+| Scout | `resp_03fe2e465ba69c22006b1682991fb08190858326da72aac990` | 약 1분 30초, web_search 4회, Sources 6. 1987 Algorithmica(10.1007/BF01840358) 저자를 Levcopoulos·Krznaric로 잘못 표기(실제 Levcopoulos·Lingas). 1996 IPL DOI를 "찾지 못함"(실제 10.1016/0020-0190(95)00200-6). 2025 IEEE Access(10.1109/ACCESS.2025.3626029)를 새로 찾음 |
+| Planner | `resp_03fe2e465ba69c22006b16851e753481909e8477c4cb03c0de` | 약 4분 30초, KB 두 개 검색, Sources 9. 자료 ID를 `geo-1`처럼 축약. lit-lingas1986 요약에서 근거 없는 "GT/MWT 유계" 가설 도출. 제안 명세는 `validate_spec`을 통과했지만 uniform box=1000이 n=60·80에서 `RuntimeError: could not sample a strictly convex polygon` |
+| Runner controlled #1 | `resp_03fe2e465ba69c22006b1687e2d7ec8190b997fd7e3e176113` | Runner v3. 도구 실행 10:12:18~10:15:40Z, 종료 코드 1. 에이전트가 SPEC JSON을 큰따옴표 문자열로 감싸 wrapper가 Python `SyntaxError`로 시작 전에 실패. 응답 헤더는 Completed. 재시도하지 않음 |
+| Runner controlled #2 | `resp_03fe2e465ba69c22006b168ad4819c819095703503ec50f6ed` | Runner v4, `run_controlled_r2.py`. 전송 10:21:43Z, 최종 답변 10:31:00Z(9분 20초, 15 steps). 도구 실행 10:23:58~10:24:29Z, 탐색 elapsed 4.567 s(python 3.14.7). spec `7b65f545`, completed true, self_check_issues 없음, C0·C1 refuted, C2 no_counterexample_found, 최대 3.113401484728904(n=80). 12칸 모두 위 기대값과 소수 6자리 일치. 계산 뒤 UpdateResourceDetails → ShareResource → PreviewResource ×2 → WriteResource에 약 6분 |
+| Copilot Chat 스킬 | (Copilot Chat, Discovery 응답 아님) | Workbench 터미널에서 0-2 스킬 6개 설치 성공(10:38:40Z). `/geo` 입력 시 실습 스킬이 목록에 표시. `/scientific-critical-thinking`으로 4-4 감사 1회: 1분 20초, 단계는 Read skill scientific-critical-thinking → Read skill postech-geometry-discovery(자동) → Read memory, 승인 요청·Discovery 도구 호출 없음, 응답 하단 `GPT-6.1 Sol • 10.5 credits`. 일부러 넣은 기제 단정과 "C2 참"을 정확히 지적 |
+
+- 수정: Runner 지시문과 2-4 요청에 SPEC을 `r'''…'''`로 넣으라는 규칙을 추가하고 `agents --only runner`로 재배포(v4). 종료 상태가 확인된 실패라 파일 이름 `run_controlled_r2.py`로 한 번만 다시 보냈다.
+- Runner 요청은 Workbench 확인 대화상자 없이 바로 실행된다. 보내기 버튼이 승인이다.
+- 응답 헤더 `assistant Completed`는 도구 실패와 무관하게 표시된다. 본문의 종료 코드와 Agent Logs Raw Log로 판단한다.
+- 같은 대화에서 같은 스크립트 이름을 다시 쓰면 도구가 계산 제출 전에 거부한다(비용 없음). 재전송 시 `_r2`를 붙인다.
+- 출력은 `discoveryoutputs/waterdemo/<investigation-slug>/<conversation-id>/toolOutputs/<id>/`에 저장된다. 최종 답변 아래 Generated files 카드(controlled 8개)에서 미리보기, Show in project data, Download all을 쓴다.
+- Workbench 컨테이너는 시작 때 `/workspace/.github/`에 `copilot-instructions.md`(과학 요청은 Discovery MCP 사용을 강제), `agents/science-orchestrator.agent.md`, 스킬 `ask-discovery`·`ask-discovery-engine`을 넣는다. Copilot Chat Configure Tools에는 `discovery-agents`가 보였다(검증 시점에는 체크 해제, 도구 미로드). 학생 안내는 "켜져 있으면 끈다"로 했고, `postech-geometry-discovery` 스킬에 Copilot Chat에서 Discovery 도구·기본 스킬을 쓰지 않는다는 규칙을 넣었다. Copilot은 이 스킬을 자동으로 읽었다.
+- Copilot Chat 스킬은 `/workspace/.github/skills/`에서만 읽힌다. 0-2의 `cp`는 새 스킬이 `main`에 push된 뒤에만 성공한다.
+- 이전 세션 `geo-adv1207w`의 extreme 요청(`resp_269278240070407989fe970b27b43a75`)은 `An unexpected error occurred`(correlation `22acc303-167b-4ccb-b147-859757df2e24`)로 끝났다. 원인은 진행자가 02:47Z에 AKS를 stop한 것이었다.
+
+### 고급과정 계산기하 Discovery API 리허설(2026-12-04, 과거 기록)
+
+아래는 강사·Copilot CLI/MCP를 사용한 과거 리허설의 증거다. 현재 학생 절차가 아니며, 학생이 이 경로로 Discovery 실험을 제출하지 않는다.
+
+[고급과정 실습](../../labs/advanced-geometry/README.md)은 프로젝트 `waterdemo`의 세 에이전트와
+도구 `geometry-search-cpu`(Supercomputer `cpuv5`)를 사용한다.
 
 **리소스**
 

@@ -1,0 +1,38 @@
+POSTECH 논문 카드: Levcopoulos–Lingas 1987, 볼록다각형에서 greedy 삼각분할의 근사 거동
+자료 ID: lit-levcopoulos-lingas1987
+작성 범위: 이 저장소의 고급과정 계산기하 실습. 본문을 복제하지 않은 원본 요약이다.
+
+제목: On approximation behavior of the greedy triangulation for convex polygons
+저자: Christos Levcopoulos, Andrzej Lingas
+출처: Algorithmica 2(1-4), 1987, pp. 175-193
+DOI: 10.1007/BF01840358
+OpenAlex Work ID: W1977014689
+원출처 URL: https://doi.org/10.1007/BF01840358
+검색 도구 / 질의 / 조회 시각: OpenAlex API DOI 조회 2026-12-07T09:12:43Z, Crossref API DOI 조회(같은 날)
+확인 수준: 메타데이터(제목·저자·권호·쪽)만 확인. OpenAlex·Crossref에 초록이 없고, 출판사 페이지 자동 조회는 브라우저 확인 화면으로 막혔다.
+
+점집합 범위: 제목 기준 볼록다각형.
+비교 대상: greedy 삼각분할과 최소가중치 삼각분할(제목의 approximation behavior 기준).
+경계 포함 여부: 미확인.
+
+확인된 주장: 제목 수준에서, 볼록다각형에 대한 greedy 삼각분할의 근사 거동을 다룬 저널 논문이라는 것만 확인된다. 교재 geo-greedy-protocol-v1은 이 논문을 "볼록다각형에서 greedy는 MWT의 상수배 이내"의 근거로 소개하지만, 이 카드에서는 상수배라는 형태와 상수 값을 원문으로 확인하지 않았다. 같은 저자 중 한 명의 학회 논문 lit-lingas1986 초록은 준선형(n^ε) 배를 주장한다. 두 논문의 관계(개선인지, 같은 결과인지)는 미확인이다.
+이 실습에 적용할 수 없는 부분: 상수 값, 상수 2와의 비교, 증명 세부.
+카드 이용 근거: 추측 C2(W(GT) ≤ 2·W(MWT))와 가설 H3의 문헌 맥락. 탐색에서 반례가 없어도 C2의 증명이 아니며, 문헌 상수와 실습 상수 2를 구분한다.
+미확인 항목: 초록, 본문, 상수배 여부와 상수 값, 경계 포함 여부.
+대조할 자료: lit-lingas1986, lit-levcopoulos-krznaric1996, 교재 geo-greedy-protocol-v1.
+
+English companion: paper card for Levcopoulos and Lingas 1987, greedy triangulation of convex polygons
+Card ID: lit-levcopoulos-lingas1987
+This companion repeats the same card in English for the indexer. It is an original summary and contains no text of the paper.
+
+Title: On approximation behavior of the greedy triangulation for convex polygons. Authors: Christos Levcopoulos and Andrzej Lingas. Venue: Algorithmica, volume 2, 1987, pages 175-193. DOI 10.1007/BF01840358, OpenAlex work W1977014689. Retrieved by DOI lookup from the OpenAlex API on 2026-12-07T09:12:43Z and from Crossref on the same day.
+
+Verification level: metadata only. OpenAlex and Crossref returned no abstract, and automated access to the publisher page was blocked by a browser challenge.
+
+Scope, from the title: convex polygons. Compared objects: the greedy triangulation and the minimum weight triangulation. Boundary weight: not verified.
+
+Verified claim, at title level only: a journal paper on the approximation behavior of the greedy triangulation for convex polygons. The teaching note geo-greedy-protocol-v1 cites it for the statement that the greedy triangulation of a convex polygon is within a constant factor of the minimum weight triangulation, but this card did not verify the constant-factor form or the constant from the original. The conference abstract in lit-lingas1986, by one of the same authors, claims a sublinear factor n to the power epsilon. How the two papers relate is not verified.
+Not applicable here: the value of any constant, comparison with the workshop threshold 2, and proof details.
+Use of this card: literature context for conjecture C2 (greedy weight at most twice the minimum weight) and hypothesis H3. Finding no counterexample in a search is not a proof of C2, and the literature constant is not the workshop threshold 2.
+Open items: abstract, full text, constant-factor form and value, boundary weight.
+Cross-check with: lit-lingas1986, lit-levcopoulos-krznaric1996 and the teaching note geo-greedy-protocol-v1.

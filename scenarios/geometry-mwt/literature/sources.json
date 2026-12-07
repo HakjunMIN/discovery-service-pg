@@ -1,0 +1,129 @@
+{
+  "format_version": 1,
+  "scope": "Original bilingual paper cards for the advanced computational-geometry lab. Each card records bibliographic metadata, the verification level and an own-words summary; no abstract or full text is reproduced and no workshop measurement is included.",
+  "retrieval": {
+    "openalex": "https://api.openalex.org/works/doi:<DOI>, 2026-12-07T09:12:43Z",
+    "crossref": "https://api.crossref.org/works/<DOI>, 2026-12-07 (no abstracts returned)"
+  },
+  "sources": [
+    {
+      "document_id": "lit-klincsek1980",
+      "file": "inputs/klincsek1980.txt",
+      "sha256": "3320a3fa9ebb390239029ddf3f899b719c86f43541811429548fac55602d7458",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "doi": "10.1016/S0167-5060(08)70044-X",
+      "openalex_id": "W1547668367",
+      "verification_level": "metadata",
+      "rights_basis": "Original summary authored for this repository; bibliographic metadata only, no third-party abstract or full text reproduced.",
+      "reference_urls": [
+        "https://doi.org/10.1016/S0167-5060(08)70044-X",
+        "https://openalex.org/W1547668367"
+      ]
+    },
+    {
+      "document_id": "lit-manacher-zobrist1979",
+      "file": "inputs/manacher-zobrist1979.txt",
+      "sha256": "30178d809120051d22cd0a1f6255311a5ab1847adfa7efdc9b0c625bd8aefc14",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "doi": "10.1016/0020-0190(79)90104-2",
+      "openalex_id": "W1964316024",
+      "verification_level": "metadata",
+      "rights_basis": "Original summary authored for this repository; bibliographic metadata only, no third-party abstract or full text reproduced.",
+      "reference_urls": [
+        "https://doi.org/10.1016/0020-0190(79)90104-2",
+        "https://openalex.org/W1964316024"
+      ]
+    },
+    {
+      "document_id": "lit-kirkpatrick1980",
+      "file": "inputs/kirkpatrick1980.txt",
+      "sha256": "4ef6426669f12365c2345bf329aec1a0baa04e02be659e15f2368f7d61baaff8",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "doi": "10.1016/0020-0190(80)90062-9",
+      "openalex_id": "W2075616065",
+      "verification_level": "metadata",
+      "rights_basis": "Original summary authored for this repository; bibliographic metadata only, no third-party abstract or full text reproduced.",
+      "reference_urls": [
+        "https://doi.org/10.1016/0020-0190(80)90062-9",
+        "https://openalex.org/W2075616065"
+      ]
+    },
+    {
+      "document_id": "lit-lingas1986",
+      "file": "inputs/lingas1986.txt",
+      "sha256": "7f14e53609ea06fcf123ed868703cf59090e60d820dd0ddd578f5a9b6a82c16d",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "doi": "10.1145/10515.10523",
+      "openalex_id": "W2013030397",
+      "verification_level": "abstract",
+      "rights_basis": "Original summary authored for this repository; bibliographic metadata only, no third-party abstract or full text reproduced.",
+      "reference_urls": [
+        "https://doi.org/10.1145/10515.10523",
+        "https://openalex.org/W2013030397"
+      ]
+    },
+    {
+      "document_id": "lit-levcopoulos-lingas1987",
+      "file": "inputs/levcopoulos-lingas1987.txt",
+      "sha256": "5be37f36a87ca719e08d5629099c027257403399975dc975a16ecf76ee1dd799",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "doi": "10.1007/BF01840358",
+      "openalex_id": "W1977014689",
+      "verification_level": "metadata",
+      "rights_basis": "Original summary authored for this repository; bibliographic metadata only, no third-party abstract or full text reproduced.",
+      "reference_urls": [
+        "https://doi.org/10.1007/BF01840358",
+        "https://openalex.org/W1977014689"
+      ]
+    },
+    {
+      "document_id": "lit-levcopoulos-krznaric1996",
+      "file": "inputs/levcopoulos-krznaric1996.txt",
+      "sha256": "3af9696738d2f2cb719c6c4b86cc8da65df3055f1e29777209c18f34209a9572",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "doi": "10.1016/0020-0190(95)00200-6",
+      "openalex_id": "W2004807868",
+      "verification_level": "metadata",
+      "rights_basis": "Original summary authored for this repository; bibliographic metadata only, no third-party abstract or full text reproduced.",
+      "reference_urls": [
+        "https://doi.org/10.1016/0020-0190(95)00200-6",
+        "https://openalex.org/W2004807868"
+      ]
+    },
+    {
+      "document_id": "lit-mulzer-rote2008",
+      "file": "inputs/mulzer-rote2008.txt",
+      "sha256": "7cb8b8146a3178bc7cca184aace2cfe00f4069744728e2addb97675feed0262c",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "doi": "10.1145/1346330.1346336",
+      "openalex_id": "W2116909526",
+      "verification_level": "abstract",
+      "rights_basis": "Original summary authored for this repository; bibliographic metadata only, no third-party abstract or full text reproduced.",
+      "reference_urls": [
+        "https://doi.org/10.1145/1346330.1346336",
+        "https://openalex.org/W2116909526"
+      ]
+    }
+  ]
+}

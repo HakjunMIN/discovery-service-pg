@@ -1,0 +1,38 @@
+POSTECH 논문 카드: Mulzer–Rote 2008, 최소가중치 삼각분할은 NP-hard
+자료 ID: lit-mulzer-rote2008
+작성 범위: 이 저장소의 고급과정 계산기하 실습. 초록·본문을 복제하지 않은 원본 요약이다.
+
+제목: Minimum-weight triangulation is NP-hard
+저자: Wolfgang Mulzer, Günter Rote
+출처: Journal of the ACM 55(2), 2008, Article 11
+DOI: 10.1145/1346330.1346336
+OpenAlex Work ID: W2116909526
+원출처 URL: https://doi.org/10.1145/1346330.1346336
+검색 도구 / 질의 / 조회 시각: OpenAlex API DOI 조회, 2026-12-07T09:12:43Z
+확인 수준: 초록(OpenAlex 원응답의 abstract). 본문 미확인.
+
+점집합 범위: 일반 평면 점집합.
+비교 대상: 최소가중치 삼각분할 문제의 계산 복잡도.
+경계 포함 여부: 해당 없음(결정 문제의 복잡도).
+
+확인된 주장(초록 기준, 자기 말로 요약): 평면 점집합에 대해 변 길이 합을 최소화하는 삼각분할을 찾는 문제의 결정 버전이 NP-hard임을 PLANAR 1-IN-3-SAT 환원으로 보인다. 가젯이 의도대로 동작함은 컴퓨터 보조(다각형 면 위 동적계획법, β-skeleton 휴리스틱으로 MWT 변을 인증)로 확인했다고 밝힌다.
+이 실습에 적용할 수 없는 부분: 볼록 위치의 MWT는 다항시간에 정확히 계산된다(lit-klincsek1980, 교재 geo-mwt-basics-v1). 이 논문의 난해성을 볼록다각형 실험의 한계로 옮기지 않는다.
+카드 이용 근거: 이 실습이 볼록다각형으로 범위를 좁힌 이유. 컴퓨터 보조 증명에서 계산 결과를 어떻게 인증하는지 비교하는 읽을거리.
+미확인 항목: 본문, 가젯 세부.
+대조할 자료: lit-klincsek1980, 교재 geo-mwt-basics-v1.
+
+English companion: paper card for Mulzer and Rote 2008, minimum weight triangulation is NP-hard
+Card ID: lit-mulzer-rote2008
+This companion repeats the same card in English for the indexer. It is an original summary, not a copy of the abstract or the paper.
+
+Title: Minimum-weight triangulation is NP-hard. Authors: Wolfgang Mulzer and Günter Rote. Venue: Journal of the ACM, volume 55, issue 2, 2008, Article 11. DOI 10.1145/1346330.1346336, OpenAlex work W2116909526. Retrieved through the OpenAlex API by DOI lookup on 2026-12-07T09:12:43Z.
+
+Verification level: abstract only. The full paper was not read.
+
+Scope: general planar point sets. Compared object: the computational complexity of the minimum weight triangulation problem. Boundary weight: not applicable.
+
+Verified claims, paraphrased from the abstract: the decision version of finding a triangulation of a planar point set with minimum total edge length is NP-hard, shown by a reduction from PLANAR 1-IN-3-SAT. The gadgets were checked with computer assistance, using dynamic programming on polygonal faces and the beta-skeleton heuristic to certify edges of the minimum weight triangulation.
+Not applicable here: the minimum weight triangulation of points in convex position is computed exactly in polynomial time (lit-klincsek1980, teaching note geo-mwt-basics-v1); this hardness result is not a limitation of the convex polygon experiments.
+Use of this card: why the workshop restricts itself to convex polygons, and an example of how a computer-assisted proof certifies computed results.
+Open items: full text and gadget details.
+Cross-check with: lit-klincsek1980 and the teaching note geo-mwt-basics-v1.
