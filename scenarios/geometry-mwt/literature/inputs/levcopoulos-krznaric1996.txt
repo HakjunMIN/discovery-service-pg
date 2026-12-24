@@ -1,4 +1,4 @@
-POSTECH 논문 카드: Levcopoulos–Krznaric 1996, MWT 휴리스틱의 하한
+논문 카드: Levcopoulos–Krznaric 1996, MWT 휴리스틱의 하한
 자료 ID: lit-levcopoulos-krznaric1996
 작성 범위: 이 저장소의 고급과정 계산기하 실습. 본문을 복제하지 않은 원본 요약이다.
 

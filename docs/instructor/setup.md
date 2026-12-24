@@ -1,4 +1,128 @@
-# 진행자 사전 준비
+---
+title: 진행자 사전 준비
+description: Discovery 실습의 고객별 환경과 검증한 도구를 준비하고 배포 범위를 확인하는 방법
+---
+
+## 고급실습 2 전용 환경
+
+[섬유 발수 가공제 실습](../../labs/advanced-textile/README.md)은 아래 팀별 MD 리허설과 다른 환경을 사용한다.
+조직별 전용 그룹에 Workspace, Supercomputer, CPU 풀, 프로젝트와 모델 배포가 모두
+`Succeeded`인지 먼저 확인한다. 실패하면 배포 작업의 내부 오류와 correlation ID를 보존한다.
+관리형 그룹에 역할이나 예외 태그를 임의로 추가하지 않는다.
+
+GitHub Copilot을 사용하는 실습은 **Workspace 생성 요청**의 `tags`에
+`discovery.workbench.enableGhcpAiFeatures`를 문자열 `True`로 넣는다.
+확장 마켓플레이스도 사용할 때는 `discovery.workbench.enableExtensions`를 `True`로 설정한다.
+두 태그는 프로젝트나 관리형 앱이 아닌 Workspace에 적용한다.
+
+Workbench 접속 방식은 생성 전에 별도로 정한다. 사설 접속은 `NetworkIsolation=true`와
+해당 VNet으로 연결되는 사설 경로가 필요하다. 인증된 공용 접속을 승인받은 데모만
+**처음부터** `NetworkIsolation=false`로 생성한다. 기존 태그 값만 바꿔도 생성 당시의 네트워크는
+바뀌지 않는다. [공식 Copilot 안내](https://learn.microsoft.com/azure/microsoft-discovery/how-to-copilot)에 따라
+배포 후 Workspace 태그를 대조하고, Edge에서 프로젝트의 **Open in workbench**를 선택해
+본인 GitHub 계정으로 로그인한다. 태그나 세션 `Ready`만으로 실제 Chat 응답을 대신하지 않는다.
+
+1. [ACR 배포 정의](../../infra/textile-registry.bicep)는 [Bookshelf·색인 풀](../../infra/textile.bicep)과
+   별도 승인 대상으로 관리한다. 기존 계산 풀 서브넷에
+   `Microsoft.ContainerRegistry` [서비스 엔드포인트](https://learn.microsoft.com/azure/container-registry/container-registry-vnet)가 필요하다.
+   기존 서비스 엔드포인트와 NAT를 유지하고 계산 서브넷 하나만 변경 대상으로 미리 검토한다.
+   이 기능은 미리 보기다. ACR용 Private Endpoint와 병용하지 않는다.
+2. Premium ACR의 공용 접근은 기본 거부다. `publisherIpv4`에는 승인한 기본 출구의 공인 IPv4를
+   접두사 없이 전달한다. 예를 들어 회사 주소를 유지하면서 모바일과 자택 출구를 각각 승인받았다면
+   `secondaryPublisherIpv4`에는 모바일, `tertiaryPublisherIpv4`에는 자택 공인 IPv4를 지정한다.
+   생략한 선택 항목과 중복 주소는 규칙을 추가하지 않는다. 재배포할 때는 유지할 주소를 모두
+   전달한다. 출구가 바뀌면 해당 주소만 재승인받아 교체한다. 통신사 대역은 허용하지 않는다.
+   미리보기와 배포 후 ARM에서 승인한 `/32` 목록, 계산 서브넷 하나, 기본 거부, 우회·익명 pull·
+   관리자 계정 비활성화를 확인한다. 같은 NAT 뒤에서는 IP만으로 사용자를 구분할 수 없다.
+   게시자는 각 출구에서 인증 후 등록한 이미지 digest를 읽고, 노드는 별도로 `AcrPull`을 확인한다.
+   ACR 규칙은 브라우저의 Blob 접근이나 Discovery 프로젝트 권한을 바꾸지 않는다.
+3. 프로젝트 Blob은 비공개로 유지한다. Workbench Copilot이 OpenAlex에서 받은 CC BY PDF를
+   Project data에 올리면 해당 폴더만 가리키는 Storage Asset으로 지식베이스를 만든다. 전체 프로젝트를 색인하지 않는다.
+   OpenAlex 연결이 막힌 환경에서는 [출처 목록](../../scenarios/textile-dwr/knowledge/sources.json)의
+   SHA-256과 일치하는 카드만 전용 corpus 경로에 저장하고 다시 읽어 검증한 뒤 대체 corpus로 쓴다.
+   Bookshelf 데이터 평면은 Workspace 역할을 상속하지 않는다. 지식베이스를 만들 계정에 해당 Bookshelf 범위의
+   Microsoft Discovery Platform Contributor가 있는지 미리 확인한다.
+4. [에이전트 목록](../../scenarios/textile-dwr/agents.json)에 지정된 공식 커밋에서 필요한 다섯 디렉터리만
+   준비한다. `bodoe`, `stat-agent`, `lammps-cpu` 도구 이미지는 각 `tools/<이름>/Dockerfile`로
+   전용 ACR에 빌드하고 원격 digest로 등록한다. 도구별 설정의 `tool_id`와 `image_uri`에 같은 이름을 사용한다.
+   예를 들어 LAMMPS 도구의 ARM ID는 `/tools/lammps-cpu`로 끝나며 이미지는
+   `<registry>.azurecr.io/lammps-cpu@sha256:<검증한 값>`이다. 공식 `tool.yaml`의 정의 이름
+   `lammpsCpu`는 그대로 두고 ARM 리소스 이름만 `lammps-cpu`로 정한다.
+
+### 도구 등록 미리보기
+
+도구별 설정에 `allow_writes = false`를 유지한다. 아래 명령은 Azure에 접속하지 않고
+도구 하나의 등록 입력만 출력한다. `--execute`를 함께 사용할 수 없다.
+
+```bash
+uv run --no-sync python -m discovery_lab.textile --catalog .local/textile-preview/catalog \
+  --agent lammps --config .local/textile-preview/lammps-cpu.preview.toml --render-tool
+```
+
+`bo-doe`와 `stat-agent`도 각자의 설정으로 출력한다. [도구 전용 Bicep](../../infra/textile-tools.bicep)의
+`tools`에 세 JSON 객체를 배열로 전달하고 `homeRegion`에는 Discovery 제어 영역을 지정한다.
+기존 그룹에서는 증분 모드로 `changes[].changeType`을 확인한다. 도구 3개 생성 이외에
+예상하지 못한 변경이나 삭제가 있으면 중단한다. 같은 입력으로 전체 인프라를 다시 배포하지 않는다.
+
+DOE 설계와 통계 검토의 실행 제한은 각각 20분이다. `lammps-cpu`는 공식 code environment를
+그대로 사용하므로 에이전트가 `lammps_utils` 스크립트를 작성해 실행한다. 본 실행 전에 조건 하나로
+짧은 스모크 테스트를 먼저 실행하게 하고, 조건 묶음 하나의 제한을 30분으로 정했다.
+렌더링 단계에서 세 도구 모두 `max_resources`를 `min_resources`와 같게 맞춰 노드 하나의 CPU 2개로 제한한다.
+이는 실측 시간이나 비용 상한이 아니다. 원격 실행 후 Tool Run과 로그에서 시간을 확인한다.
+Workbench의 GitHub Copilot이 `CreateDiscoveryTool`로 같은 정의를 등록할 수도 있다.
+이때도 이미지·타임아웃·자원 값을 위 렌더링 결과와 대조한 뒤 승인한다.
+
+### 프로젝트 연결 미리보기
+
+아래는 저장소 루트에서 실행하는 미리보기다. 실제 환경 설정과 기록은 `.local/`에만 둔다.
+
+```bash
+uv run --no-sync python -m discovery_lab knowledge prepare --config .local/textile.toml
+uv run --no-sync python -m discovery_lab.textile --config .local/textile.toml \
+  --catalog .local/textile-preview/catalog --agent lammps
+```
+
+프로젝트와 실제 연결 대상을 확인하고 승인받은 명령에만 `--execute`를 붙인다.
+`knowledge prepare`는 KB 등록만 수행한다. 인덱싱, 검색, 외부 OAuth 동의, 계산은 포함하지 않는다.
+등록 성공과 실제 Workbench에서의 도구 호출·이미지 pull·지식 그래프 검증은 각각 별도다.
+
+HTTP 202는 접수다. 같은 설정과 원본 카탈로그, 등록 저널을 보존한다. 응답이 늦거나 유실되면
+재등록하지 말고 아래처럼 `--status`로 기존 작업과 최종 등록 정의를 조회한다.
+저널이 없거나 상태가 불확실하면 먼저 해당 프로젝트에서 operation ID와 에이전트를 대조한다.
+
+```bash
+uv run --no-sync python -m discovery_lab.textile --catalog .local/textile-preview/catalog \
+  --agent lammps --config .local/textile-preview/lammps-cpu.preview.toml --status
+```
+
+### 진행자 실증과 참가자 확인
+
+관리형 Workbench의 `Ready`와 브라우저 연결 성공을 구분한다. `Open in workbench`에서 연결 주소
+검증 오류가 나면 주소를 직접 조작하지 않는다. 진행자는 별도 승인 후 Studio의 Projects에서 프로젝트
+이름을 눌러 기본 웹 화면의 Shared Session을 확인할 수 있다. 기존 대화를 이어서 사용한다.
+Studio의 Entra 계정, 웹 화면의 실제 작성자, GitHub Copilot 계정을 각각 확인한다. 작성자 표시명만으로
+게스트 실행을 입증할 수 없다. 상태 조회 403을 이유로 모든 프로젝트에 상속되는 역할을 일괄 부여하지 않는다.
+
+도구 실행 전 계획과 청구 조건을 대조한다. 메시지를 보내자마자 실행될 수 있다. `Ask permission`이
+뜨면 실제 도구·노드풀·인수·마운트가 승인 범위와 같을 때만 해당 호출의 `Proceed`를 누른다.
+`GetUserInput`의 `Confirmed`는 질문에 대한 답변이다. 에이전트가 승인을 요청했다고 답해도
+실제 계산 도구와 코드가 표시되지 않으면 실행으로 기록하거나 요청을 반복하지 않는다.
+`Confirmed`, Tool Run의 `Succeeded`, 응답의 `completed`, `ShareResource` 성공, Storage Asset의
+경로 일치, 참가자의 실제 파일 열기, 독립 검산을 따로 기록한다. 도구가 ID를 답변에 제공하지 않으면
+Agent Logs와 `ListToolRuns`에서 같은 프로젝트의 시각·도구·출력 경로를 대조한다.
+
+기본 웹 화면에 Chat이 보이더라도 GitHub Copilot 답변을 받기 전에는 연동 성공이 아니다.
+별도 VS Code 확장을 쓸 때는 승인받은 공개 정보만 전달한다. Project data에서
+`Unable to access storage`가 뜨면 [Blob 경로와 읽기 권한](access.md#storage-네트워크-선행-조건)을
+확인한다. 진행자의 원격 로그 검산은 참가자의 브라우저 열기를 대신하지 않는다.
+
+## 팀별 MD 실습 기록
+
+팀별 MD의 초기 상태를 준비할 때는 검증한 이미지 digest를 `--image-digest`로 전달한다.
+인수가 없으면 `DISCOVERY_IMAGE_DIGEST`를 사용하고, 미설정 시에만 기존
+`POSTECH_IMAGE_DIGEST`를 읽는다. 새 입력은 전체 에너지 기준, 단위와 restart 해시를
+`DISCOVERY_` 표식으로 기록한다. 기존 `POSTECH_` 로그도 검증할 수 있지만 한 로그에
+두 형식이 섞이면 거부한다. 이전 기록을 수정하지 않는다.
 
 현재 상태는 **코드·로컬 계산·실행 이미지 게시 완료, 실습 인프라 배포·리허설 미완료**다.
 학생의 Copilot을 인터페이스로 사용하고 실제 검색·계산·에이전트는 기존 Discovery에 연결한다.
@@ -92,6 +216,12 @@ docker run --rm --platform linux/amd64 --network none \
 3. Bookshelf 전용 subnet, UAMI의 같은 지역·Blob 권한, provider별 quota와 네트워크 정책을 확인한다.
 4. `config/instructor.example.toml`을 바탕으로 실제 설정과 근거를 작성한다. 모르는 비용이나 quota를 0/통과로 넣지 않는다.
 5. 전체 변경·가격·가정을 검토하고 정확한 plan hash를 승인한 뒤에만 적용한다.
+
+새 환경의 예시 접두어는 `discovery-md`다. 진행자가 정한 `prefix`(3~14자)를 사용하고
+학생에게는 예시 이름이 아닌 실제 배포의 프로젝트·도구·저장소 식별자를 전달한다.
+기존 환경의 이름과 설정, manifest·journal은 바꾸지 않는다. 새 정의의 표시 이름·태그가
+기존 배포와 달라 승인 해시나 요청이 일치하지 않으면 중단한다. 진행자가 원래 배포 버전과
+기록을 대조하기 전에는 새 journal을 만들거나 작업을 재제출하지 않는다.
 
 `az quota`가 Microsoft.Quota 미등록 오류를 내면 등록이나 quota 증가를 자동 수행하지 않는다.
 Compute 자체 usage/SKU API 등 지원되는 읽기 경로로 확인하고 출처를 구분한다.

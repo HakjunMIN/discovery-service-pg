@@ -1,9 +1,9 @@
 ---
-name: postech-geometry-discovery
-description: Use when a POSTECH participant works on the advanced computational-geometry lab (MWT, Delaunay, greedy triangulation, C0-C2 conjectures) with the Geometry Scout, Librarian, Planner, Runner or Critic Discovery agents, or uses Workbench Copilot Chat and terminal for that lab.
+name: discovery-geometry
+description: 고급 계산기하 실습(MWT, Delaunay, greedy 삼각분할, C0~C2 추측)에서 Geometry Scout·Librarian·Planner·Runner·Critic 에이전트, Workbench Copilot Chat과 터미널을 사용할 때 참조한다.
 ---
 
-# POSTECH 고급과정 계산기하 참조
+# Discovery 고급과정 계산기하 참조
 
 [고급과정 실습](../../../labs/advanced-geometry/README.md)의 0~4단계 안내를 먼저 읽는다. 다른 실습(02-plan, 04-engine, waterdemo)의 절차를 섞지 않는다.
 실습은 **Discovery Studio → Projects → `waterdemo` → More actions → Open in workbench**로 연 Workbench 안에서만 한다.
@@ -38,7 +38,7 @@ description: Use when a POSTECH participant works on the advanced computational-
 Workbench 터미널 명령(비용 없음, `geo-lab` 폴더에서):
 
 ```bash
-uv run --no-sync python -c "import json; from postech_lab.geometry import validate_spec, spec_digest; s=json.load(open('scenarios/geometry-mwt/research/controlled.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])"
-mkdir -p .local/ctl && cp scenarios/geometry-mwt/research/controlled.json .local/ctl/search.json && uv run --no-sync python -m postech_lab.geometry --input .local/ctl --output .local/ctl/out
-uv run --no-sync python -m postech_lab geometry verify --spec scenarios/geometry-mwt/research/controlled.json --results .local/ctl/out
+uv run --no-sync python -c "import json; from discovery_lab.geometry import validate_spec, spec_digest; s=json.load(open('scenarios/geometry-mwt/research/controlled.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])"
+mkdir -p .local/ctl && cp scenarios/geometry-mwt/research/controlled.json .local/ctl/search.json && uv run --no-sync python -m discovery_lab.geometry --input .local/ctl --output .local/ctl/out
+uv run --no-sync python -m discovery_lab geometry verify --spec scenarios/geometry-mwt/research/controlled.json --results .local/ctl/out
 ```

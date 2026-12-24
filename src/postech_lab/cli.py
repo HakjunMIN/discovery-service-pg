@@ -22,7 +22,7 @@ from .mcp import McpError
 
 
 def _arguments(argv: Sequence[str] | None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="POSTECH Copilot + Azure Discovery 실습")
+    parser = argparse.ArgumentParser(description="GitHub Copilot + Azure Discovery 실습")
     commands = parser.add_subparsers(dest="command", required=True)
 
     def common(command: argparse.ArgumentParser, *, writes: bool = False) -> None:
@@ -50,6 +50,9 @@ def _arguments(argv: Sequence[str] | None) -> argparse.Namespace:
         if name == "analyze":
             command.add_argument("--output", type=Path)
     kb = commands.add_parser("knowledge").add_subparsers(dest="action", required=True)
+    prepare = kb.add_parser("prepare", help="전용 KB 등록만 수행, 인덱싱·검색 제외")
+    common(prepare, writes=True)
+    prepare.add_argument("--journal", type=Path)
     query = kb.add_parser("query")
     common(query, writes=True)
     query.add_argument("--question", required=True)
@@ -263,7 +266,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "setup":
             path = configure_copilot(Path.cwd(), args.config)
             _emit(
-                "Copilot 연결 설정 생성. Azure 변경 없음. MCP 서버 신뢰·도구 승인을 확인하세요.",
+                "Copilot 연결 설정 확인. Azure 변경 없음. MCP 서버 신뢰·도구 승인을 확인하세요.",
                 {"path": str(path)},
                 json_output=args.json,
             )
@@ -326,6 +329,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             return 0
         if args.command == "knowledge":
+            if args.action == "prepare":
+                data = {
+                    **context,
+                    "bookshelf": config.bookshelf_name,
+                    "knowledge_base": config.knowledge_base_name,
+                    "corpus_asset": config.corpus_asset_id,
+                    "identity": config.bookshelf_identity_id,
+                }
+                if args.execute:
+                    knowledge.prepare_knowledge(config, journal=args.journal)
+                _emit(
+                    "KB 등록 확인. 인덱싱·검색은 실행하지 않음."
+                    if args.execute
+                    else "실행하지 않음: KB 등록만 미리보기. 인덱싱·검색 제외.",
+                    data,
+                    json_output=args.json,
+                )
+                return 0
             journal = args.journal or Path(".local") / "searches" / f"{uuid4()}.json"
             data = {**context, "question": args.question, "journal": str(journal)}
             if not args.execute:

@@ -186,9 +186,13 @@ def prepare_initial_state(
     image_digest: str | None = None,
 ) -> InitialState:
     deadline = _deadline(timeout_seconds)
-    digest = image_digest or os.environ.get("POSTECH_IMAGE_DIGEST", "")
+    digest = image_digest
+    if digest is None:
+        digest = os.environ.get(
+            "DISCOVERY_IMAGE_DIGEST", os.environ.get("POSTECH_IMAGE_DIGEST", "")
+        )
     if not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
-        raise ValueError("verified POSTECH_IMAGE_DIGEST is required")
+        raise ValueError("verified --image-digest or DISCOVERY_IMAGE_DIGEST is required")
     if output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(f"Refusing to overwrite an initial state: {output_dir}")
     output_dir.mkdir(parents=True, exist_ok=True)

@@ -94,7 +94,7 @@ def test_execution_budget_is_shared_between_conditions(
     ],
 )
 def test_prepare_initial_state_records_actual_hash_and_version(
-    tmp_path: Path, driver: ModuleType, help_text: str, expected_version: str
+    tmp_path: Path, driver: ModuleType, help_text: str, expected_version: str, monkeypatch
 ) -> None:
     executable = stub_executable(
         tmp_path,
@@ -107,16 +107,18 @@ else:
     Path('initial.restart').write_bytes(b'offline-state')
 """,
     )
+    monkeypatch.setenv("DISCOVERY_IMAGE_DIGEST", "sha256:" + "a" * 64)
+    monkeypatch.setenv("POSTECH_IMAGE_DIGEST", "sha256:" + "b" * 64)
     state = driver.prepare_initial_state(
         tmp_path / "output",
         20261210,
         300,
         executable=executable,
-        image_digest="sha256:" + "a" * 64,
     )
     import hashlib
 
     assert state.sha256 == hashlib.sha256(b"offline-state").hexdigest()
+    assert state.image_digest == "sha256:" + "a" * 64
     assert state.lammps_version == expected_version
     assert state.atoms == 256
 

@@ -127,7 +127,7 @@ def serve(config: WorkshopConfig, reader: TextIO, writer: TextIO, remote: McpSes
                 result: JsonObject = {
                     "protocolVersion": PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "postech-discovery-connection", "version": "0.1.0"},
+                    "serverInfo": {"name": "discoveryLab", "version": "0.1.0"},
                     "instructions": (
                         "실제 Azure Discovery 서비스 연결입니다. 지정된 팀 프로젝트를 사용합니다. "
                         "변경·과금 요청 전 사용자 승인과 실행 후 서비스 상태 확인이 필요합니다."
@@ -184,6 +184,10 @@ def serve(config: WorkshopConfig, reader: TextIO, writer: TextIO, remote: McpSes
 
 
 def main() -> int:
+    if isinstance(sys.stdin, io.TextIOWrapper):
+        sys.stdin.reconfigure(encoding="utf-8")
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Personal Entra connection to Discovery MCP")
     parser.add_argument("--config", type=Path, required=True)
     arguments = parser.parse_args()
@@ -198,8 +202,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    if isinstance(sys.stdin, io.TextIOWrapper):
-        sys.stdin.reconfigure(encoding="utf-8")
-    if isinstance(sys.stdout, io.TextIOWrapper):
-        sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())

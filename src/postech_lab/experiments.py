@@ -157,9 +157,9 @@ def build_inputs(spec: ExperimentSpec, destination: Path) -> list[RunExpectation
                 "thermo 1",
                 "thermo_style custom step time atoms temp pe ke etotal",
                 "thermo_modify norm no format float %.16g",
-                'print "POSTECH_ENERGY_BASIS total"',
-                'print "POSTECH_UNITS lj"',
-                f'print "POSTECH_INITIAL_STATE_SHA256 {spec.initial_state.sha256}"',
+                'print "DISCOVERY_ENERGY_BASIS total"',
+                'print "DISCOVERY_UNITS lj"',
+                f'print "DISCOVERY_INITIAL_STATE_SHA256 {spec.initial_state.sha256}"',
                 f"run {steps}",
                 "",
             ]

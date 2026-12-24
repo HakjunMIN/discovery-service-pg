@@ -104,7 +104,7 @@ class McpSession:
             {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {},
-                "clientInfo": {"name": "postech-discovery-lab", "version": "0.1.0"},
+                "clientInfo": {"name": "discovery-lab", "version": "0.1.0"},
             },
         )
         if result.get("protocolVersion") != PROTOCOL_VERSION:

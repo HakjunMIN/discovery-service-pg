@@ -1,14 +1,18 @@
-# POSTECH 연구 실습
+# Azure Discovery 연구 실습
 
 학생은 Azure 초보자다. 한국어로 설명하고 저장소 루트의 `README.md`와 해당 `labs/` 안내를 먼저 읽는다.
-기본 인터페이스는 학생의 Copilot과 `uv run --no-sync python -m postech_lab`이다.
+기본 인터페이스는 학생의 Copilot과 `uv run --no-sync python -m discovery_lab`이다.
 로컬 설치는 README의 `uv venv`·`uv pip` 절차를 사용하고 Python 직접 실행이나 가상환경 활성화를 안내하지 않는다.
 개인 GitHub 인증과
 개인 Entra 인증을 구분하며 토큰·키를 요청하거나 저장하지 않는다.
 
-참조 진입점은 `postech-connect`, `postech-md-experiment`, `postech-review-results`, `postech-engine`이다.
-고급과정 계산기하(MWT·Delaunay, `Geometry*Agent`)는 `postech-geometry-discovery`와 `labs/advanced-geometry/`만 따른다.
-실제 Discovery 동작은 기존 CLI와 `postechDiscovery` MCP를 사용하고 대체 mock 서비스를 만들지 않는다.
+참조 진입점은 `discovery-connect`, `discovery-md-experiment`, `discovery-review-results`, `discovery-engine`이다.
+고급과정 계산기하(MWT·Delaunay, `Geometry*Agent`)는 `discovery-geometry`와 `labs/advanced-geometry/`만 따른다.
+고급실습 2는 `labs/advanced-textile/README.md`를 따른다. 고객명을 사용하지 않는다.
+Workbench의 Discovery 세션과 GitHub Copilot Chat을 구분하고 계산은 Supercomputer에만 제출한다.
+문헌 실측과 가상 표면 결과를 섞거나 세탁 내구성·PFAS 불검출로 해석하지 않는다.
+실제 Discovery 동작은 실습 CLI와 `discoveryLab` MCP를 사용하고 대체 mock 서비스를 만들지 않는다.
+기존 `postech_lab` 명령과 `postechDiscovery` 서버도 지원한다. 기존 서버를 임의로 교체하거나 중복 등록하지 않는다.
 공식 evidence-comparison-dashboard와 build-research-paper는 원본을 유지한다.
 공식 스킬의 로컬 Python 예시도 `uv run --no-sync python ...`으로 실행하되 원본문서는 수정하지 않는다.
 `vendor/discovery/`는 고정된 공식 출처이며 통째로 배포하거나 수정하지 않는다.

@@ -65,6 +65,8 @@ def test_nve_input_has_explicit_total_energy_output(spec: ExperimentSpec, tmp_pa
     assert "thermo_modify norm no format float %.16g" in commands
     assert "fix production all nve" in commands
     assert "reset_timestep 0 time 0.0" in commands
+    assert not any("POSTECH" in line for line in commands)
+    assert f'print "DISCOVERY_INITIAL_STATE_SHA256 {spec.initial_state.sha256}"' in commands
     assert not any(" nvt" in line or "langevin" in line or "heat" in line for line in commands)
 
 

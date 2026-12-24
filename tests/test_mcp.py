@@ -49,6 +49,7 @@ def test_mcp_preserves_session_and_parses_sse(tmp_path: Path) -> None:
     ) as session:
         result = session.call_tool("GetProject", loaded.scope_arguments())
     assert mcp.tool_json(result) == {"name": "postech-md-team1"}
+    assert requests[0]["params"]["clientInfo"]["name"] == "discovery-lab"
     assert [r["method"] for r in requests] == [
         "initialize",
         "notifications/initialized",

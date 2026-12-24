@@ -216,6 +216,20 @@ def test_corpus_asset_excludes_executable_input_bundles(inputs):
     assert corpus[0].body["properties"]["path"] == "postech-md-common/corpus"
 
 
+def test_custom_workshop_does_not_inherit_institutional_tags(inputs):
+    inventory, config = inputs
+    config.write_text(config.read_text().replace("postech-md", "summer-md"))
+    plan = provisioning_api().plan_deployment(inventory, config)
+    created = {
+        change.resource_id: change.body for change in plan.changes if change.action == "create"
+    }
+    project = created[WORKSPACE + "/projects/summer-md-team1"]
+    container = created[STORAGE + "/blobServices/default/containers/summer-md-team1"]
+    assert project["tags"]["discovery-workshop"] == "summer-md"
+    assert container["properties"]["metadata"]["discovery_workshop"] == "summer-md"
+    assert "postech" not in json.dumps(created).lower()
+
+
 def test_cleanup_contains_only_manifest_owned_ids(inputs, tmp_path):
     provisioning = provisioning_api()
     inventory, config = inputs

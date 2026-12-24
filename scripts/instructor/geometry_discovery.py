@@ -29,7 +29,7 @@ KNOWLEDGE_BASES: dict[str, dict[str, str]] = {
     "geometry-notes": {
         "asset": "geometry-corpus",
         "description": (
-            "POSTECH advanced geometry corpus: MWT definitions, Delaunay vs MWT, greedy "
+            "Advanced geometry corpus: MWT definitions, Delaunay vs MWT, greedy "
             "triangulation and the counterexample search protocol. Original bilingual teaching "
             "notes, no paper text."
         ),
@@ -42,7 +42,7 @@ KNOWLEDGE_BASES: dict[str, dict[str, str]] = {
     "geometry-literature": {
         "asset": "geometry-literature",
         "description": (
-            "POSTECH advanced geometry paper cards: bilingual cards written for this workshop "
+            "Advanced geometry paper cards: bilingual cards written for this workshop "
             "about triangulation papers, with DOI, OpenAlex ID, retrieval date and verification "
             "level. No abstracts or full text."
         ),

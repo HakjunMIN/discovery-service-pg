@@ -53,7 +53,7 @@ def test_setup_uses_uv_without_network(tmp_path: Path, monkeypatch: pytest.Monke
     monkeypatch.setenv("UV", str(tmp_path / "uv"))
     assert cli.main(["setup", "--config", str(config_path)]) == 0
     content = json.loads((tmp_path / ".mcp.json").read_text(encoding="utf-8"))
-    assert content["mcpServers"]["postechDiscovery"]["type"] == "stdio"
+    assert content["mcpServers"]["discoveryLab"]["type"] == "stdio"
 
 
 def test_config_failure_is_actionable_nonzero(

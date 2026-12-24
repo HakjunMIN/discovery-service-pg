@@ -1,7 +1,7 @@
 ---
 name: geometry-preregistration
 description: >-
-  Use this skill whenever a POSTECH advanced-geometry team freezes hypotheses before running the controlled
+  Use this skill whenever an advanced-geometry team freezes hypotheses before running the controlled
   Delaunay/MWT experiment (research/controlled.json), turns a GeometryPlannerAgent answer into a preregistration card,
   or later checks results against that frozen card. 요청 예시: 가설 사전등록, 대조 실험 동결, 사전등록 판정.
   Do not search literature, call Discovery agents, or submit compute.
@@ -18,7 +18,7 @@ controlled 실행 결과가 이미 대화나 파일에 있으면 `동결 불가:
    문헌 주장, extreme에서 본 관측, 학생의 기제 추측을 서로 다른 행으로 나눈다.
 2. **명세 고정.** 터미널에서 사람이 승인한 아래 명령 하나만 실행해 `spec ok`와 digest 앞 8자리를 받는다. 명세를 고치지 않는다.
    ```bash
-   cd geo-lab && uv run --no-sync python -c "import json; from postech_lab.geometry import validate_spec, spec_digest; s=json.load(open('scenarios/geometry-mwt/research/controlled.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])"
+   cd geo-lab && uv run --no-sync python -c "import json; from discovery_lab.geometry import validate_spec, spec_digest; s=json.load(open('scenarios/geometry-mwt/research/controlled.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])"
    ```
    family 사이에 `seed`·`sizes`·`trials`·`claims`가 같은지, 무엇이 처리군이고 무엇이 대조군인지 적는다.
 3. **판정 규칙을 결과보다 먼저 쓴다.** 가설마다 관측량(family·n별 최대 `dt_ratio`·`greedy_ratio`, witness의 `dt_is_fan`), 비교 규칙(임계값 `2 + 1e-9`, 증가 여부의 정의), 기각 조건,

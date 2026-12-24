@@ -16,7 +16,7 @@ Workbench의 Microsoft Discovery 확장에 로그인하니 `Open project waterde
 수업 30분 전 Supercomputer AKS를 시작하고(아래 ③ 차단 요인 3), 지시문이 v2인지 `waterdemo_agent.py status`로 확인한다.
 `stc-discovery-swc`라는 Discovery 등록 이름만으로 실제 Blob 컨테이너나 쓰기 경로를 추정하지 않는다.
 복구 후 Copilot 대화 실행을 승인한다면 참가자 권한과 대화 소유권을 확인한 뒤, 진행자가 별도의
-`allow_writes=true` 설정을 배포하고 참가자는 `postechDiscovery` 서버를 재시작한다. 이 설정은
+`allow_writes=true` 설정을 배포하고 참가자는 `discoveryLab`(기존 환경은 `postechDiscovery`) 서버를 재시작한다. 이 설정은
 대화 전용 권한이 아니므로 전체 자동 승인을 켜지 않는다. ①에서 `CreateResponse` 한 건에만 명시적으로
 승인하고 `GetResponse`로 읽는다. 파일 쓰기와 계산은 각각 ②·③의 승인을 따로 받는다.
 진행자가 자기 계정으로 확인한 결과를 참가자 통과로 기록하지 않는다. 세 단계의 증거는
@@ -304,7 +304,7 @@ Discovery 에이전트 요청은 모두 가운데 Session에서 보낸다. 학�
 | 에이전트 | `GeometryCriticAgent` | KB `geometry-notes` + 세션 공유 파일 | `agents/geometry/critic.json` |
 | Bookshelf KB | `geometry-notes` | asset `pmd4626r-common/geometry-corpus`, 3/3 | `scenarios/geometry-mwt/knowledge/` |
 | Bookshelf KB | `geometry-literature` | asset `pmd4626r-common/geometry-literature`, 7/7 | `scenarios/geometry-mwt/literature/` |
-| 저장소 스킬 | `postech-geometry-discovery`, `geometry-paper-card`, `geometry-preregistration` | 학생이 `geo-lab/.github/skills/`에서 `/workspace/.github/skills/`로 복사 | `.github/skills/` |
+| 저장소 스킬 | `discovery-geometry`, `geometry-paper-card`, `geometry-preregistration` | 학생이 `geo-lab/.github/skills/`에서 `/workspace/.github/skills/`로 복사 | `.github/skills/` |
 | 서드파티 스킬 | `sympy`, `scientific-critical-thinking`(K-Dense-AI, MIT), `azure-microsoft-discovery`(MicrosoftDocs) | 학생이 고정 커밋에서 설치. 저장소에 커밋하지 않는다 | [0-2](../../labs/advanced-geometry/00-setup.md#0-2-터미널에-실습-저장소와-스킬-준비) |
 
 `waterdemo`는 DAS 프로젝트가 아니라 Discovery 프로젝트 스킬 목록이 `400: Skills cannot be listed in a non-DAS project.`로 실패한다.
@@ -320,7 +320,7 @@ az storage blob upload-batch --auth-mode login --account-name stdiscovery462649s
 $S --kb geometry-literature kb-create && $S --kb geometry-literature kb-index   # 7/7·100% 확인 전 수업 금지
 $S agents                         # 다섯 에이전트 Upsert → Succeeded
 $S status                         # KB 2개, 에이전트 5개 상태
-uv run --no-sync python -c "import json; from postech_lab.geometry import validate_spec, spec_digest; s=json.load(open('scenarios/geometry-mwt/research/controlled.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])"
+uv run --no-sync python -c "import json; from discovery_lab.geometry import validate_spec, spec_digest; s=json.load(open('scenarios/geometry-mwt/research/controlled.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])"
 ```
 
 - storage asset `geometry-literature`는 Blob 경로 `pmd4626r-common/geometry-literature`를 가리키는 ARM 리소스로 먼저 만든다(2026-12-07 생성).
@@ -428,6 +428,26 @@ $S --investigation geo-workshop investigation
 - `SubmitResponseUserInput`이 400을 반환해 에이전트 HITL을 끄고, 승인은 Copilot 쪽에서 받는다.
 - 에이전트는 도구 실행 ID를 모른다. "Tool execution started at" 시각으로 `ListToolRuns(reverse)`와 대조한다.
 - LLM 답변은 실행마다 다르다. 문서의 통과 기준으로 판정하고 문장 일치를 요구하지 않는다.
+
+### 고급실습 2 섬유 발수 데모 운영 기록(2026-12-24, 진행자 Workbench)
+
+[고급실습 2](../../labs/advanced-textile/README.md)를 Workbench의 GitHub Copilot으로 녹화하면서 확인한 장애와 조치다.
+도구 실행 ID는 `ListToolRuns`와 `GetToolRunStatus`로 확인했다.
+
+| 증상 | 근거 | 원인 | 조치 |
+|---|---|---|---|
+| 인덱싱 Failed, "couldn't confirm whether your tool run was submitted" | 인덱싱 tool run `acfc65d9…` | Supercomputer AKS의 power state가 Stopped였다. 정지 주체는 활동 로그로 확인하지 못했다 | AKS를 시작한 뒤 같은 지식베이스를 다시 인덱싱했다. 재실행 `e0eb3630…` Succeeded |
+| 이미지 pull 실패 "Failed to pull container image" | 사전 점검 `f399aa49…` | ACR 방화벽에 AKS LB IP를 넣었으나 노드 서브넷은 NAT Gateway로 나간다 | ACR IP 규칙에 NAT Gateway 공용 IP를 허용했다. 기존 규칙은 유지했다 |
+| `SyntaxError: Non-UTF-8 code starting with '\x8b'` | 사전 점검 `c812ef03…` | MCP 스키마 설명과 달리 플랫폼은 `encodedFile`을 gunzip하지 않는다 | gzip 없이 평문 UTF-8을 base64로 보냈다. `92d2940b…` Succeeded |
+| `mkdir: invalid option -- 'n'` | 임시 도구 사전 점검 | command를 셸 없이 토큰으로 나눠 실행한다. `;`, `>`, `&&`가 동작하지 않는다 | 셸 문법이 필요한 처리는 inline 스크립트 안에 넣는다. 공식 lammps-cpu 정의는 그대로 사용했다 |
+| LAMMPS 본 실행 exit code 1, Lost atoms | `f582b769…` | 원자가 z 상단 경계 밖으로 빠져나가 1,900개가 1,899개로 줄었다 | `fix cap all wall/reflect zhi EDGE`를 추가하고 상자를 키운 뒤 스모크부터 다시 실행했다. `4b00219e…` Succeeded |
+| Workbench 입력창에서 여러 줄 프롬프트가 점점 들여써짐 | s07 녹화 | Shift+Enter 뒤 이전 줄의 들여쓰기가 다음 줄에 누적된다 | 줄 앞 공백 없이 입력하고 전송 전에 들여쓰기를 확인했다 |
+
+- 공식 `lammps-cpu` 정의의 command에는 리디렉션과 `tail`이 이어지지만 셸 없이 실행되어 Python 인자로만 넘어간다.
+  녹화에서는 inline 스크립트가 결과 파일을 `/output`에 직접 썼다.
+- 녹화에서는 lammps-cpu 이미지를 태그로 등록했다. 태그는 다른 이미지를 가리킬 수 있으므로 운영에서는 ACR digest로 등록한다.
+  `python -m discovery_lab.textile --render-tool`은 저장소 이름이 다르거나 digest가 없는 `image_uri`를 거부한다.
+- 실패한 run은 자동으로 재제출하지 않았다. 원인을 확인하고 조치한 뒤 새 run을 제출했고 실패 run ID도 근거 표에 남겼다.
 
 ## 진행 중
 

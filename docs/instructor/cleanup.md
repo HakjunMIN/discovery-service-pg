@@ -20,7 +20,7 @@
 ```
 
 ```bash
-uv run --no-sync python scripts/instructor/cleanup.py --manifest .local/postech-md-manifest.json \
+uv run --no-sync python scripts/instructor/cleanup.py --manifest .local/discovery-md-manifest.json \
   --export-receipt .local/export/export-receipt.json --out .local/cleanup-plan.json
 ```
 

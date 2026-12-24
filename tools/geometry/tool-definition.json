@@ -1,12 +1,12 @@
 {
   "location": "swedencentral",
-  "tags": {"workshop": "postech-advanced-geometry"},
+  "tags": {"workshop": "discovery-advanced-geometry"},
   "properties": {
     "version": "1.0.1",
     "environmentVariables": {},
     "definitionContent": {
       "name": "geometry-search-cpu",
-      "description": "Exact convex-polygon triangulation counterexample search (MWT vs Delaunay vs greedy) for the POSTECH advanced geometry lab",
+      "description": "Exact convex-polygon triangulation counterexample search (MWT vs Delaunay vs greedy) for the advanced geometry lab",
       "category": "Computational Geometry",
       "license": "MIT",
       "version": "1.0.1",
@@ -24,7 +24,7 @@
         {
           "name": "worker",
           "infra_type": "container",
-          "image": {"acr": "acrdiscovery462649swc.azurecr.io/postech-materials-md:geometry-20261204"},
+          "image": {"acr": "REQUIRES_VERIFIED_IMAGE_DIGEST"},
           "compute": {
             "infiniband": false,
             "pool_type": "static",

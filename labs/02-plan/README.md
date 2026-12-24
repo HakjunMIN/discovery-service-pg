@@ -24,7 +24,7 @@ restart는 JSON과 같은 디렉터리 또는 그 하위에 있어야 한다. �
 아직 파일을 받지 못했다면 온라인 계산 준비가 끝나지 않은 것이다.
 
 ```bash
-uv run --no-sync python -m postech_lab plan --config .local/workshop.toml --spec scenarios/materials-md/presets/comparison.json --initial-state .local/initial-state.json --output ".local/계획 입력" --json
+uv run --no-sync python -m discovery_lab plan --config .local/workshop.toml --spec scenarios/materials-md/presets/comparison.json --initial-state .local/initial-state.json --output ".local/계획 입력" --json
 ```
 
 이 명령은 restart hash를 확인하고 worker 코드·조건별 입력·manifest를 만든다.

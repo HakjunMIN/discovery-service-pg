@@ -71,10 +71,16 @@ def parse_thermo(path: Path, expectation: RunExpectation) -> list[ThermoSample]:
     lines = [line.strip() for line in path.read_text(encoding="utf-8-sig").splitlines()]
     evidence = str(path)
     issues: list[ValidationIssue] = []
+    legacy = any(line.startswith("POSTECH_") for line in lines)
+    if legacy and any(line.startswith("DISCOVERY_") for line in lines):
+        raise DataValidationError(
+            [ValidationIssue("mixed_markers", "서로 다른 버전의 로그 표식이 섞였습니다.", evidence)]
+        )
+    prefix = "POSTECH" if legacy else "DISCOVERY"
     markers = {
-        "POSTECH_ENERGY_BASIS": ("total", "energy_basis"),
-        "POSTECH_UNITS": ("lj", "units"),
-        "POSTECH_INITIAL_STATE_SHA256": (expectation.initial_state_hash, "initial_state_hash"),
+        f"{prefix}_ENERGY_BASIS": ("total", "energy_basis"),
+        f"{prefix}_UNITS": ("lj", "units"),
+        f"{prefix}_INITIAL_STATE_SHA256": (expectation.initial_state_hash, "initial_state_hash"),
     }
     for marker, (expected, code) in markers.items():
         values = [line[len(marker) + 1 :] for line in lines if line.startswith(marker + " ")]

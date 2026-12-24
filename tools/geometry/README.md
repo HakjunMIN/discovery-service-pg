@@ -24,7 +24,7 @@ sys.exit(
 
 - `PRESET`: `random`, `extreme`, `custom`. 프리셋이면 `EXTRA = []`, custom이면 `EXTRA = [명세 JSON 문자열]`.
 - 명세 형식은 [greedy-and-protocol.txt](../../scenarios/geometry-mwt/knowledge/inputs/greedy-and-protocol.txt)와
-  `postech_lab.geometry.validate_spec`가 기준이다. 도구에서는 `time_budget_seconds` ≤ 200, n ≤ 80.
+  `discovery_lab.geometry.validate_spec`가 기준이다. 도구에서는 `time_budget_seconds` ≤ 200, n ≤ 80.
 - 종료 코드: 0 성공, 2 명세 오류, 1 자체 재검증 실패.
 - 출력(`/app/outputs`): `search.json`, `results.json`, `summary.md`, `worst_case.json`, `ratio_vs_n.png`, `manifest.json`.
 
@@ -33,10 +33,14 @@ sys.exit(
 
 ## 진행자: 빌드·등록
 
+대상 레지스트리 이름 `ACR_NAME`과 검증한 베이스 이미지 `APPROVED_BASE_IMAGE`를 환경 변수로 지정함.
+후자는 `registry/repository@sha256:...` 형식이어야 함. 게시 승인 후 반환된 이미지 digest를
+`tool-definition.json` 사본의 `REQUIRES_VERIFIED_IMAGE_DIGEST`에 전체 URI로 넣고 대상 리전을 확인함.
+
 ```bash
 tools/geometry/build.sh geometry-20261204
-az acr login -n acrdiscovery462649swc
-docker push acrdiscovery462649swc.azurecr.io/postech-materials-md:geometry-20261204
+az acr login -n "$ACR_NAME"
+docker push "$ACR_NAME.azurecr.io/discovery-lab:geometry-20261204"
 uv run --no-sync pytest -q tests/test_geometry_tool.py
 ```
 

@@ -203,14 +203,14 @@ az login --tenant "<MCAPS-테넌트-ID>"
 az account set --subscription "<실습-구독-ID>"
 az account show --query "{tenant:tenantId,subscription:id,user:user.name}" -o table
 az account get-access-token --tenant "<MCAPS-테넌트-ID>" --scope https://discovery.azure.com/access_as_user --query expiresOn -o tsv
-uv run --no-sync python -m postech_lab setup --config .local/workshop.toml
-uv run --no-sync python -m postech_lab doctor --config .local/workshop.toml --agent LammpsWaterAgent --json
+uv run --no-sync python -m discovery_lab setup --config .local/workshop.toml
+uv run --no-sync python -m discovery_lab doctor --config .local/workshop.toml --agent LammpsWaterAgent --json
 ```
 
 토큰 명령은 만료 시각만 표시한다. Cloud Shell에서 `unsupported MSI token audience`가 나오면
 개인 사용자로 로그인한 로컬 CLI를 사용한다. `doctor`는 작업을 시작하지 않는다.
-`setup` 후 VS Code Copilot의 MCP 서버 목록에서 `postechDiscovery`를 확인하고
-“`postechDiscovery`로 내 프로젝트 이름을 확인해 줘. 변경이나 계산을 하지 마.”라고 입력해
+`setup` 후 VS Code Copilot의 MCP 서버 목록에서 `discoveryLab`(기존 환경은 `postechDiscovery`)을 확인하고
+“위 실습 서버로 내 프로젝트 이름을 확인해 줘. 변경이나 계산을 하지 마.”라고 입력해
 `GetProject` 호출과 `waterdemo` 응답을 확인한다. 도구 내역이 없으면 Copilot 자체 답변이다.
 `doctor --json` 실패 시 `checks.errors`를 확인한다. `GetAgent`가 403이면 **그 CLI 사용자**의 권한을,
 500이면 실패 시각·도구·요청 ID(있을 때)를 진행자에게 전달한다.

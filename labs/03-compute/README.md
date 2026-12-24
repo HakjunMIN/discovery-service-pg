@@ -8,14 +8,14 @@
 먼저 미리보기로 프로젝트·도구·물리 조건을 확인한다.
 
 ```bash
-uv run --no-sync python -m postech_lab run --config .local/workshop.toml --spec scenarios/materials-md/presets/comparison.json --initial-state .local/initial-state.json --output ".local/실행 01"
+uv run --no-sync python -m discovery_lab run --config .local/workshop.toml --spec scenarios/materials-md/presets/comparison.json --initial-state .local/initial-state.json --output ".local/실행 01"
 ```
 
 승인 후 같은 명령에 `--execute`를 추가한다. **한 번만 제출한다.**
 
 ```bash
-uv run --no-sync python -m postech_lab run --config .local/workshop.toml --spec scenarios/materials-md/presets/comparison.json --initial-state .local/initial-state.json --output ".local/실행 01" --execute --json
-uv run --no-sync python -m postech_lab status --config .local/workshop.toml --run-dir ".local/실행 01" --json
+uv run --no-sync python -m discovery_lab run --config .local/workshop.toml --spec scenarios/materials-md/presets/comparison.json --initial-state .local/initial-state.json --output ".local/실행 01" --execute --json
+uv run --no-sync python -m discovery_lab status --config .local/workshop.toml --run-dir ".local/실행 01" --json
 ```
 
 접수 응답의 `operation_id`와 로컬 `receipt.json`을 보관한다.
@@ -27,7 +27,7 @@ Failed/Canceled도 연구 결과로 보존하며 “성공”으로 바꾸지 �
 중단할 때는 기존 작업에 취소를 요청한다.
 
 ```bash
-uv run --no-sync python -m postech_lab cancel --config .local/workshop.toml --run-dir ".local/실행 01" --execute --json
+uv run --no-sync python -m discovery_lab cancel --config .local/workshop.toml --run-dir ".local/실행 01" --execute --json
 ```
 
 `Canceled`만 취소 완료다. 이미 Succeeded이면 완료된 계산이지 취소된 계산이 아니다.
@@ -38,7 +38,7 @@ uv run --no-sync python -m postech_lab cancel --config .local/workshop.toml --ru
 작업이 종료된 후 결과를 수집한다.
 
 ```bash
-uv run --no-sync python -m postech_lab fetch --config .local/workshop.toml --run-dir ".local/실행 01" --json
+uv run --no-sync python -m discovery_lab fetch --config .local/workshop.toml --run-dir ".local/실행 01" --json
 ```
 
 `raw/`에 실제 원시 결과, `report/`에 `metrics.csv`, `validation.json`, `report.md`가 생성된다.
@@ -48,7 +48,7 @@ uv run --no-sync python -m postech_lab fetch --config .local/workshop.toml --run
 저장된 요청·receipt·상태를 대조하고 로컬에서 다시 분석하려면:
 
 ```bash
-uv run --no-sync python -m postech_lab analyze --config .local/workshop.toml --run-dir ".local/실행 01" --output ".local/재분석 01" --json
+uv run --no-sync python -m discovery_lab analyze --config .local/workshop.toml --run-dir ".local/실행 01" --output ".local/재분석 01" --json
 ```
 
 | 근거 | 확인할 내용 |

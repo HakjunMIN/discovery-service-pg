@@ -87,6 +87,52 @@ def require_indexed_corpus(
         raise ValueError("Bookshelf corpus is not fully indexed; inspect indexing metrics")
 
 
+def _index_journal(config: WorkshopConfig) -> Path:
+    return Path(".local") / f"{config.bookshelf_name}-{config.knowledge_base_name}-index.json"
+
+
+def prepare_knowledge(
+    config: WorkshopConfig,
+    *,
+    journal: Path | None = None,
+    transport: httpx.BaseTransport | None = None,
+    token: Callable[[], str] | None = None,
+) -> None:
+    """Register the dedicated corpus without starting an indexing operation."""
+    require_writes(config)
+    base = _base(config)
+    corpus_asset_id = config.corpus_asset_id
+    if (
+        not corpus_asset_id
+        or corpus_asset_id == config.input_asset_id
+        or corpus_asset_id == config.output_asset_id
+        or not config.bookshelf_identity_id
+    ):
+        raise ValueError("dedicated corpus asset and identity are required")
+    journal = journal or _index_journal(config)
+    body = {
+        "storageAssetReferences": [
+            {"id": corpus_asset_id, "userAssignedIdentity": config.bookshelf_identity_id}
+        ],
+        "tags": [{"key": "discovery-workshop", "value": config.bookshelf_name}],
+        "description": "Research evidence corpus; code and simulation files are excluded.",
+        "copilotInstruction": (
+            "Cite indexed sources. Report missing evidence; do not invent citations."
+        ),
+    }
+    with ServiceClient(config, bookshelf=True, token=token, transport=transport) as client:
+        kb = client.ensure_named(
+            base,
+            "PATCH",
+            base,
+            body,
+            journal.with_name(journal.stem + "-kb.json"),
+            content_type="application/merge-patch+json",
+        )
+        if kb.get("provisioningState") != "Succeeded" or kb.get("status") != "NotStarted":
+            raise ValueError("KB is not ready for its first indexing; no automatic reindex")
+
+
 def index_knowledge(
     config: WorkshopConfig,
     corpus_asset_id: str,
@@ -100,45 +146,21 @@ def index_knowledge(
     if (
         not corpus_asset_id
         or corpus_asset_id != config.corpus_asset_id
-        or corpus_asset_id == config.input_asset_id
+        or corpus_asset_id in (config.input_asset_id, config.output_asset_id)
         or not config.indexing_nodepool_id
         or not config.bookshelf_identity_id
     ):
         raise ValueError("dedicated corpus asset, indexing nodepool and identity are required")
-    journal = (
-        journal
-        or Path(".local") / f"{config.bookshelf_name}-{config.knowledge_base_name}-index.json"
-    )
-    body = {
-        "storageAssetReferences": [
-            {"id": corpus_asset_id, "userAssignedIdentity": config.bookshelf_identity_id}
-        ],
-        "tags": [{"key": "postech-workshop", "value": config.bookshelf_name}],
-        "description": "POSTECH educational MD corpus; code and restarts are excluded.",
-        "copilotInstruction": (
-            "Cite indexed sources. Report missing evidence; do not invent citations."
-        ),
-    }
+    journal = journal or _index_journal(config)
     request = {
         "nodePoolId": config.indexing_nodepool_id,
         "projectId": config.workspace_id + "/projects/" + config.project,
     }
     with ServiceClient(config, bookshelf=True, token=token, transport=transport) as client:
         previous = client.journal(journal, "POST", base + ":startIndexing", request)
-        if previous is not None:
-            accepted = client.submit_once("POST", base + ":startIndexing", request, journal)
-        else:
-            kb = client.ensure_named(
-                base,
-                "PATCH",
-                base,
-                body,
-                journal.with_name(journal.stem + "-kb.json"),
-                content_type="application/merge-patch+json",
-            )
-            if kb.get("provisioningState") != "Succeeded" or kb.get("status") != "NotStarted":
-                raise ValueError("KB is not ready for its first indexing; no automatic reindex")
-            accepted = client.submit_once("POST", base + ":startIndexing", request, journal)
+        if previous is None:
+            prepare_knowledge(config, journal=journal, transport=transport, token=token)
+        accepted = client.submit_once("POST", base + ":startIndexing", request, journal)
     operation = str(accepted["operation_url"])
     _operation_path(config, operation)
     return operation

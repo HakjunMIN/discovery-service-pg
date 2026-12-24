@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "scope": "Preparation set only. Not a Discovery search result or systematic review.",
+  "retrieval": {
+    "date": "2026-12-23",
+    "openalex_search": "\"polyester fabric\" \"fluorine-free\" \"washing\"",
+    "matches": 216,
+    "screened_first": 10,
+    "selected": "Three accessible full texts reporting polyester wetting; references checked in Europe PMC. Descriptive only."
+  },
+  "sources": [
+    {
+      "document_id": "DWR-SILANE",
+      "file": "inputs/silane.txt",
+      "sha256": "188686fc9052268b9d6670e289dff769bd70678fde7fc51f712127fde39bb369",
+      "doi": "10.3390/gels9020109",
+      "openalex_id": "W4318472991",
+      "pmcid": "PMC9957304",
+      "rights_basis": "Original evidence card, no reproduced paper or abstract."
+    },
+    {
+      "document_id": "DWR-ZNO",
+      "file": "inputs/zno.txt",
+      "sha256": "58df26233b718e74c8df72e1de559b342f9ec81153e6bc7031546c7a4033768d",
+      "doi": "10.1039/C8RA06373G",
+      "openalex_id": "W2892210707",
+      "pmcid": "PMC9085625",
+      "rights_basis": "Original evidence card, no reproduced paper or abstract."
+    },
+    {
+      "document_id": "DWR-PDMS",
+      "file": "inputs/pdms.txt",
+      "sha256": "7d766b97782abf44fdb1de2db3e6e18e0ea24c87e9389958fe8dee8a6e7ae705",
+      "doi": "10.3390/molecules29061219",
+      "openalex_id": "W4392586518",
+      "pmcid": "PMC10974891",
+      "rights_basis": "Original evidence card, no reproduced paper or abstract."
+    }
+  ]
+}

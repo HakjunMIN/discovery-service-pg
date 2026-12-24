@@ -1,6 +1,6 @@
 # Copy into .local/. Use actual ARM GET evidence, not the example identifiers.
 tenant_id = "00000000-0000-0000-0000-000000000000"
-prefix = "postech-md"
+prefix = "discovery-md"
 location = "swedencentral"
 teams = ["team1", "team2", "team3"]
 image_uri = "example.azurecr.io/lammps@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
@@ -21,9 +21,9 @@ storage_account_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resour
 nodepool_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/supercomputers/sc-example/nodePools/cpu"
 chat_model_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/workspaces/ws-example/chatModelDeployments/model-example"
 private_endpoint_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/private-endpoints"
-search_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/postech-search"
+search_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/discovery-search"
 identity_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.ManagedIdentity/userAssignedIdentities/mi-example"
-indexing_nodepool_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/supercomputers/sc-example/nodePools/postech-index"
+indexing_nodepool_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Discovery/supercomputers/sc-example/nodePools/discovery-index"
 
 # Optional, explicitly reviewed NEW child resources; never update the existing VNet/pool.
 # [[prerequisites]]

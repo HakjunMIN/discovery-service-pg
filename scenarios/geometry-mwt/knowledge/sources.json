@@ -5,7 +5,7 @@
     {
       "document_id": "geo-mwt-basics-v1",
       "file": "inputs/mwt-basics.txt",
-      "sha256": "8510494e5ec2e75de2bbb5f42966ce8f9f446412e24dd8309f01034527fbd49d",
+      "sha256": "cc8a54a98a1c855a12d8d1c7da319a2920221950b7999d40ed29023ed425d0c4",
       "languages": ["ko", "en"],
       "public_url": null,
       "rights_basis": "Original text authored for this repository and workshop indexing; no third-party full text reproduced.",
@@ -17,7 +17,7 @@
     {
       "document_id": "geo-delaunay-v1",
       "file": "inputs/delaunay-vs-mwt.txt",
-      "sha256": "508f32f5ddad2e74e97ceecbb566d00189e12cd89b5138dd12d0d40e1604cb56",
+      "sha256": "7190544f1c2a17d84e58f70405763a94131538eab52de428488423a690247b16",
       "languages": ["ko", "en"],
       "public_url": null,
       "rights_basis": "Original text authored for this repository and workshop indexing; no third-party full text reproduced.",
@@ -26,7 +26,7 @@
     {
       "document_id": "geo-greedy-protocol-v1",
       "file": "inputs/greedy-and-protocol.txt",
-      "sha256": "3614a30a17d383e6a0b7ed35a1be3f0ec54d8dd30c5c7aea0e8bb30c5f535d27",
+      "sha256": "08d07259e64b1c716a91ab2ae221a7d72cf0e9a2acb5fc6b1b0bf9b31c0a2bdb",
       "languages": ["ko", "en"],
       "public_url": null,
       "rights_basis": "Original text describing this repository's search protocol and spec format; no third-party full text reproduced.",

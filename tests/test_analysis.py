@@ -25,6 +25,18 @@ def test_total_energy_normalization(expectation: RunExpectation) -> None:
     assert result.issues == []
 
 
+def test_discovery_log_is_compatible_but_mixed_provenance_is_rejected(
+    expectation: RunExpectation, tmp_path: Path
+) -> None:
+    legacy = FIXTURES / "valid.log"
+    current = tmp_path / "current.log"
+    current.write_text(legacy.read_text().replace("POSTECH_", "DISCOVERY_"))
+    assert analysis.parse_thermo(current, expectation) == analysis.parse_thermo(legacy, expectation)
+    current.write_text("DISCOVERY_UNITS real\n" + legacy.read_text())
+    with pytest.raises(DataValidationError):
+        analysis.parse_thermo(current, expectation)
+
+
 def test_per_atom_energy_is_rejected(expectation: RunExpectation) -> None:
     with pytest.raises(DataValidationError) as error:
         analysis.parse_thermo(FIXTURES / "per_atom.log", expectation)

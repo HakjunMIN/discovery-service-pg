@@ -1,6 +1,8 @@
 .worktrees/
 .superpowers/
 .local/
+/.azure/
+/uv.lock
 .mcp.json
 .venv/
 __pycache__/

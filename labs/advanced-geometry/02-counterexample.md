@@ -58,8 +58,8 @@ extreme 응답이 끝난 뒤, 같은 세션에서 `GeometryPlannerAgent`를 선�
 
 ```bash
 cd /workspace/geo-lab && mkdir -p .local/plan && cp notes/planner_spec.json .local/plan/search.json \
-  && uv run --no-sync python -c "import json; from postech_lab.geometry import validate_spec, spec_digest; s=json.load(open('.local/plan/search.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])" \
-  && uv run --no-sync python -m postech_lab.geometry --input .local/plan --output .local/plan/out; echo "exit $?"
+  && uv run --no-sync python -c "import json; from discovery_lab.geometry import validate_spec, spec_digest; s=json.load(open('.local/plan/search.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])" \
+  && uv run --no-sync python -m discovery_lab.geometry --input .local/plan --output .local/plan/out; echo "exit $?"
 ```
 
 `validate_spec`은 필드 형식만 본다. 리허설에서 Planner 명세는 `spec ok`를 통과했지만 실행 0.15초 만에

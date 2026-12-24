@@ -16,7 +16,7 @@
 Runner가 보고한 `mwt_weight`, `dt_weight`, `dt_ratio`, `dt_is_fan`이 있다. Copilot Chat에 아래처럼 요청한다.
 
 > `geo-lab/notes/check_witness.py`를 만들어 줘. 인자로 받은 worst_case JSON(기본값 `notes/worst_case_extreme.json`)을 읽고 두 가지로 다시 계산해.
-> (A) `postech_lab.geometry.evaluate`에 정수 좌표를 넣은 결과.
+> (A) `discovery_lab.geometry.evaluate`에 정수 좌표를 넣은 결과.
 > (B) 이 저장소 코드를 쓰지 않는 독립 계산: 경계 길이 합 + Klincsek O(n³) 동적계획법으로 MWT 가중치를 구해. 부채꼴이면 각 후보 꼭짓점의 삼각형을 반시계 방향으로 맞추고, 각 외접원에 대해 다른 모든 점이 정수 incircle 판정으로 엄격히 밖에 있는지 검사해. 통과한 부채꼴의 가중치로 DT/MWT 비율을 계산해. 같은 길이라는 이유만으로 Delaunay라고 판정하지 마.
 > A와 B의 `mwt_weight`, `dt_ratio`가 JSON 값과 상대오차 1e-12 이내일 때만 `PASS`로 해. 부채꼴이 아닌 입력에서 B가 독립 DT를 구하지 않았거나 공원점이 있으면 `미검증`, 불일치하면 `FAIL`과 차이를 출력해. 둘 다 종료 코드 1로 끝내. `cd /workspace/geo-lab && uv run --no-sync python notes/check_witness.py`로 실행해서 결과를 보여 줘.
 
@@ -26,7 +26,7 @@ Runner가 보고한 `mwt_weight`, `dt_weight`, `dt_ratio`, `dt_is_fan`이 있다
 Copilot이 만든 코드가 이상하면 아래 한 줄로 A만 먼저 확인한다.
 
 ```bash
-cd /workspace/geo-lab && uv run --no-sync python -c "import json; from postech_lab import geometry as g; w=json.load(open('notes/worst_case_extreme.json')); r=g.evaluate([tuple(p) for p in w['points']]); print(r['dt_ratio']==w['dt_ratio'], r['dt_ratio'], r['dt_is_fan'])"
+cd /workspace/geo-lab && uv run --no-sync python -c "import json; from discovery_lab import geometry as g; w=json.load(open('notes/worst_case_extreme.json')); r=g.evaluate([tuple(p) for p in w['points']]); print(r['dt_ratio']==w['dt_ratio'], r['dt_ratio'], r['dt_is_fan'])"
 ```
 
 **왜 두 번 계산하나:** A는 같은 코드로 원격 수치를 재현한다. B는 원래 좌표에서 MWT와 비퇴화 Delaunay 조건을 별도로 확인한다. 이번 좌표에서의 일치이지 모든 구현 오류가 없다는 증명은 아니다.
@@ -41,7 +41,7 @@ extreme의 `ratio_vs_n.png`에서 C1(비율 ≤ 2)이 깨지기 시작하는 구
 cd /workspace/geo-lab && mkdir -p .local/thr && cat > .local/thr/search.json <<'EOF'
 {"format_version": 1, "seed": 7, "time_budget_seconds": 120, "claims": {"dt_ratio_max": 2.0, "greedy_ratio_max": 2.0}, "families": [{"name": "pushed", "sizes": [38, 39, 40, 41], "trials": 2, "radius": 1000000000, "push": 0.0001}]}
 EOF
-uv run --no-sync python -m postech_lab.geometry --input .local/thr --output .local/thr/out && cat .local/thr/out/summary.md
+uv run --no-sync python -m discovery_lab.geometry --input .local/thr --output .local/thr/out && cat .local/thr/out/summary.md
 ```
 
 로컬에서 끝까지 돌았으면, 진행자가 허용한 경우에만 같은 세션에서 `GeometryRunnerAgent`에 2-4와 같은 형식으로 보낸다(파일 이름 `run_threshold.py`, SPEC은 위 JSON 한 줄).
@@ -55,8 +55,8 @@ uv run --no-sync python -m postech_lab.geometry --input .local/thr --output .loc
 
 ```bash
 cd /workspace/geo-lab && mkdir -p .local/ctl && cp scenarios/geometry-mwt/research/controlled.json .local/ctl/search.json \
-  && time uv run --no-sync python -m postech_lab.geometry --input .local/ctl --output .local/ctl/out \
-  && uv run --no-sync python -m postech_lab geometry verify --spec scenarios/geometry-mwt/research/controlled.json --results .local/ctl/out \
+  && time uv run --no-sync python -m discovery_lab.geometry --input .local/ctl --output .local/ctl/out \
+  && uv run --no-sync python -m discovery_lab geometry verify --spec scenarios/geometry-mwt/research/controlled.json --results .local/ctl/out \
   && cat .local/ctl/out/summary.md
 ```
 
@@ -78,7 +78,7 @@ max DT 비율과 max GT 비율은 서로 다른 trial에서 나올 수 있다(�
 Shapely는 선택 의존성이다. 실습 환경을 바꾸지 않도록 일회성으로 추가해 실행한다.
 
 ```bash
-cd /workspace/geo-lab && uv run --no-sync --with "shapely>=2.1,<3" python -m postech_lab geometry bench --spec scenarios/geometry-mwt/presets/extreme.json --per-cell 3
+cd /workspace/geo-lab && uv run --no-sync --with "shapely>=2.1,<3" python -m discovery_lab geometry bench --spec scenarios/geometry-mwt/presets/extreme.json --per-cell 3
 ```
 
 출력의 `agree`/`differ`/`degenerate_skipped`와 `exact_ms`/`geos_ms`를 표로 옮긴다.
@@ -86,7 +86,7 @@ cd /workspace/geo-lab && uv run --no-sync --with "shapely>=2.1,<3" python -m pos
 
 ```bash
 uv run --no-sync --with "shapely>=2.1,<3" python -c "import shapely; from shapely.geometry import MultiPoint; print(shapely.delaunay_triangles(MultiPoint([(0,0),(10,0),(10,10),(0,10)])))"
-uv run --no-sync python -c "from postech_lab import geometry as g; g.delaunay([(0,0),(10,0),(10,10),(0,10)])"
+uv run --no-sync python -c "from discovery_lab import geometry as g; g.delaunay([(0,0),(10,0),(10,10),(0,10)])"
 ```
 
 GEOS는 하나를 골라 답하고, 정확 구현은 `DegenerateInput`으로 거부한다. 어느 쪽이 연구용으로 안전한지 한 문단으로 쓴다.

@@ -17,7 +17,7 @@
 - **측정값을 넣지 않는다.** v1 리허설에서 corpus에 진행자 측정값(최대 비율 등)이 있어 Librarian이 학생이 직접 구할
   답을 미리 알려 주었다. v2는 극단 구성을 정성적으로만 설명하고 "참가자가 직접 측정"이라고 쓴다.
 - **명세 형식은 정확히 쓴다.** v1에서는 Librarian이 필드 이름을 지어냈다. v2의 예시 명세는
-  `postech_lab.geometry.validate_spec`로 검증한 것이다.
+  `discovery_lab.geometry.validate_spec`로 검증한 것이다.
 - 한국어 본문 뒤에 같은 주제의 **English companion**을 둔다. 이 환경의 인덱서는 영어 명사구 추출을 쓴다
   ([materials-md corpus](../../materials-md/knowledge/README.md) 참고).
 

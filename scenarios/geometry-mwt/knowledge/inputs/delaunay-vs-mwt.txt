@@ -1,4 +1,4 @@
-POSTECH 교육 자료: Delaunay 삼각분할과 최소가중치 삼각분할의 관계
+교육 자료: Delaunay 삼각분할과 최소가중치 삼각분할의 관계
 자료 ID: geo-delaunay-v1
 작성 범위: 이 저장소의 고급과정 계산기하 실습
 

@@ -23,6 +23,10 @@ def configure_copilot(root: Path, config_path: Path, uv_executable: str | None =
     servers = content.setdefault("mcpServers", {})
     if not isinstance(servers, dict):
         raise ValueError(".mcp.json: mcpServers object가 필요합니다.")
+    if "discoveryLab" in servers and "postechDiscovery" in servers:
+        raise ValueError("discoveryLab과 postechDiscovery가 모두 있습니다. 설정을 확인하세요.")
+    legacy = "postechDiscovery" in servers
+    name = "postechDiscovery" if legacy else "discoveryLab"
     server = {
         "type": "stdio",
         "command": uv,
@@ -33,15 +37,17 @@ def configure_copilot(root: Path, config_path: Path, uv_executable: str | None =
             "--no-sync",
             "python",
             "-m",
-            "postech_lab.mcp_proxy",
+            "postech_lab.mcp_proxy" if legacy else "discovery_lab.mcp_proxy",
             "--config",
             str(config_path.resolve()),
         ],
         "tools": ["*"],
     }
-    if "postechDiscovery" in servers and servers["postechDiscovery"] != server:
-        raise ValueError("기존 postechDiscovery 설정을 덮어쓰지 않습니다. 먼저 직접 확인하세요.")
-    servers["postechDiscovery"] = server
+    if name in servers:
+        if servers[name] != server:
+            raise ValueError(f"기존 {name} 설정을 덮어쓰지 않습니다. 먼저 직접 확인하세요.")
+        return target
+    servers[name] = server
     with tempfile.NamedTemporaryFile(
         mode="w", encoding="utf-8", dir=root, prefix=".mcp-", suffix=".tmp", delete=False
     ) as stream:

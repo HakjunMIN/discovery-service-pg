@@ -130,4 +130,17 @@ Studio의 파일 열기·다운로드도 브라우저에서 Blob endpoint로 직
 
 Project 참조나 파일 경로 접두어는 Blob 권한 경계가 아니다. 개인 실행 UUID도 충돌 방지용일 뿐 같은 팀 구성원 사이의 보안 경계가 아니다. 이 실습은 공개 자료만 사용한다. 공통 compute의 서비스 identity가 갖는 권한까지 학생의 개인 Blob RBAC와 동일하다고 가정하지 않는다.
 
+### 진행자 데모 계정의 추가 역할(고급실습 2)
+
+[고급실습 2](../../labs/advanced-textile/README.md)의 녹화 데모는 진행자 계정 하나로 지식베이스 생성과 도구 실행을
+모두 수행했다. Workspace 범위 역할만으로는 아래 두 호출이 403으로 거부되었다.
+
+| 호출 | 거부 범위 | 부여한 역할과 범위 |
+|---|---|---|
+| Copilot의 지식베이스 생성 | Bookshelf 데이터 평면 | `bookshelves/<name>` 범위 Microsoft Discovery Platform Contributor |
+| Copilot의 도구 실행(`SubmitToolRun`) | 리소스 그룹의 tool·supercomputer | 데모 리소스 그룹 범위 Microsoft Discovery Platform Contributor |
+
+역할은 부여 직후 바로 반영되지 않는다. 도구 실행은 부여 약 1분 뒤 재호출이 통과했다. 이 역할은 진행자 데모 계정에만 부여한다.
+참가자에게는 위 팀별 권한 표를 그대로 적용하고 Platform Contributor를 부여하지 않는다. 데모가 끝나면 두 할당을 회수한다.
+
 출시 전 실제 외부 게스트로 자기 팀 조회·업로드·실행·Engine을 성공시키고, 다른 팀 Project/Blob 조회·수정 및 서비스 경유 다른 팀 asset 접근이 거부되는지 확인한다. 거부되지 않거나 Engine이 추가 metadata 쓰기 권한을 요구하면 수업 준비 완료로 표시하지 않는다. 넓은 Contributor 역할로 자동 우회하지 않고 최소 권한 또는 구조 변경을 별도 검토한다.

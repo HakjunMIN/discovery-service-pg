@@ -78,6 +78,7 @@ def test_stdio_uses_live_tools_binds_scope_and_hides_admin_tools(tmp_path: Path)
     ) as remote:
         mcp_proxy.serve(loaded, incoming, output, remote)
     responses = [json.loads(line) for line in output.getvalue().splitlines()]
+    assert responses[0]["result"]["serverInfo"]["name"] == "discoveryLab"
     tools = responses[1]["result"]["tools"]
     assert [tool["name"] for tool in tools] == ["GetProject"]
     assert "projectName" not in tools[0]["inputSchema"]["properties"]

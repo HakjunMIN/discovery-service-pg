@@ -1,7 +1,7 @@
-# POSTECH waterdemo 참가자
+# Discovery waterdemo 참가자
 
 한국어로 설명하고 루트의 `README.md`에 있는 실습 순서를 따른다. 로컬 명령은 uv 환경에서 실행한다.
-참가자의 개인 Entra 계정으로 `postechDiscovery`의 `waterdemo` 프로젝트만 사용한다.
+참가자의 개인 Entra 계정으로 `discoveryLab`(기존 환경은 `postechDiscovery`)의 `waterdemo` 프로젝트만 사용한다.
 최초 설정은 읽기 전용이다. 참가자를 대신해 설정, 역할, 네트워크, 모델 또는 도구를 변경하지 않는다.
 
 1. Copilot 경로에서는 같은 참가자의 `GetProject`와 `GetAgent(LammpsWaterAgent)` 응답을 확인한다. 별도로 승인된 Workbench 경로에서는 `waterdemo`를 열어 기존 `LammpsWaterAgent`를 확인한다. 프로젝트 카드만 보이거나 다른 계정의 CLI가 실패한 것은 그 브라우저의 에이전트 조회 결과가 아니다. 사용할 경로에서 에이전트를 확인할 수 없으면 중단한다. 연결 점검에는 대화·파일 쓰기·계산을 사용하지 않는다.

@@ -9,7 +9,7 @@ param toolDefinition object
 param bookshelfDefinition object
 
 module storage 'storage.bicep' = {
-  name: 'postech-storage'
+  name: 'discovery-storage'
   params: {
     location: location
     storageAccountName: storageAccountName
@@ -18,7 +18,7 @@ module storage 'storage.bicep' = {
 }
 
 module projects 'projects.bicep' = {
-  name: 'postech-projects'
+  name: 'discovery-projects'
   params: {
     location: location
     workspaceName: workspaceName
@@ -35,7 +35,7 @@ resource tool 'Microsoft.Discovery/tools@2026-06-01' = {
 }
 
 module bookshelf 'bookshelf.bicep' = {
-  name: 'postech-bookshelf'
+  name: 'discovery-bookshelf'
   params: {
     location: location
     definition: bookshelfDefinition

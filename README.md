@@ -1,8 +1,24 @@
-# POSTECH: GitHub Copilot + Azure Discovery 실습
+# GitHub Copilot + Azure Discovery 연구 실습
 
-학생은 **VS Code의 GitHub Copilot**을 연구 인터페이스로 사용합니다.
-개인 Azure 계정으로 진행자의 기존 Discovery에 연결하며, 계산·자료 검색·연구 에이전트는
-Azure Discovery에서 실행합니다. 로컬에 Discovery 대체 서비스를 만들지 않습니다.
+연구자가 **GitHub Copilot**으로 실험 근거를 검토하고 **Microsoft Discovery**에서
+문헌 검색·실험 설계·시뮬레이션을 수행하는 실습임. 조직별로 프로젝트, 데이터, 권한을 분리함.
+기관명이나 계정 정보를 공통 실습 자료에 넣지 않고 실제 환경값은 `.local/`에서 관리함.
+
+## 브라우저 실습
+
+| 과정 | 연구 질문 | 결과물 |
+|---|---|---|
+| [입문: 물 216분자](labs/waterdemo/README.md) | 계산 입력과 실제 실행을 어떻게 확인할까? | 원시 로그와 그래프 |
+| [고급실습 1: 계산기하](labs/advanced-geometry/README.md) | 삼각분할의 반례를 찾을 수 있을까? | 사전등록·반례 탐색·증명 검토 |
+| [고급실습 2: PFAS-Free 섬유 가공제](labs/advanced-textile/README.md) | 불소계 없이 세탁 후에도 발수를 유지할 조건을 어떻게 찾을까? | 지식 그래프 근거표·DOE/BO 설계·LAMMPS 접촉각·통계 검증 |
+
+Edge에서 Discovery Studio → Projects → 해당 프로젝트의 ⋯ → Open in workbench로 시작함.
+개인 Entra 인증과 Workbench의 GitHub Copilot 인증은 별개임.
+고급실습 1은 가운데 Discovery Session에서 연구하고 오른쪽 GitHub Copilot Chat에서 검토함.
+고급실습 2는 [Workbench의 GitHub Copilot](labs/advanced-textile/README.md#0-workbench와-github-copilot-준비)이
+Discovery 에이전트·Bookshelf·Supercomputer를 호출해 문헌 조사부터 통계 검증까지 진행하고,
+단계마다 공유 세션에 연구노트를 남김. 계산은 사전 승인한 범위에서 Discovery Supercomputer로만 실행함.
+아래 PC 환경 설정은 별도 팀별 소재 실습용임.
 
 ## 팀별 환경 준비 후: 3시간 소재 실습 순서
 
@@ -15,14 +31,9 @@ Azure Discovery에서 실행합니다. 로컬에 Discovery 대체 서비스를 �
 | [04 에이전트 협업](labs/04-engine/README.md) | 서버 Task·실제 공유 asset·독립 검증 | 40분 |
 | 결과 공유 | 한계와 다음 연구 질문 | 10분 |
 
-브라우저만으로 하는 입문 실습: [waterdemo — 기존 LammpsWaterAgent로 물 216분자 계산](labs/waterdemo/README.md)(설치 불필요, 약 20분).
-
-별도 **고급과정**: [계산기하 연구를 Discovery에서](labs/advanced-geometry/README.md)(Scout 외부 논문 검색 → Librarian·Planner 추측과 가설 → 사전등록 → Runner의 Supercomputer 반례·대조 실험 → 독립 재검증 → Critic 증명 검토와 판정), 약 3시간 30분. 모든 작업은 Discovery Studio의 **Projects → More actions → Open in workbench**로 연 Workbench 안에서 Discovery 에이전트·Bookshelf·도구, GitHub Copilot Chat과 스킬, Workbench 터미널을 함께 써서 진행하며, CLI/MCP로 실험을 제출하지 않습니다.
-고급과정에서는 Workbench 터미널에서 이 저장소의 실습 스킬과 공개 저장소 고정 커밋의 전문 스킬(`scientific-critical-thinking`, `sympy`, `azure-microsoft-discovery`)을 Copilot Chat에 설치해 씁니다. 설치 방법은 [0단계 안내](labs/advanced-geometry/00-setup.md#0-2-터미널에-실습-저장소와-스킬-준비)를 참고하세요. 스킬은 Copilot 지침이며 Discovery 에이전트 배포나 Azure 권한을 대신하지 않습니다.
-
-학생은 진행자가 제공한 팀 설정, 실제 공통 restart와 `initial-state.json`,
-실제 업로드 URI와 hash를 포함한 `engine-inputs.json`을 사용합니다.
-예시 설정이나 candidate preset은 실환경 검증 증거가 아닙니다.
+팀별 소재 실습에서는 진행자가 제공한 팀 설정, 실제 공통 restart와 `initial-state.json`,
+실제 업로드 URI와 hash를 포함한 `engine-inputs.json`을 사용함.
+예시 설정이나 candidate preset만으로는 실환경 검증을 대신할 수 없음.
 
 ## 공식 Discovery 자산 기반
 
@@ -64,7 +75,7 @@ uv venv --python 3.12
 uv pip sync --python .venv requirements.lock
 uv pip install --python .venv --no-deps -e .
 az login --tenant <진행자가-안내한-tenant-id>
-uv run --no-sync python -m postech_lab setup --config .local/workshop.toml
+uv run --no-sync python -m discovery_lab setup --config .local/workshop.toml
 ```
 
 `uv venv`는 처음 한 번 실행합니다. Python 3.12와 `requirements.lock`의 고정 버전을 사용합니다.
@@ -78,15 +89,20 @@ CLI와 MCP는 `uv run --no-sync`로 실행하므로 시작할 때 의존성을 �
 현재 VS Code Copilot의 `mcpServers` 형식을 사용합니다.
 이전 Local harness는 [VS Code 호환 설정 안내][mcp-config]의 guided setup을 따릅니다.
 
+새 환경에서는 MCP 서버 이름이 `discoveryLab`입니다. 기존 `uv run --no-sync python -m postech_lab`
+명령도 계속 사용할 수 있습니다. `setup`은 경로와 실행 설정이 일치하는 기존 `postechDiscovery`를
+그대로 사용합니다. 이 경우 아래 요청에도 기존 서버 이름을 쓰세요. 두 이름이 함께 있거나 설정이
+다르면 파일을 덮어쓰지 않고 중단합니다. [연결 실습](labs/00-connect/README.md)에서 조치 방법을 확인하세요.
+
 ## Copilot에서 연결하기
 
 VS Code의 Copilot 채팅에서 **Chat: Open Customizations → MCP Servers**를 열고
-`postechDiscovery` 서버와 신뢰 요청을 확인합니다. 조직 정책에서 MCP 사용이 허용되어야 합니다.
+`discoveryLab` 서버와 신뢰 요청을 확인합니다. 조직 정책에서 MCP 사용이 허용되어야 합니다.
 자동 승인 전체 허용은 설정하지 않습니다.
 
 첫 요청:
 
-> postechDiscovery 도구로 내게 지정된 프로젝트와 현재 계산 사용량을 보여줘.
+> discoveryLab 도구로 내게 지정된 프로젝트와 현재 계산 사용량을 보여줘.
 > 실제 서비스 응답을 사용하고, 리소스를 만들거나 계산을 시작하지 마.
 
 도구 호출 내역에서 `GetProject`, `GetComputeUsage`의 응답을 확인합니다.
@@ -96,7 +112,7 @@ VS Code의 Copilot 채팅에서 **Chat: Open Customizations → MCP Servers**를
 전체 연결 점검:
 
 ```bash
-uv run --no-sync python -m postech_lab doctor --config .local/workshop.toml
+uv run --no-sync python -m discovery_lab doctor --config .local/workshop.toml
 ```
 
 인증 오류는 개인 Azure 로그인을 확인합니다. HTTP 403은 진행자에게 지정 프로젝트·도구·저장소 권한을
@@ -124,9 +140,9 @@ uv run --no-sync ruff format --check src tests tools scripts
 uv run --no-sync mypy src
 ```
 
-Copilot의 3일 $100 크레딧과 Azure 사용료는 별도입니다.
-클라이언트의 도구 목록·확인 입력은 편의 장치이며 권한 경계가 아닙니다.
-실제 격리는 Entra 프로젝트 역할과 Blob 데이터 권한으로 적용합니다.
+조직별 Copilot 이용 조건과 Azure 사용료는 별도임.
+클라이언트의 도구 목록·확인 입력은 편의 장치임.
+실제 격리는 Entra 프로젝트 역할과 Blob 데이터 권한으로 적용함.
 
 - [진행자 비용·배포 승인](docs/instructor/costs.md)
 - [진행자 사전 준비](docs/instructor/setup.md)

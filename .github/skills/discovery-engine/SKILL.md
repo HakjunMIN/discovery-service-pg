@@ -1,9 +1,9 @@
 ---
-name: postech-engine
-description: Use when a POSTECH team creates or monitors a Discovery Engine investigation, needs Literature Planner Runner Critic collaboration, retrieves a shared result asset, or cannot confirm Engine shutdown.
+name: discovery-engine
+description: 소재 실습에서 Discovery Engine Investigation 생성·조회, Literature·Planner·Runner·Critic 협업, 공유 결과 asset 회수, Engine 중지 확인이 필요할 때 사용한다.
 ---
 
-# POSTECH Engine 참조
+# Discovery Engine 참조
 
 서버 Task와 실제 공유 산출물로 협업을 확인한다.
 [Engine 실습](../../../labs/04-engine/README.md)과
@@ -18,7 +18,7 @@ description: Use when a POSTECH team creates or monitors a Discovery Engine inve
 | 종료 확인 | `engine stop --execute`, 관측 `Inactive`와 활성 계산 별도 확인 |
 
 ```bash
-uv run --no-sync python -m postech_lab engine create --config .local/workshop.toml --name md-team1-01 --inputs .local/engine-inputs.json --journal .local/engine/md-team1-01
+uv run --no-sync python -m discovery_lab engine create --config .local/workshop.toml --name md-team1-01 --inputs .local/engine-inputs.json --journal .local/engine/md-team1-01
 ```
 
 위 예시는 미리보기다. 실제 입력 URI·hash와 프로젝트·도구·조건·과금을 확인한 뒤 생성과 시작을

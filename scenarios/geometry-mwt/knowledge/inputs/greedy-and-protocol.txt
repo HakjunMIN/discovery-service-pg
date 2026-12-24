@@ -1,4 +1,4 @@
-POSTECH 교육 자료: greedy 삼각분할과 반례 탐색 프로토콜
+교육 자료: greedy 삼각분할과 반례 탐색 프로토콜
 자료 ID: geo-greedy-protocol-v1
 작성 범위: 이 저장소의 고급과정 계산기하 실습
 

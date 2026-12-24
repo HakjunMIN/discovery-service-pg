@@ -1,9 +1,9 @@
 ---
-name: postech-review-results
-description: Use when a POSTECH participant compares MD energy drift or runtime, prepares an evidence table, or sees missing raw logs or disagreement between numeric validation and an agent claim.
+name: discovery-review-results
+description: MD 에너지 드리프트·실행시간 비교, 근거 표 작성, 원시 로그 누락이나 수치 검증과 에이전트 주장 간 불일치를 검토할 때 사용한다.
 ---
 
-# POSTECH 결과 검토 참조
+# Discovery 결과 검토 참조
 
 원시 자료에서 계산한 판정과 모델 해석을 구분한다.
 [결과 수집·재분석](../../../labs/03-compute/README.md)을 읽는다.
@@ -17,7 +17,7 @@ description: Use when a POSTECH participant compares MD energy drift or runtime,
 | 검증 후 선택형 글 작성 | 공식 [build-research-paper](../build-research-paper/SKILL.md) |
 
 ```bash
-uv run --no-sync python -m postech_lab analyze --config .local/workshop.toml --run-dir ".local/실행 01" --output ".local/재분석 01" --json
+uv run --no-sync python -m discovery_lab analyze --config .local/workshop.toml --run-dir ".local/실행 01" --output ".local/재분석 01" --json
 ```
 
 수치 판정, 원시 근거 경로, 정규화 에너지 최대 오차·기울기, 계산시간과 한계를 제시한다.

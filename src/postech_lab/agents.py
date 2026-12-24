@@ -123,7 +123,7 @@ def render_agents(config: WorkshopConfig, resources: DeploymentManifest) -> list
     for role in ROLES:
         payload = _agent_payload(config, role)
         payload["foundryDetails"]["description"] = (
-            f"POSTECH {role}; official catalog plus workshop overlay. Deployment plan: "
+            f"Discovery {role}; official catalog plus workshop overlay. Deployment plan: "
             + resources.plan.sha256
         )
         rendered.append(payload)
@@ -272,16 +272,16 @@ def create_investigation(
         "validation": template["validation"],
     }
     body = {
-        "displayName": "POSTECH bounded MD comparison",
+        "displayName": "Discovery bounded MD comparison",
         "description": json.dumps(contract, sort_keys=True, ensure_ascii=False),
-        "tags": [{"key": "postech-contract", "value": request_digest(contract)}],
+        "tags": [{"key": "discovery-contract", "value": request_digest(contract)}],
     }
     with ServiceClient(config, token=token, transport=transport) as client:
         client.ensure_named(base, "PUT", base, body, journal / "investigation.json")
         previous: list[str] = []
         for role in ROLES:
             task = {
-                "title": f"POSTECH {role}",
+                "title": f"Discovery {role}",
                 "priority": "Medium",
                 "description": json.dumps(
                     {**contract, "role": role, "instructions": template["roles"][role]},

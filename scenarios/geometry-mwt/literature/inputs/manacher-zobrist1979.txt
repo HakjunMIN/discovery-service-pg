@@ -1,4 +1,4 @@
-POSTECH 논문 카드: Manacher–Zobrist 1979, greedy와 Delaunay는 최적 삼각분할을 근사하지 못한다
+논문 카드: Manacher–Zobrist 1979, greedy와 Delaunay는 최적 삼각분할을 근사하지 못한다
 자료 ID: lit-manacher-zobrist1979
 작성 범위: 이 저장소의 고급과정 계산기하 실습. 본문을 복제하지 않은 원본 요약이다.
 

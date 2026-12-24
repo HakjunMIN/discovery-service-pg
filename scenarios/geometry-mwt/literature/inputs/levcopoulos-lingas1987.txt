@@ -1,4 +1,4 @@
-POSTECH 논문 카드: Levcopoulos–Lingas 1987, 볼록다각형에서 greedy 삼각분할의 근사 거동
+논문 카드: Levcopoulos–Lingas 1987, 볼록다각형에서 greedy 삼각분할의 근사 거동
 자료 ID: lit-levcopoulos-lingas1987
 작성 범위: 이 저장소의 고급과정 계산기하 실습. 본문을 복제하지 않은 원본 요약이다.
 

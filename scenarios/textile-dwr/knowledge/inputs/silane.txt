@@ -1,0 +1,14 @@
+Card DWR-SILANE | polyester fabric | initial water repellency
+Source: Super-Hydrophobicity of Polyester Fabrics Driven by Functional Sustainable Fluorine-Free Silane-Based Coatings.
+DOI https://doi.org/10.3390/gels9020109 | OpenAlex W4318472991 | PMC9957304
+Full text checked 2026-12-23, sections 2.1.2 and 2.1.3, Figure 4 and Table 3.
+
+The authors report a 150.17 degree water contact angle (WCA) for PL_G_C2_C16,
+a polyester fabric treated with a silane sol-gel finish. The same specimen label
+has a spray rating of 100 (ISO 5). PL_G has a spray rating of 50 (ISO 1);
+PL_G is a treated comparison, not untreated polyester.
+The spray result is an ordinal surface wetting grade, not a contact angle.
+Paired laundering durability for this endpoint: not reported in these results.
+Abrasion and self-cleaning observations do not count as wash cycles.
+The paper describes fluorine-free chemistry. This card provides no analytical
+PFAS clearance. Compare DWR-ZNO and DWR-PDMS only after matching test methods.

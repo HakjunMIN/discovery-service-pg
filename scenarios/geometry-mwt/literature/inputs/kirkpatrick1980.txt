@@ -1,4 +1,4 @@
-POSTECH 논문 카드: Kirkpatrick 1980, Delaunay와 최적 삼각분할에 대한 노트
+논문 카드: Kirkpatrick 1980, Delaunay와 최적 삼각분할에 대한 노트
 자료 ID: lit-kirkpatrick1980
 작성 범위: 이 저장소의 고급과정 계산기하 실습. 본문을 복제하지 않은 원본 요약이다.
 

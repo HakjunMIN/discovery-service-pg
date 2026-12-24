@@ -9,7 +9,7 @@
     {
       "document_id": "lit-klincsek1980",
       "file": "inputs/klincsek1980.txt",
-      "sha256": "3320a3fa9ebb390239029ddf3f899b719c86f43541811429548fac55602d7458",
+      "sha256": "f42535e9d3e67df4093c914c3345e918aa92c5fa136eab0da01010ec7de12885",
       "languages": [
         "ko",
         "en"
@@ -26,7 +26,7 @@
     {
       "document_id": "lit-manacher-zobrist1979",
       "file": "inputs/manacher-zobrist1979.txt",
-      "sha256": "30178d809120051d22cd0a1f6255311a5ab1847adfa7efdc9b0c625bd8aefc14",
+      "sha256": "d963901636c38eb443ff61ac7ba6a5132f2d1414f13e5f7803899c8c7e309c3c",
       "languages": [
         "ko",
         "en"
@@ -43,7 +43,7 @@
     {
       "document_id": "lit-kirkpatrick1980",
       "file": "inputs/kirkpatrick1980.txt",
-      "sha256": "4ef6426669f12365c2345bf329aec1a0baa04e02be659e15f2368f7d61baaff8",
+      "sha256": "1da8fbf8dd709feb504cc4e28b7e51ae1194db987f7f9842d23e5c1db8355f78",
       "languages": [
         "ko",
         "en"
@@ -60,7 +60,7 @@
     {
       "document_id": "lit-lingas1986",
       "file": "inputs/lingas1986.txt",
-      "sha256": "7f14e53609ea06fcf123ed868703cf59090e60d820dd0ddd578f5a9b6a82c16d",
+      "sha256": "d0755456ed38e896e03a769cf1496970337f035359f2649422f902234f45c5b2",
       "languages": [
         "ko",
         "en"
@@ -77,7 +77,7 @@
     {
       "document_id": "lit-levcopoulos-lingas1987",
       "file": "inputs/levcopoulos-lingas1987.txt",
-      "sha256": "5be37f36a87ca719e08d5629099c027257403399975dc975a16ecf76ee1dd799",
+      "sha256": "0bd61ad43cbdf5211f339f6e48747f0a2cdf455cc7dcc330f66c0fa9c54176a2",
       "languages": [
         "ko",
         "en"
@@ -94,7 +94,7 @@
     {
       "document_id": "lit-levcopoulos-krznaric1996",
       "file": "inputs/levcopoulos-krznaric1996.txt",
-      "sha256": "3af9696738d2f2cb719c6c4b86cc8da65df3055f1e29777209c18f34209a9572",
+      "sha256": "51b9a4f29e80b12badbeab93a54472379e0f63ae5b50ea70238306bb826b7a11",
       "languages": [
         "ko",
         "en"
@@ -111,7 +111,7 @@
     {
       "document_id": "lit-mulzer-rote2008",
       "file": "inputs/mulzer-rote2008.txt",
-      "sha256": "7cb8b8146a3178bc7cca184aace2cfe00f4069744728e2addb97675feed0262c",
+      "sha256": "7836b9391c0b1373ad87015c3b656bc654027f5b66d95806884d48a267ee5fea",
       "languages": [
         "ko",
         "en"

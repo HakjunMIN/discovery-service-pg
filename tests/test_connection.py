@@ -17,7 +17,8 @@ def test_setup_preserves_other_servers_and_uses_uv_project_environment(tmp_path:
     connection.configure_copilot(tmp_path, config_path, uv)
     actual = json.loads(target.read_text(encoding="utf-8"))
     assert actual["mcpServers"]["other"] == {"command": "keep"}
-    server = actual["mcpServers"]["postechDiscovery"]
+    assert set(actual["mcpServers"]) == {"other", "discoveryLab"}
+    server = actual["mcpServers"]["discoveryLab"]
     assert server["command"] == uv
     assert server["args"] == [
         "--directory",
@@ -26,7 +27,7 @@ def test_setup_preserves_other_servers_and_uses_uv_project_environment(tmp_path:
         "--no-sync",
         "python",
         "-m",
-        "postech_lab.mcp_proxy",
+        "discovery_lab.mcp_proxy",
         "--config",
         str(config_path.resolve()),
     ]
@@ -34,12 +35,52 @@ def test_setup_preserves_other_servers_and_uses_uv_project_environment(tmp_path:
     assert "env" not in server
 
 
-def test_setup_does_not_replace_an_existing_different_server(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("name", "module"),
+    [("postechDiscovery", "postech_lab.mcp_proxy"), ("discoveryLab", "discovery_lab.mcp_proxy")],
+)
+def test_setup_leaves_matching_server_and_user_formatting_intact(tmp_path, name, module):
+    config_path = write_config(tmp_path)
+    server = {
+        "type": "stdio",
+        "command": "uv",
+        "args": [
+            "--directory",
+            str(tmp_path.resolve()),
+            "run",
+            "--no-sync",
+            "python",
+            "-m",
+            module,
+            "--config",
+            str(config_path.resolve()),
+        ],
+        "tools": ["*"],
+    }
+    target = tmp_path / ".mcp.json"
+    original = json.dumps({"mcpServers": {name: server, "other": {"command": "keep"}}})
+    target.write_text(original, encoding="utf-8")
+    assert connection.configure_copilot(tmp_path, config_path, "uv") == target
+    assert target.read_text(encoding="utf-8") == original
+
+
+@pytest.mark.parametrize("name", ["postechDiscovery", "discoveryLab"])
+def test_setup_does_not_replace_an_existing_different_server(tmp_path: Path, name: str) -> None:
     config_path = write_config(tmp_path)
     target = tmp_path / ".mcp.json"
-    original = '{"mcpServers":{"postechDiscovery":{"command":"not-ours"}}}'
+    original = json.dumps({"mcpServers": {name: {"command": "not-ours"}}})
     target.write_text(original, encoding="utf-8")
-    with pytest.raises(ValueError, match="postechDiscovery"):
+    with pytest.raises(ValueError, match=name):
+        connection.configure_copilot(tmp_path, config_path, "uv")
+    assert target.read_text(encoding="utf-8") == original
+
+
+def test_setup_rejects_ambiguous_server_names(tmp_path):
+    config_path = write_config(tmp_path)
+    target = tmp_path / ".mcp.json"
+    original = '{"mcpServers":{"postechDiscovery":{},"discoveryLab":{}}}'
+    target.write_text(original, encoding="utf-8")
+    with pytest.raises(ValueError, match="discoveryLab.*postechDiscovery"):
         connection.configure_copilot(tmp_path, config_path, "uv")
     assert target.read_text(encoding="utf-8") == original
 
@@ -52,7 +93,7 @@ def test_setup_uses_the_running_uv_when_it_is_not_on_path(tmp_path, monkeypatch)
     monkeypatch.setattr(shutil, "which", lambda command: None)
     assert cli.main(["setup", "--config", str(config_path)]) == 0
     server = json.loads((tmp_path / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"][
-        "postechDiscovery"
+        "discoveryLab"
     ]
     assert server["command"] == uv
 

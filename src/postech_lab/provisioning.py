@@ -257,7 +257,7 @@ def plan_deployment(inventory: Mapping[str, object], config_path: Path) -> Deplo
         ):
             blockers.append(f"prerequisite not verified: {key}")
     rows, total = _costs(raw, blockers)
-    tags = {"postech-workshop": prefix, "postech-start": raw.get("starts_at", "")}
+    tags = {"discovery-workshop": prefix, "discovery-start": raw.get("starts_at", "")}
     location = raw["location"]
 
     def create(resource_id: str, properties: dict[str, Any], *, tagged: bool = True) -> None:
@@ -272,8 +272,8 @@ def plan_deployment(inventory: Mapping[str, object], config_path: Path) -> Deplo
             {
                 "publicAccess": "None",
                 "metadata": {
-                    "postech_workshop": prefix,
-                    "postech_start": raw.get("starts_at", ""),
+                    "discovery_workshop": prefix,
+                    "discovery_start": raw.get("starts_at", ""),
                 },
             },
             tagged=False,
@@ -291,14 +291,14 @@ def plan_deployment(inventory: Mapping[str, object], config_path: Path) -> Deplo
         )
         create(
             container_id + "/storageAssets/" + asset,
-            {"description": "POSTECH workshop " + asset, "path": name},
+            {"description": "Discovery workshop " + asset, "path": name},
         )
         return container_id
 
     common = storage(prefix + "-common", "inputs")
     create(
         common + "/storageAssets/corpus",
-        {"description": "POSTECH Bookshelf corpus only", "path": prefix + "-common/corpus"},
+        {"description": "Discovery Bookshelf corpus only", "path": prefix + "-common/corpus"},
     )
     for team in teams:
         name = prefix + "-" + team

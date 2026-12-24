@@ -1,0 +1,16 @@
+Card DWR-PDMS | PET polyester fabric | micro-pleated silicone coating
+Source: Green Method for the Preparation of Durable Superhydrophobic Antimicrobial Polyester Fabrics with Micro-Pleated Structures.
+DOI https://doi.org/10.3390/molecules29061219 | OpenAlex W4392586518 | PMC10974891
+Full text checked 2026-12-23, sections 2.3, 2.5, 3.5 and Figure 8.
+
+The authors report a water contact angle (WCA) of 153.6 degrees for
+PDMS@PET at about 5 wt.% PDMS. The original polyester is described as
+approximately 70 degrees. Figure 8 separately describes PDMS/Ag@PET
+at 149.8 degrees after 200 washes and 142.3 degrees after 500 washes.
+The two coatings are not interchangeable. Do not subtract the PDMS-only
+initial angle from the silver composite's post-wash result.
+The study uses a GB/T 3921-2008 based washing procedure, 40 degrees C,
+30 minutes, 5 g/L soap and a 50:1 bath ratio. A test wash does not equal
+a household use cycle. These measurements are not spray ratings.
+Neither PFAS absence nor the need for silver follows from these wetting data.
+For a water-repellency-only study, first test the silver-free PDMS finish.

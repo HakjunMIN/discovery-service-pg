@@ -1,7 +1,7 @@
 ---
 name: geometry-paper-card
 description: >-
-  Use this skill whenever a POSTECH advanced-geometry team pastes a GeometryScoutAgent answer into Workbench Copilot Chat
+  Use this skill whenever an advanced-geometry team pastes a GeometryScoutAgent answer into Workbench Copilot Chat
   and wants paper cards, or compares Scout results with the geometry-literature Bookshelf cards (lit-* IDs) for wrong
   authors, missing DOIs or convex-vs-general scope gaps. 요청 예시: Scout 응답으로 논문 카드 작성, Bookshelf 카드와 대조.
   Do not search the web, call Discovery agents, upload to a Bookshelf, or run experiments.

@@ -59,7 +59,7 @@ DOI 대조표: [references.json](../../scenarios/geometry-mwt/references.json).
 연 모양 사각형 `(0,0) (10,-1) (20,0) (10,30)`에서 대각선 (0,0)–(20,0)은 길이 20, (10,-1)–(10,30)은 길이 31이다.
 incircle 판정상 Delaunay는 **긴** 대각선을 고른다. Copilot Chat에 아래처럼 요청한다.
 
-> `geo-lab/notes/c0_kite.py`를 만들어 줘. 네 점 (0,0), (10,-1), (20,0), (10,30)에 대해 두 대각선 길이를 직접 계산하고, `postech_lab.geometry.evaluate`의 결과와 비교해서 DT와 MWT가 고른 대각선이 다르다는 것을 출력해. 실행은 `cd /workspace/geo-lab && uv run --no-sync python notes/c0_kite.py`로 해서 결과를 보여 줘.
+> `geo-lab/notes/c0_kite.py`를 만들어 줘. 네 점 (0,0), (10,-1), (20,0), (10,30)에 대해 두 대각선 길이를 직접 계산하고, `discovery_lab.geometry.evaluate`의 결과와 비교해서 DT와 MWT가 고른 대각선이 다르다는 것을 출력해. 실행은 `cd /workspace/geo-lab && uv run --no-sync python notes/c0_kite.py`로 해서 결과를 보여 줘.
 
 파일 쓰기와 터미널 실행을 각각 내용을 보고 Allow once로 승인한다. 기대값: `dt_is_mwt: False`, `dt_weight` 114.345…, `mwt_weight` 103.345…, `dt_ratio` 1.1064…(=1 + 11/103.345).
 

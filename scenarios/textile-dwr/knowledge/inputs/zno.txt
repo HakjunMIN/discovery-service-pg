@@ -1,0 +1,15 @@
+Card DWR-ZNO | polyester fabric | water repellency after washing
+Source: Fabrication of ZnO nanoarchitectured fluorine-free robust superhydrophobic and UV shielding polyester fabrics for umbrella canopies.
+DOI https://doi.org/10.1039/C8RA06373G | OpenAlex W2892210707 | PMC9085625
+Full text checked 2026-12-23, Experimental: Durability of the fabrics over
+abrasion and washing; Results: Mechanical properties, Figure 8.
+
+The authors studied polyester umbrella fabric with zinc oxide structures
+and a stearic acid surface treatment. The water contact angle (WCA) was
+147 degrees after 1.5 hours of washing. The method describes 40 degrees C,
+645 rpm and a 30 minute wash. The 157 degree WCA after 50 abrasion cycles
+is not a prewash value and is not a result after 50 washes.
+Matched prewash WCA for this comparison: not extracted. Do not compute retention.
+Do not convert hours to domestic laundry cycles or pool with DWR-PDMS.
+The paper describes a fluorine-free treatment; PFAS analytical clearance and
+particle release during washing are not established by the contact angle.

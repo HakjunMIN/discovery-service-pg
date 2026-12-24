@@ -1,5 +1,5 @@
 {
-  "name": "postech-materials-md",
+  "name": "discovery-materials-md",
   "kind": "workshop-subset-profile-not-published-catalog-kit",
   "upstream_kit": "starter-kits/chemistry-and-materials/kit.json",
   "source_lock": "config/discovery-catalog.lock.json",

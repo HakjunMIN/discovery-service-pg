@@ -1,4 +1,4 @@
-POSTECH 논문 카드: Mulzer–Rote 2008, 최소가중치 삼각분할은 NP-hard
+논문 카드: Mulzer–Rote 2008, 최소가중치 삼각분할은 NP-hard
 자료 ID: lit-mulzer-rote2008
 작성 범위: 이 저장소의 고급과정 계산기하 실습. 초록·본문을 복제하지 않은 원본 요약이다.
 

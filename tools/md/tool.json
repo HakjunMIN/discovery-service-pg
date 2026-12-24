@@ -1,5 +1,5 @@
 {
-  "name": "postech-md",
+  "name": "discovery-md",
   "description": "Bounded educational Lennard-Jones MD; not a material-property predictor.",
   "version": "1.0.0",
   "category": "Physics-Based Simulations",

@@ -24,13 +24,13 @@ URI는 실제 Discovery resource directory URI이며 끝 `/`가 필요하다. �
 팀별 고유 이름을 사용한다. 아래 `md-team1-01`은 팀 1 예시다.
 
 ```bash
-uv run --no-sync python -m postech_lab engine create --config .local/workshop.toml --name md-team1-01 --inputs .local/engine-inputs.json --journal .local/engine/md-team1-01
+uv run --no-sync python -m discovery_lab engine create --config .local/workshop.toml --name md-team1-01 --inputs .local/engine-inputs.json --journal .local/engine/md-team1-01
 ```
 
 입력·팀·이름을 확인하고 서버 Task 생성 승인을 받은 후:
 
 ```bash
-uv run --no-sync python -m postech_lab engine create --config .local/workshop.toml --name md-team1-01 --inputs .local/engine-inputs.json --journal .local/engine/md-team1-01 --execute --json
+uv run --no-sync python -m discovery_lab engine create --config .local/workshop.toml --name md-team1-01 --inputs .local/engine-inputs.json --journal .local/engine/md-team1-01 --execute --json
 ```
 
 Literature → Planner → Runner → Critic 의존 관계를 갖는 서버 Task 네 개가 생성된다.
@@ -38,9 +38,9 @@ Literature → Planner → Runner → Critic 의존 관계를 갖는 서버 Task
 확인한 다음 시작한다.
 
 ```bash
-uv run --no-sync python -m postech_lab engine start --config .local/workshop.toml --name md-team1-01
-uv run --no-sync python -m postech_lab engine start --config .local/workshop.toml --name md-team1-01 --execute --json
-uv run --no-sync python -m postech_lab engine status --config .local/workshop.toml --name md-team1-01 --json
+uv run --no-sync python -m discovery_lab engine start --config .local/workshop.toml --name md-team1-01
+uv run --no-sync python -m discovery_lab engine start --config .local/workshop.toml --name md-team1-01 --execute --json
+uv run --no-sync python -m discovery_lab engine status --config .local/workshop.toml --name md-team1-01 --json
 ```
 
 `Active`는 Engine이 활성이라는 뜻이며 Task 완료가 아니다.
@@ -55,7 +55,7 @@ Runner Task의 `taskResult.storageAssetIds`에서 실제 asset ID를 찾는다.
 아래 `ACTUAL-RUNNER-ASSET-ID`는 **그 실제 값으로 교체**한다.
 
 ```bash
-uv run --no-sync python -m postech_lab engine fetch --config .local/workshop.toml --name md-team1-01 --asset-id "ACTUAL-RUNNER-ASSET-ID" --inputs .local/engine-inputs.json --output ".local/Engine 결과 01" --json
+uv run --no-sync python -m discovery_lab engine fetch --config .local/workshop.toml --name md-team1-01 --asset-id "ACTUAL-RUNNER-ASSET-ID" --inputs .local/engine-inputs.json --output ".local/Engine 결과 01" --json
 ```
 
 이 명령은 팀 저장소 범위와 Runner의 실제 공유를 확인하고 파일을 내려받는다.
@@ -78,8 +78,8 @@ Copilot 요청 예:
 완료·실패·수업 종료 시 Engine 중지를 요청하고 관측 상태를 확인한다.
 
 ```bash
-uv run --no-sync python -m postech_lab engine stop --config .local/workshop.toml --name md-team1-01 --execute --json
-uv run --no-sync python -m postech_lab engine status --config .local/workshop.toml --name md-team1-01 --json
+uv run --no-sync python -m discovery_lab engine stop --config .local/workshop.toml --name md-team1-01 --execute --json
+uv run --no-sync python -m discovery_lab engine status --config .local/workshop.toml --name md-team1-01 --json
 ```
 
 `Inactive`여야 Engine 중지 확인이다. 오류나 `Active`는 계속 실행·과금될 수 있음을 뜻한다.

@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/microsoft/discovery",
+  "commit": "a9e2edb0ec69ab2b4bf1bafb60eda0817e0d90a1",
+  "agents": {
+    "openalex-research-landscape": {
+      "sha256": "dcfe48f30949d8cf02947c3e748ff1ab5f5416628f518c23641a70191d120c87",
+      "requires": "Project OAuth connection to the read-only OpenAlex MCP tools"
+    },
+    "bookshelf-researcher": {
+      "sha256": "d6d6e56537c09a4d8bf57d739a59a3298e865d90f8d3873d1a6f6a8e248cacfe",
+      "requires": "Indexed textile-dwr knowledge base and citations"
+    },
+    "bo-doe": {
+      "sha256": "65de2df1fd48b3cea8dfe82249d56b84f63de68ebab54bcd0726eabe9cb24ff3",
+      "tool": "bodoe",
+      "tool_sha256": "62027baa39f1b8611c8e9a010054cd1d6d3f63e1bd719d3f4dc7413eed8fd33e",
+      "requires": "bodoe CPU tool"
+    },
+    "lammps": {
+      "sha256": "8d36d54a61f8ca65553d12fcee86aba882a58cd4187075332e8da181578d5cef",
+      "tool": "lammps-cpu",
+      "tool_sha256": "23f7c353559114b6f06ca831d498ba1a3e109e19619884bba17a4ded13ba6586",
+      "timeout_minutes": 30,
+      "requires": "lammps-cpu CPU tool built from the catalog Dockerfile"
+    },
+    "stat-agent": {
+      "sha256": "f3a956c260e96ac04f2a382e6d682a467a6c5f8fc8bd8d2fee7abb68fff2f5f9",
+      "tool": "stat-agent",
+      "tool_sha256": "ac8da839b34e73ddc634e8d58154f5e3ccab6fdc22e7c0ee334d02ee979a5348",
+      "requires": "stat-agent CPU tool"
+    }
+  }
+}

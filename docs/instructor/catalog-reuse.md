@@ -8,7 +8,7 @@ MIT 라이선스와 원래 저작권·논문 출처를 보존했다. 원본은 �
 
 ## 실습에 사용하는 구성
 
-| 공식 자산 | POSTECH 적용 |
+| 공식 자산 | 실습 적용 |
 |---|---|
 | `starter-kits/chemistry-and-materials/kit.json` | 화학·재료 워크벤치 중 LAMMPS 중심 subset. 전체 20개 에이전트를 배포하지 않음 |
 | `agents/lammps/agent.yaml` | 원본 timestep sweep 지침을 활용한 Planner·Runner. Planner는 실행 도구 없음 |
@@ -47,14 +47,14 @@ LAMMPS 원본에는 timestep `[0.001, 0.005, 0.01]` sweep과 LJ **HEX/eHEX 에�
 원본 무결성 확인:
 
 ```bash
-uv run --no-sync python -m postech_lab.catalog verify
+uv run --no-sync python -m discovery_lab.catalog verify
 ```
 
 실제 배포 계획에서 정한 tool ID가 들어 있는 팀 설정과 GA KB ID를 사용해
 로컬 에이전트 정의를 생성한다:
 
 ```bash
-uv run --no-sync python -m postech_lab.catalog render \
+uv run --no-sync python -m discovery_lab.catalog render \
   --config .local/workshop.toml \
   --model gpt-5-4 \
   --knowledge-base /bookshelves/BOOKSHELF/knowledgeBases/KB \
@@ -100,7 +100,7 @@ Windows checkout에서도 원본 hash가 유지되도록 해당 경로에만 `.g
 
 ## 검증 상태 구분
 
-공식 자료의 재사용이나 로컬 정의 생성은 **POSTECH 환경의 실행 검증이 아니다**.
+공식 자료의 재사용이나 로컬 정의 생성은 **실습 환경의 실행 검증이 아니다**.
 실제 VM 계산, Bookshelf 인덱싱·인용, 게스트 권한, Engine, 15명 리허설은 별도 완료 조건이다.
 공식 CMS moisturizer 예제도 현재 원본 README에 `not yet runnable`로 명시되어 있어
 이를 검증 완료된 대체 과제로 채택하지 않았다.

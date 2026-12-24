@@ -1,5 +1,6 @@
 # Built by tools/geometry/build.sh from a staged context (runner + geometry.py + presets).
-FROM acrdiscovery462649swc.azurecr.io/postech-materials-md@sha256:3ba2a53b3c56fa021a16c427e860c1fcbaeb76b88ed8b1b052a7d873660f2d66
+ARG APPROVED_BASE_IMAGE
+FROM ${APPROVED_BASE_IMAGE}
 COPY run_geometry.py geometry.py /opt/geometry/
 COPY presets/ /opt/geometry/presets/
 RUN python3 /opt/geometry/run_geometry.py custom /tmp/selftest \

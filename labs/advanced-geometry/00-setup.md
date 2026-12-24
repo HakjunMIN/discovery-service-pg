@@ -35,7 +35,7 @@ cd geo-lab && uv venv --python 3.12 && uv pip sync --python .venv requirements.l
 준비 확인(대조 실험 명세를 읽어 지문을 출력한다):
 
 ```bash
-cd /workspace/geo-lab && uv run --no-sync python -c "import json; from postech_lab.geometry import validate_spec, spec_digest; s=json.load(open('scenarios/geometry-mwt/research/controlled.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])"
+cd /workspace/geo-lab && uv run --no-sync python -c "import json; from discovery_lab.geometry import validate_spec, spec_digest; s=json.load(open('scenarios/geometry-mwt/research/controlled.json')); validate_spec(s); print('spec ok', spec_digest(s)[:8])"
 ```
 
 `spec ok 7b65f545`가 나오면 된다. 새 터미널을 열면 `export PATH=...` 줄을 다시 실행한다.
@@ -46,7 +46,7 @@ cd /workspace/geo-lab && uv run --no-sync python -c "import json; from postech_l
 
 ```bash
 mkdir -p /workspace/.github/skills
-cp -r /workspace/geo-lab/.github/skills/{postech-geometry-discovery,geometry-paper-card,geometry-preregistration} /workspace/.github/skills/
+cp -r /workspace/geo-lab/.github/skills/{discovery-geometry,geometry-paper-card,geometry-preregistration} /workspace/.github/skills/
 ```
 
 **전문 스킬 설치(공개 저장소의 고정 커밋).** 출처와 라이선스 파일을 함께 받는다. 저장소에 사본을 두지 않는 이유는 원저작자의 라이선스와 갱신 이력을 그대로 따르기 위해서다.
@@ -69,7 +69,7 @@ ls /workspace/.github/skills
 
 | 스킬 | 출처 | 쓰는 곳 |
 |---|---|---|
-| `postech-geometry-discovery` | 이 저장소 | 전 단계 공통 규칙(에이전트·승인·재검증) |
+| `discovery-geometry` | 이 저장소 | 전 단계 공통 규칙(에이전트·승인·재검증) |
 | `geometry-paper-card` | 이 저장소 | 1-2 Scout 응답 → 논문 카드, Bookshelf 대조 |
 | `geometry-preregistration` | 이 저장소 | 2-3 결과를 보기 전 가설·판정 규칙 동결 |
 | `scientific-critical-thinking` | K-Dense-AI/scientific-agent-skills(MIT) | 4-3 결론 감사 |
@@ -80,7 +80,7 @@ ls /workspace/.github/skills
 
 Copilot Chat 입력창에 `/geo`처럼 앞 글자를 입력해 위 스킬 이름이 목록에 보이면 설치된 것이다. 보이지 않으면 Chat의 새 대화(+)를 연다.
 스킬은 Copilot에게 주는 작업 지침이다. Discovery 에이전트·Azure 권한·비용 상한을 대신하지 않는다.
-리허설에서 `/scientific-critical-thinking`을 부르자 Copilot이 `postech-geometry-discovery`도 스스로 읽고, Discovery 도구를 부르지 않고 답했다.
+리허설에서 `/scientific-critical-thinking`을 부르자 Copilot이 당시 이름인 `postech-geometry-discovery`(현재 `discovery-geometry`)도 스스로 읽고, Discovery 도구를 부르지 않고 답했다.
 
 ## 0-3. AI capabilities 확인
 

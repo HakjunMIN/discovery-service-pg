@@ -41,6 +41,8 @@ def test_render_command_creates_only_local_confirmed_definitions(tmp_path):
         definition = json.loads(path.read_text())
         assert definition["discoveryExtensions"]["humanInTheLoop"] == "Enabled"
         assert definition["name"].startswith(CONFIG.project + "-")
+        assert "POSTECH" not in definition["displayName"]
+        assert "POSTECH" not in definition["instructions"]
     assert (
         catalog.main(
             [

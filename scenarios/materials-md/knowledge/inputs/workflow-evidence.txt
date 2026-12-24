@@ -1,4 +1,4 @@
-POSTECH 교육 자료: 연구 주장과 실행 근거
+교육 자료: 연구 주장과 실행 근거
 자료 ID: workflow-evidence-v2
 작성 범위: GitHub Copilot과 Azure Discovery를 연결한 교육용 연구 절차
 

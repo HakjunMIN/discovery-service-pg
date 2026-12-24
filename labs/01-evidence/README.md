@@ -17,14 +17,14 @@ KB 생성의 `provisioningState=Succeeded`나 `documentsProcessed=documentsTotal
 먼저 과금 없는 미리보기다.
 
 ```bash
-uv run --no-sync python -m postech_lab knowledge query --config .local/workshop.toml --question "동일 초기 상태에서 NVE timestep을 비교할 때 통제 변수와 에너지 오차의 한계는?" --journal .local/searches/evidence-01.json
+uv run --no-sync python -m discovery_lab knowledge query --config .local/workshop.toml --question "동일 초기 상태에서 NVE timestep을 비교할 때 통제 변수와 에너지 오차의 한계는?" --journal .local/searches/evidence-01.json
 ```
 
 팀 프로젝트·질문·journal 경로와 **Azure Bookshelf Search 과금**을 확인한다.
 진행자가 검색을 허용한 경우에만 다음 명령을 실행한다.
 
 ```bash
-uv run --no-sync python -m postech_lab knowledge query --config .local/workshop.toml --question "동일 초기 상태에서 NVE timestep을 비교할 때 통제 변수와 에너지 오차의 한계는?" --journal .local/searches/evidence-01.json --execute --json
+uv run --no-sync python -m discovery_lab knowledge query --config .local/workshop.toml --question "동일 초기 상태에서 NVE timestep을 비교할 때 통제 변수와 에너지 오차의 한계는?" --journal .local/searches/evidence-01.json --execute --json
 ```
 
 Copilot 요청 예:

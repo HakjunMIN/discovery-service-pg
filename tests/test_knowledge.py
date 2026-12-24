@@ -246,6 +246,31 @@ def test_uncertain_query_is_durable_and_not_resubmitted(tmp_path, service_config
     assert json.loads(journal.read_text())["state"] == "uncertain"
 
 
+def test_prepare_only_creates_kb_once_without_indexing(tmp_path, service_config_factory):
+    config = service_config_factory(indexing_nodepool_id="")
+    remote = {}
+    writes = []
+
+    def handle(request):
+        if request.method == "GET":
+            return httpx.Response(200, json=remote) if remote else httpx.Response(404)
+        writes.append((request.method, request.url.path))
+        remote.update(
+            json.loads(request.content), provisioningState="Succeeded", status="NotStarted"
+        )
+        return httpx.Response(201, json=remote)
+
+    for _ in range(2):
+        api().prepare_knowledge(
+            config,
+            journal=tmp_path / "index.json",
+            transport=httpx.MockTransport(handle),
+            token=lambda: "offline",
+        )
+    assert writes == [("PATCH", "/knowledgeBases/md-knowledge")]
+    assert remote["storageAssetReferences"][0]["id"] == config.corpus_asset_id
+
+
 @pytest.mark.parametrize("server_tags", [[], [{"key": "indexerType", "value": "LGR"}]])
 def test_index_uses_dedicated_corpus_and_returns_async_receipt(
     tmp_path, service_config_factory, server_tags
@@ -278,6 +303,7 @@ def test_index_uses_dedicated_corpus_and_returns_async_receipt(
         )
         assert result == OPERATION
     assert [entry[0] for entry in writes] == ["PATCH", "POST"]
+    assert writes[0][2]["tags"] == [{"key": "discovery-workshop", "value": config.bookshelf_name}]
     assert writes[0][2]["storageAssetReferences"] == [
         {"id": config.corpus_asset_id, "userAssignedIdentity": config.bookshelf_identity_id}
     ]
@@ -315,7 +341,7 @@ def test_owned_kb_changes_still_block_indexing(tmp_path, service_config_factory,
     if changed == "tag_value":
         remote["tags"][0]["value"] = "another-workshop"
     elif changed == "duplicate_tag":
-        remote["tags"].append({"key": "postech-workshop", "value": "another-workshop"})
+        remote["tags"].append({"key": "discovery-workshop", "value": "another-workshop"})
     else:
         remote["storageAssetReferences"].append(
             {"id": config.input_asset_id, "userAssignedIdentity": config.bookshelf_identity_id}

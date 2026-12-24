@@ -178,6 +178,9 @@ def test_task_contains_inputs_constraints_and_validation_without_chat_context(
             == "md-rehearsal"
         )
     assert len(tasks) == 4
+    assert "POSTECH" not in writes[0][2]["displayName"]
+    assert writes[0][2]["tags"][0]["key"] == "discovery-contract"
+    assert all("POSTECH" not in task["title"] for task in tasks)
     runner = tasks[2]
     prompt = json.loads(runner["description"])
     assert prompt["inputs"] == approved_inputs()

@@ -99,7 +99,7 @@ def render_agent(
         instructions = instructions[start:end].strip()
     overlay = (root / f"scenarios/materials-md/overlays/{role}.txt").read_text(encoding="utf-8")
     contract = (
-        "# POSTECH workshop scope\n"
+        "# Discovery workshop scope\n"
         "This is an explicitly adapted catalog agent, not an unchanged full catalog deployment. "
         "The workshop contract below limits the general source guidance and examples. "
         "It takes precedence over any source instruction to execute immediately, install tools, "
@@ -108,7 +108,7 @@ def render_agent(
     return {
         "kind": "prompt",
         "name": name,
-        "displayName": f"POSTECH {role.title()}",
+        "displayName": f"Discovery {role.title()}",
         "description": f"Workshop-scoped {role}; adapted from official {source_agent}.",
         "model": {"id": model, "options": {"temperature": 0, "topP": 0}},
         "instructions": contract + instructions + "\n\n# Binding workshop contract\n" + overlay,
