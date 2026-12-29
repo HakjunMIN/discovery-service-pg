@@ -2,7 +2,7 @@
 
 공개 에폭시 접착제 실측 자료로 실험계획법과 다목적 베이지안 최적화를 비교하고 고분자 구조와 물성의 문헌 근거를 검증함.
 [참가자 실습 안내](../../labs/advanced-polymer/README.md) ·
-[시연 영상 7분 42초](../../labs/advanced-polymer/epoxy-doe-bo.mp4) ·
+[시연 영상 7분 42초](../../labs/advanced-polymer/README.md#시연-영상) ·
 [입력표·검산표·3D 뷰어](../../labs/advanced-polymer/epoxy-evidence.zip)
 
 Azure와 소재 연구를 처음 접하는 참가자와 고객 R&D 미팅을 위한 사례임. 진행자 계정으로

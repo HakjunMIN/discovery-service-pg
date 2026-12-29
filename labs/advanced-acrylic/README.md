@@ -4,14 +4,20 @@
 Tg는 고분자의 비결정 영역에서 사슬 운동이 활발해지면서 재료의 강성이 달라지는 온도임.
 목표 온도는 교육용 가정이며 제품 규격이나 문헌 실측값이 아님.
 
-[시연 영상 보기 또는 다운로드 (MP4, 11분 20초)](./acrylic-doe-bo.mp4) ·
+[영상](#시연-영상) ·
+[영상 MP4 다운로드 (11분 20초)](./acrylic-doe-bo.mp4) ·
 [3D 뷰어, DOE·BO 탐색기와 검증자료 다운로드 (ZIP)](./acrylic-evidence.zip)
 
-## 영상과 함께 실습하기
+## 시연 영상
 
-GitHub에서 미리보기가 나오지 않으면 파일 화면에서 **Download raw file**을 선택함.
-영상은 한국어 자막이 있는 무음 Full HD 영상임. ZIP을 풀고 아래 HTML을 Edge에서 열면
-Azure 로그인이나 새 계산 없이 저장된 결과를 확인할 수 있음.
+관리형 Workbench의 개인 Chat에서 시작해 공개 근거 확인, 구조 설계, 분자동역학, DOE·BO 조성 탐색과
+팀 연구노트까지 진행한 화면을 11분 20초로 편집함. 한국어 자막이 있는 무음 Full HD 영상임.
+
+https://github.com/user-attachments/assets/6d3512b1-7070-4842-8b77-072b91eae090
+
+ZIP을 풀고 아래 HTML을 Edge에서 열면 Azure 로그인이나 새 계산 없이 저장된 결과를 확인할 수 있음.
+위 플레이어가 보이지 않으면 [영상 첨부 이슈](https://github.com/HakjunMIN/discovery-service-pg/issues/2)에서 재생하거나
+[MP4](./acrylic-doe-bo.mp4)를 내려받음.
 
 | 영상 시작 | 확인할 질문 | 직접 해 볼 일 |
 |---|---|---|
