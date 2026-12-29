@@ -66,7 +66,8 @@ ZIP을 풀고 아래 HTML을 Edge에서 열면 Azure 로그인이나 새 계산 
 | 00:00 | [0](#0-workbench와-개인-copilot-준비) | 어디에서 연구를 시작하는가 | 관리형 Workbench의 개인 Chat과 프로젝트 공유 세션을 구분함 |
 | 00:20 | [1](#1-공개-논문과-특허-근거-확인) | 논문과 특허에서 무엇을 확인했는가 | `evidence.html`에서 `S2`와 `EP1719616`을 각각 검색함 |
 | 01:04 | [2](#2-생성형-ai로-곁가지-구조-설계) | AI가 어떤 구조를 바꿨는가 | `검증표.html`에서 단량체와 두 연결점이 있는 반복단위를 대조함 |
-| 02:03 | [3](#3-구조-검사와-tg-예측-계산) | 처음 추천한 후보가 왜 바뀌었는가 | MMA를 50 wt%로 고정한 세 예측값과 문헌 오차를 확인함 |
+| 01:55 | [3](#3-구조-검사와-tg-예측-계산) | Fox 식에 어떤 값을 넣는가 | 단독중합체 네 종의 DSC 값을 확인함 |
+| 02:03 | [3-1](#3-1-계산-요청과-출력-위치-확인) | 처음 추천한 후보가 왜 바뀌었는가 | MMA를 50 wt%로 고정한 세 예측값과 문헌 오차를 확인함 |
 | 03:28 | [4](#4-분자동역학으로-두-사슬-비교) | 계산이 정상적으로 끝났는가 | 두 번의 실패와 최종 성공 작업의 ID 및 로그를 구분함 |
 | 04:44 | [5](#5-3d-뷰어로-궤적-관찰) | 같은 시간에 두 사슬이 어떻게 다른가 | `아크릴-3D.html`을 일시정지하고 250 fs로 이동해 회전·확대함 |
 | 05:36 | [6](#6-첫-팀-연구노트-공유) | 어떤 결과를 팀에 남기는가 | 개인 대화와 첫 공유 연구노트를 비교함 |
@@ -79,8 +80,8 @@ ZIP을 풀고 아래 HTML을 Edge에서 열면 Azure 로그인이나 새 계산 
 ## 실습 가이드
 
 영상과 같은 순서로 0~10단계를 진행함. 각 단계는 **할 일 → 녹화 요청 원문 → 녹화 결과 → 직접 확인과 주의** 순서로 정리함.
-요청 원문은 2026-12-29(UTC) 녹화에서 실제로 입력한 문장임. 저장소 컨테이너, 실습 폴더, 리소스 그룹, base64 본문만
-`<저장소 컨테이너>`, `<새 실습 폴더>`, `<리소스 그룹>`, `<bo4.py 평문 base64>`로 바꿈.
+표의 영상 시작은 재생 위치를 초 단위로 반올림한 값임. 요청과 노트 옆의 괄호는 2026-12-29의 실제 기록 시각(UTC)임.
+녹화 원문의 리소스 이름, 실습 폴더와 base64 본문은 `<프로젝트>`, `<새 실습 폴더>`, `<bo4.py 평문 base64>` 같은 자리표시자로 바꿈.
 「이어서 붙인 조건」은 같은 메시지 뒤에 붙인 실행 범위임. 그대로 복사하지 않고 진행자가 안내한 본인 프로젝트 값으로 바꿔 씀.
 
 | 단계 | 영상 시작 | 하는 일 | 원격 계산 |
@@ -138,11 +139,11 @@ ZIP을 풀고 아래 HTML을 Edge에서 열면 Azure 로그인이나 새 계산 
 | 항목 | 녹화 결과 |
 |---|---|
 | 승인한 조회 | `GetProject`, `GetDiscoveryTool`(janus), `ListSupercomputers`, `ListNodepools`를 각각 `Allow Once` |
-| 답변 | `polymer-wb`, `cpuv6 (Standard_D4s_v6, 0~1노드)`, `janus v1.0.0` |
+| 답변 | `<프로젝트>`, `<CPU 노드풀> (Standard_D4s_v6, 0~1노드)`, `janus v1.0.0` |
 | 계산과 저장 | 없음 |
 
 이 대화는 오른쪽 Chat의 Sessions 목록에 `아크릴 유리전이온도 조절`로 남고, 8단계에서 연결을 복구하기 전까지 계속 사용함.
-계정 메뉴, 구독, 테넌트, 접근 URL은 촬영하지 않음. 권한 오류가 나면 진행자에게 전달하고
+공유 영상에서는 계정 메뉴, 구독, 테넌트, 접근 URL을 제외함. 권한 오류가 나면 진행자에게 전달하고
 다른 팀이나 공용 저장소의 권한을 넓혀 우회하지 않음.
 
 ## 1. 공개 논문과 특허 근거 확인
@@ -175,7 +176,7 @@ https://data.epo.org/publication-server/rest/v1.0/publication-dates/20061108/pat
 | 시도 | 녹화 결과 |
 |---|---|
 | 요청 1 | 공개 주소의 웹 가져오기(`Fetch URL`) 승인은 `Allow Once`, 이어진 터미널 파싱 명령(`curl … \| python …`)은 `Skip`함. 답변은 두 행 모두 `미확인`, “공개 GET 실행 권한이 거부되어 재시도하지 않았습니다.” |
-| 요청 2 | 터미널 명령이 GET 전에 `python: command not found`로 종료됨. Copilot이 다시 시도하려 해 Chat의 `Cancel`로 멈춤 |
+| 요청 2 | 터미널 명령을 `Allow Once`로 허용했으나 GET 전에 `python: command not found`로 종료됨. 후속 PDF 라이브러리 조회는 `Skip`하고 Chat의 `Cancel`로 멈춤 |
 | 대체 | Workbench 밖에서 같은 공개 원본을 로컬로 자동 추출해 근거 20건을 `evidence.json`에 보존함 |
 
 근거 20건 중 판단에 사용한 핵심 출처는 다음과 같음. 미보고 항목은 추정하지 않음.
@@ -249,16 +250,16 @@ Supercomputer에서 RDKit으로 단량체 네 종의 구조, 분자식, 반복�
 이어서 붙인 조건
 
 ```text
-기존 polymer-wb / sc-polymer-swc / cpuv6, janus 이미지의 RDKit만 사용, JANUS 자체 실행 아님. CPU 3, 8Gi, GPU 0, 1노드, 20분 이내.
+기존 <프로젝트> / <Supercomputer> / <CPU 노드풀>, janus 이미지의 RDKit만 사용, JANUS 자체 실행 아님. CPU 3, 8Gi, GPU 0, 1노드, 20분 이내.
 공개 DB 검증 SMILES MMA C=C(C)C(=O)OC / nBA C=CC(=O)OCCCC / EA C=CC(=O)OCC / MA C=CC(=O)OC. 각각의 구조·분자식·연결점 2개 반복단위 검사.
 DOI 10.1016/j.polymer.2020.123207 표10·11 단독 Tg 순서대로 131,-45,-11,20 °C. 균일 통계 가정에서 MMA 50 wt%, 각 나머지 50 wt%, K로 Fox 계산.
-단일 Python 스크립트 /lab4fox.py, python3 -u /lab4fox.py, inlineFiles 평문 UTF8 base64(gzip 금지), 필요시 python3로 인코딩만. /output/lab4fox.json 저장하고 stdout에도 수치 출력. 전용 이름 lab4fox1229, 외부 통신·설치·다른 계산·공유·재제출 금지. 실행 ID와 상태만 먼저 알려 주세요.
+단일 Python 스크립트 /lab4fox.py, python3 -u /lab4fox.py, inlineFiles 평문 UTF8 base64(gzip 금지), 필요시 python3로 인코딩만. /output/lab4fox.json 저장하고 stdout에도 수치 출력. 전용 이름 <초안 자산명>, 외부 통신·설치·다른 계산·공유·재제출 금지. 실행 ID와 상태만 먼저 알려 주세요.
 ```
 
 녹화에서 Copilot은 “SubmitToolRun 명세는 gzip을 요구해 평문 Base64가 실패할 수 있습니다”라며 진행 방식을 물었고
 `gzip 없이 평문 Base64로 1회 제출 승인`을 고름. 터미널 실행 승인 창(`Run in terminal`)에서
 스크립트를 실행하지 않고 base64 인코딩만 하는지 확인한 뒤 허용함. 이어진 `SubmitToolRun` 승인 창의 출력 URI가
-존재하지 않는 새 storage asset(`lab4fox1229`)을 가리켜 승인하지 않고 Chat의 `Cancel`로 요청을 멈춤.
+존재하지 않는 새 storage asset(`<초안 자산명>`)을 가리켜 승인하지 않고 Chat의 `Cancel`로 요청을 멈춤.
 제출 전에 취소했으므로 원격 계산 건수에 넣지 않음.
 
 ### 3-2. 출력 경로를 고쳐 제출
@@ -272,10 +273,10 @@ DOI 10.1016/j.polymer.2020.123207 표10·11 단독 Tg 순서대로 131,-45,-11,2
 이어서 붙인 조건
 
 ```text
-출력 URI 끝을 /storageContainers/<저장소 컨테이너>/storageAssets/discoveryoutputs/paths/<새 실습 폴더>/fox 로 수정. 기존 discovery://storageassets/subscriptions/… 형식, /output 마운트. infraOverridesJson cpu와 gpu는 문자열 3, 0, ram 8Gi, replicaCount 1. janus 등록 이미지 그대로, 20분 제한. 앞서 확인한 평문 base64 사용. 다른 호출·재시도·재승인 질문 없이 SubmitToolRun 수동 허용을 기다린 다음 ID와 응답만 표시.
+출력 URI 끝을 /storageContainers/<저장소 컨테이너>/storageAssets/<결과 자산>/paths/<새 실습 폴더>/fox 로 수정. 기존 discovery://storageassets/subscriptions/… 형식, /output 마운트. infraOverridesJson cpu와 gpu는 문자열 3, 0, ram 8Gi, replicaCount 1. janus 등록 이미지 그대로, 20분 제한. 앞서 확인한 평문 base64 사용. 다른 호출·재시도·재승인 질문 없이 SubmitToolRun 수동 허용을 기다린 다음 ID와 응답만 표시.
 ```
 
-`SubmitToolRun` 승인 창에서 출력 URI가 `.../storageAssets/discoveryoutputs/paths/<새 실습 폴더>/fox`인지 확인하고
+`SubmitToolRun` 승인 창에서 출력 URI가 `.../storageAssets/<결과 자산>/paths/<새 실습 폴더>/fox`인지 확인하고
 `Allow Once`를 고름. 작업 `d727835cf3904af0992b5980c57e0080`이 접수됨.
 
 ### 3-3. 상태 조회와 후보 재판단
@@ -313,7 +314,7 @@ DOI 10.1016/j.polymer.2020.123207 표10·11 단독 Tg 순서대로 131,-45,-11,2
 **직접 확인:** `prediction.json`의 `design`, `comparison`, `route`와 `검증표.html`의 「세 설계」, 「논문 대조」,
 「제조·중합 가능성」 표를 대조함.
 
-**주의:** 출력 URI는 기존 결과 저장소 `discoveryoutputs`의 `paths` 아래 새 폴더로 지정함.
+**주의:** 출력 URI는 기존 결과 자산의 `paths` 아래 새 폴더로 지정함.
 Copilot이 새 storage asset이나 존재하지 않는 경로를 제안하면 승인하지 않음.
 
 ## 4. 분자동역학으로 두 사슬 비교
@@ -375,7 +376,7 @@ acc()에서 z=r.flatten().tolist(); ff.CalcEnergy(z); return -c*np.reshape(ff.Ca
 ```
 
 결과: `07b5f95ab102448c960ddc278875559c`가 `NotStarted` → `Running` → `Succeeded`로 끝남.
-매 단계 `CalcEnergy`로 현재 좌표를 먼저 갱신한 뒤 `CalcGrad`를 구하고, 시간 간격을 0.1 fs × 5,000단계로 바꾼 작업임.
+매 단계 현재 좌표에서 `CalcEnergy`로 에너지와 거리 캐시를 갱신한 뒤 `CalcGrad`로 기울기를 구함. 적분 간격은 0.1 fs, 총 5,000단계임.
 
 ### 4-4. 결과 조회와 해석
 
@@ -486,7 +487,7 @@ MMA를 50 wt%로 고정하면 EA가 우선 후보임. 이번에는 MMA 비율까
 1. 실험계획법(DOE)으로 3개 구조와 4개 조성의 모든 조합을 평가함. 초기 12개는 실험실 시료가 아니라 Fox 계산값임.
 2. 구조별로 가우시안 프로세스(GP)를 학습해 미평가 조성의 온도와 불확실성을 예측함.
 3. 베이지안 최적화(BO)에서 현재 최선보다 목표와의 거리가 줄어들 것으로 기대되는 양(EI)이 가장 큰 조건을 고름.
-   Fox 평가값을 추가하고 다시 학습하는 과정을 세 번 반복함.
+   한 조건씩 총 세 번 추천함. 첫 번째와 두 번째 Fox 평가값은 각각 다음 추천 전에 학습에 반영하고 세 번째 평가 후 탐색을 종료함.
 4. 추천 종료 후 MMA 30~70 wt%를 1%p 간격으로 세 구조에 적용해 123개 전수 계산과 비교함.
 
 **주의:** 이전 MMA 50 wt% 결과는 학습에서 제외함. 이미 아는 결과를 다시 찾는 과정이므로
@@ -505,8 +506,8 @@ ZIP의 `bo4.py`를 원격 작업 1건으로 실행해 초기 12개 평가, 추�
 > 이제 슈퍼컴퓨터에서 DOE와 BO를 한 작업으로 실행해 주세요.
 > 초기 12개로 시작해 한 번에 하나씩 세 번 추천합니다.
 > 마지막에 123개 전수 계산과 대조합니다.
-> 앞선 MD와 똑같은 janus, sc-polymer-swc/cpuv6, CPU 3 RAM 8Gi GPU 0 replica 1 제한 20분.
-> 기존 discoveryoutputs의 새 `<새 실습 폴더>/bo4` 경로를 /output에 연결.
+> 앞선 MD와 똑같은 janus, `<Supercomputer>/<CPU 노드풀>`, CPU 3 RAM 8Gi GPU 0 replica 1 제한 20분.
+> 기존 `<결과 자산>`의 새 `<새 실습 폴더>/bo4` 경로를 /output에 연결.
 > 아래 코드를 변경 없이 bo4.py로 inlineFiles 평문 base64에 넣고
 > python3 -u /bo4.py 로 SubmitToolRun 단 1건 승인 요청하세요.
 > 코드 생성 외 다른 도구나 재시도, 자동 조회 금지. 접수 ID만 답해 주세요.
@@ -524,7 +525,7 @@ MCP server 'discovery-agents': failed to initialize MCP client: transport failur
 
 ### 8-2. Workbench 재접속과 새 대화
 
-1. Studio Projects에서 `polymer-wb` 행의 `⋯`(More actions for polymer-wb) → `Open in workbench`로 Workbench를 새로 엶.
+1. Studio Projects에서 배정된 프로젝트 행의 `⋯`(More actions) → `Open in workbench`로 Workbench를 새로 엶.
 2. 오른쪽 Sessions에서 `아크릴 유리전이온도 조절`을 다시 열고 미접수 사실을 알리는 요청을 보냄(04:53).
 
    > 이전 요청은 연결 초기화 실패로 미접수임을 작업 목록에서 확인했습니다.
@@ -535,7 +536,7 @@ MCP server 'discovery-agents': failed to initialize MCP client: transport failur
 
    이 요청도 `"SubmitToolRun" failed`, `접수 ID 미발급 — Discovery MCP 연결 초기화 실패.`로 끝남.
 3. 명령 팔레트의 `MCP: List Servers`에서 `discovery-agents`와 `discovery-platform`이 `Error`로 표시됨.
-   출력 로그에서는 Discovery 도구 목록을 받았지만 기존 대화는 이전 연결로 계속 실패함.
+   `Show locally configured servers...` → `discovery-agents` → `Start Server`로 기존 서버를 시작해 도구 38개를 확인했지만 기존 대화는 여전히 `Error`였음.
 4. 진행자 허용을 받아 Chat의 `New Chat` 메뉴에서 `New Chat`을 골라 새 개인 대화를 엶.
    새 대화의 모델이 `Copilot Fusion`, `Standard`로 바뀌어 `GPT-6.3 Astra`를 다시 고르고 `Manual permissions`를 확인함.
 
@@ -553,7 +554,7 @@ MCP server 'discovery-agents': failed to initialize MCP client: transport failur
 이어서 붙인 조건
 
 ```text
-현재 Discovery ws-polymer-swc/polymer-wb, <리소스 그룹>. 등록 도구 janus 1.0.0, sc-polymer-swc/nodePools/cpuv6 CPU 3 RAM 8Gi GPU 0 replica 1 시간제한 20분. 기존 storageassets/discoveryoutputs 하위 <새 실습 폴더>/bo4 를 /output 출력 마운트로. command python3 -u /bo4.py. 필요시 현재 프로젝트와 등록 리소스 ID만 조회 허용. 다른 파일, 세션, 검색, 코드 실행 도구, 재시도, 자동 조회 금지. discovery-agents SubmitToolRun 1건 승인 요청 후 접수 ID만 답변. inlineFiles bo4.py의 encodedFile은 이 평문 base64 그대로 사용: <bo4.py 평문 base64>
+현재 Discovery <작업 영역>/<프로젝트>, <리소스 그룹>. 등록 도구 janus 1.0.0, <Supercomputer>/nodePools/<CPU 노드풀> CPU 3 RAM 8Gi GPU 0 replica 1 시간제한 20분. 기존 storageassets/<결과 자산> 하위 <새 실습 폴더>/bo4 를 /output 출력 마운트로. command python3 -u /bo4.py. 필요시 현재 프로젝트와 등록 리소스 ID만 조회 허용. 다른 파일, 세션, 검색, 코드 실행 도구, 재시도, 자동 조회 금지. discovery-agents SubmitToolRun 1건 승인 요청 후 접수 ID만 답변. inlineFiles bo4.py의 encodedFile은 이 평문 base64 그대로 사용: <bo4.py 평문 base64>
 ```
 
 | 순서 | 승인 창 | 결과 |
@@ -571,7 +572,7 @@ Copilot은 제출 전에 “SubmitToolRun 명세는 gzip 압축 후 Base64 인�
 
 > 출력 경로 오류로 접수되지 않은 것을 작업 목록에서 확인했습니다.
 > 기존 성공 작업과 대조하니 paths가 빠졌습니다.
-> URI 끝을 `/storageAssets/discoveryoutputs/paths/<새 실습 폴더>/bo4` 로 수정하세요.
+> URI 끝을 `/storageAssets/<결과 자산>/paths/<새 실습 폴더>/bo4` 로 수정하세요.
 > 나머지 입력과 평문 인코딩은 그대로 두고 한 건만 승인 요청합니다.
 > 접수되면 같은 ID의 GetToolRunStatus만 조회해 주세요.
 > 완료되면 원본 로그와 추천 순서, 예측과 Fox 평가 차이를 표로 보여 주세요.
@@ -591,7 +592,7 @@ Copilot은 제출 전에 “SubmitToolRun 명세는 gzip 압축 후 Base64 인�
 * 실패하거나 거절된 응답도 Copilot 크레딧을 씀. 녹화 응답 하단에는 연결 실패 19.8·13.1 credits, 400 거절 33 credits가 표시됨.
   Azure 비용과 합산하지 않음.
 * Chat 입력창에 코드를 직접 붙여 넣으면 들여쓰기가 깨질 수 있음. 8-3처럼 코드 파일의 평문 base64를 넣고 승인 창의 Input을 확인함.
-* 출력 URI는 `discovery://storageassets/…/storageContainers/<저장소 컨테이너>/storageAssets/discoveryoutputs/paths/<새 실습 폴더>/bo4`
+* 출력 URI는 `discovery://storageassets/…/storageContainers/<저장소 컨테이너>/storageAssets/<결과 자산>/paths/<새 실습 폴더>/bo4`
   형식임. `paths`가 빠지면 400 `InvalidDataUri`로 거절됨.
 * `encodedFile`은 gzip 없이 평문 base64로 넣음. 녹화 환경에서는 Copilot의 gzip 경고와 달리 평문 base64로 정상 실행됨.
 
