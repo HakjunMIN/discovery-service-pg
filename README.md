@@ -19,7 +19,7 @@ Edge에서 Discovery Studio → Projects → 해당 프로젝트의 ⋯ → Open
 고급실습 1은 가운데 Discovery Session에서 연구하고 오른쪽 GitHub Copilot Chat에서 검토함.
 고급실습 2는 [Workbench의 GitHub Copilot](labs/advanced-textile/README.md#0-workbench와-github-copilot-준비)이
 Discovery 에이전트·Bookshelf·Supercomputer를 호출해 문헌 조사부터 통계 검증까지 진행하고,
-단계마다 공유 세션에 연구노트를 남김. 계산은 사전 승인한 범위에서 Discovery Supercomputer로만 실행함.
+단계마다 공유 세션에 연구노트를 남김. 계산은 작업마다 미리보기를 확인하고 승인한 것만 Discovery Supercomputer에서 실행함.
 아래 PC 환경 설정은 별도 팀별 소재 실습용임.
 
 ## 팀별 환경 준비 후: 3시간 소재 실습 순서
