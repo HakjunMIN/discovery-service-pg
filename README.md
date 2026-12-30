@@ -14,8 +14,8 @@
 | [입문: 물 216분자](labs/waterdemo/README.md) | 계산 입력과 실제 실행을 어떻게 확인할까? | 원시 로그와 그래프 |
 | [고급실습 1: 계산기하](labs/advanced-geometry/README.md) | 삼각분할의 반례를 찾을 수 있을까? | 사전등록·반례 탐색·증명 검토 |
 | [고급실습 2: PFAS-Free 섬유 가공제](labs/advanced-textile/README.md) | 불소계 없이 세탁 후에도 발수를 유지할 조건을 어떻게 찾을까? | 지식 그래프 근거표·DOE/BO 설계·LAMMPS 접촉각·통계 검증, [시연 영상 16분 28초](labs/advanced-textile/README.md#시연-영상) |
-| [고급실습 3: 에폭시 접착제 배합 AI](labs/advanced-polymer/README.md) | 16개 배합의 결과만 알 때 잘 붙으면서 덜 뻣뻣한 조건을 어떻게 고를까? | DOE·BO 비교, 실측 검산, 3D 분자 궤적, [시연 영상 7분 42초](labs/advanced-polymer/README.md#시연-영상) |
-| [고급실습 4: 아크릴 필름 구조 설계](labs/advanced-acrylic/README.md) | 곁가지와 조성을 바꿔 목표 유리전이온도에 가까운 후보를 어떻게 고를까? | 문헌·특허 근거표, 3D 분자 궤적, DOE·BO 탐색기, [시연 영상 11분 20초](labs/advanced-acrylic/README.md#시연-영상) |
+| [고급실습 3: 에폭시 접착제의 다음 실험 고르기](labs/advanced-polymer/README.md) | 16개 배합의 결과만 알 때 잘 붙으면서 덜 뻣뻣한 조건을 어떻게 고를까? | DOE·BO 비교, 실측 검산, 3D 분자 궤적, [시연 영상 7분 42초](labs/advanced-polymer/README.md#시연-영상) |
+| [고급실습 4: 아크릴 필름의 고분자 구조 설계하기](labs/advanced-acrylic/README.md) | 곁가지와 조성을 바꿔 목표 유리전이온도에 가까운 후보를 어떻게 고를까? | 문헌·특허 근거표, 3D 분자 궤적, DOE·BO 탐색기, [시연 영상 11분 20초](labs/advanced-acrylic/README.md#시연-영상) |
 
 Edge에서 [Discovery Studio](https://studio.discovery.microsoft.com/) → Projects → 해당 프로젝트의 ⋯ → Open in workbench로 시작함.
 개인 Entra 인증과 Workbench의 GitHub Copilot 인증은 별개임.
